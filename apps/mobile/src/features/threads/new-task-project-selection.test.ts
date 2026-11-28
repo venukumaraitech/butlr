@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
 import { buildHomeProjectScopes, type HomeProjectScope } from "../home/homeThreadList";
 import {
   getProjectScopeSelectionTarget,
@@ -47,8 +47,8 @@ function makeProject(
 
 function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScope {
   return {
-    key: "github.com/t3tools/t3code",
-    title: "T3 Code",
+    key: "github.com/butlr/butlr",
+    title: "Butlr",
     representative: projects[0]!,
     projects,
     projectRefs: projects.map((project) => ({
@@ -62,7 +62,7 @@ function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScop
 
 describe("getProjectScopeSelectionTarget", () => {
   it("chooses an open copy of a repository over an archived copy on the preferred machine", () => {
-    const repo = { repositoryKey: "github.com/t3tools/t3code" };
+    const repo = { repositoryKey: "github.com/butlr/butlr" };
     const archived = {
       ...makeProject("archived-copy", "mac", repo),
       archivedAt: "2026-07-02T00:00:00.000Z",
@@ -85,8 +85,8 @@ describe("getProjectScopeSelectionTarget", () => {
   });
 
   it("prefers a connected copy of a project that spans environments", () => {
-    const mac = makeProject("t3code", "mac");
-    const server = makeProject("t3code", "server");
+    const mac = makeProject("butlr", "mac");
+    const server = makeProject("butlr", "server");
     const target = (connected: ReadonlyArray<string>, preferred: string | null = null) =>
       getProjectScopeSelectionTarget(
         makeScope([mac, server]),
@@ -128,90 +128,90 @@ describe("getProjectScopeSelectionTarget", () => {
 
 describe("newTaskFilteredProject", () => {
   it("never starts in an archived copy of the filtered project", () => {
-    const mac = { ...makeProject("t3code", "mac"), archivedAt: "2026-01-01T00:00:00.000Z" };
-    const server = makeProject("t3code", "server");
+    const mac = { ...makeProject("butlr", "mac"), archivedAt: "2026-01-01T00:00:00.000Z" };
+    const server = makeProject("butlr", "server");
     expect(
       newTaskFilteredProject(
         makeScope([mac, server]),
         null,
         new Set([mac.environmentId, server.environmentId]),
-        { environmentId: "mac", projectId: "t3code" },
+        { environmentId: "mac", projectId: "butlr" },
       ),
-    ).toEqual({ environmentId: "server", projectId: "t3code" });
+    ).toEqual({ environmentId: "server", projectId: "butlr" });
   });
 
   it("prefers the remembered copy of the filtered project", () => {
-    const mac = makeProject("t3code", "mac");
-    const server = makeProject("t3code", "server");
+    const mac = makeProject("butlr", "mac");
+    const server = makeProject("butlr", "server");
     const connected = new Set([mac.environmentId, server.environmentId]);
     const filtered = (last?: { readonly environmentId: string; readonly projectId: string }) =>
       newTaskFilteredProject(makeScope([mac, server]), null, connected, last);
-    expect(filtered({ environmentId: "server", projectId: "t3code" })).toEqual({
+    expect(filtered({ environmentId: "server", projectId: "butlr" })).toEqual({
       environmentId: "server",
-      projectId: "t3code",
+      projectId: "butlr",
     });
     expect(filtered({ environmentId: "server", projectId: "other" })).toEqual({
       environmentId: "mac",
-      projectId: "t3code",
+      projectId: "butlr",
     });
   });
 });
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("t3code", "mac", { repositoryKey: "github.com/t3tools/t3code" });
+    const selected = makeProject("butlr", "mac", { repositoryKey: "github.com/butlr/butlr" });
     const target = [
-      makeProject("other", "server", { repositoryKey: "github.com/t3tools/other" }),
-      makeProject("t3code-clone", "server", { repositoryKey: "github.com/t3tools/t3code" }),
+      makeProject("other", "server", { repositoryKey: "github.com/butlr/other" }),
+      makeProject("butlr-clone", "server", { repositoryKey: "github.com/butlr/butlr" }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);
   });
 
   it("falls back to workspace basename, then title, for unindexed projects", () => {
-    const selected = makeProject("t3code", "mac", { workspaceRoot: "/Users/me/t3code" });
+    const selected = makeProject("butlr", "mac", { workspaceRoot: "/Users/me/butlr" });
     const byBasename = [
       makeProject("other", "server"),
-      makeProject("srv", "server", { workspaceRoot: "/home/me/t3code" }),
+      makeProject("srv", "server", { workspaceRoot: "/home/me/butlr" }),
     ];
     expect(resolveEnvironmentProjectMatch(byBasename, selected)).toBe(byBasename[1]);
     expect(isSameRepository(byBasename[1]!, selected)).toBe(false);
 
     const byTitle = [
       makeProject("other", "server"),
-      makeProject("srv", "server", { title: "t3code" }),
+      makeProject("srv", "server", { title: "butlr" }),
     ];
     expect(resolveEnvironmentProjectMatch(byTitle, selected)).toBe(byTitle[1]);
   });
 
   it("matches workspace folder names across Windows and POSIX hosts", () => {
     const windows = makeProject("win", "windows", {
-      title: "T3 Code",
-      workspaceRoot: "C:\\Users\\me\\t3code",
+      title: "Butlr",
+      workspaceRoot: "C:\\Users\\me\\butlr",
     });
     const mac = makeProject("mac", "mac", {
-      title: "t3 (mac)",
-      workspaceRoot: "/Users/me/t3code/",
+      title: "butlr (mac)",
+      workspaceRoot: "/Users/me/butlr/",
     });
     const other = makeProject("other", "server");
 
     expect(resolveEnvironmentProjectMatch([other, mac], windows)).toBe(mac);
     expect(resolveEnvironmentProjectMatch([other, windows], mac)).toBe(windows);
-    const otherDrive = makeProject("d", "windows-2", { workspaceRoot: "D:/src/t3code" });
+    const otherDrive = makeProject("d", "windows-2", { workspaceRoot: "D:/src/butlr" });
     expect(resolveEnvironmentProjectMatch([other, otherDrive], windows)).toBe(otherDrive);
   });
 
   it("does not treat a known different repository as a basename or title match", () => {
-    const selected = makeProject("t3code", "mac", {
-      repositoryKey: "github.com/t3tools/t3code",
-      workspaceRoot: "/Users/me/t3code",
+    const selected = makeProject("butlr", "mac", {
+      repositoryKey: "github.com/butlr/butlr",
+      workspaceRoot: "/Users/me/butlr",
     });
     const fork = makeProject("fork", "server", {
-      repositoryKey: "github.com/someone/t3code",
-      title: "t3code",
-      workspaceRoot: "/home/me/t3code",
+      repositoryKey: "github.com/someone/butlr",
+      title: "butlr",
+      workspaceRoot: "/home/me/butlr",
     });
-    const unindexed = makeProject("unindexed", "server", { workspaceRoot: "/srv/t3code" });
+    const unindexed = makeProject("unindexed", "server", { workspaceRoot: "/srv/butlr" });
     expect(resolveEnvironmentProjectMatch([fork, unindexed], selected)).toBe(unindexed);
     expect(resolveEnvironmentProjectMatch([fork], selected)).toBe(fork);
     expect(isSameRepository(fork, selected)).toBe(false);
@@ -223,14 +223,14 @@ describe("workspaceFolderName", () => {
     for (const root of ["", "/", "\\", "C:", "C:\\", "c:/"]) {
       expect(workspaceFolderName(root)).toBeNull();
     }
-    expect(workspaceFolderName("C:\\Users\\me\\t3code\\")).toBe("t3code");
+    expect(workspaceFolderName("C:\\Users\\me\\butlr\\")).toBe("butlr");
     expect(workspaceFolderName("\\\\server\\share")).toBe("share");
-    expect(workspaceFolderName("/home/me/t3code//")).toBe("t3code");
+    expect(workspaceFolderName("/home/me/butlr//")).toBe("butlr");
   });
 });
 
 describe("resolveDraftProjectSelection", () => {
-  const projects = [makeProject("t3code"), makeProject("t3code-2")];
+  const projects = [makeProject("butlr"), makeProject("butlr-2")];
   const draft = { incomingShareId: undefined, pickerClosed: false };
 
   it("opens the picker instead of auto-selecting the only project", () => {
@@ -259,7 +259,7 @@ describe("resolveDraftProjectSelection", () => {
 
   it("keeps the draft when the picker closes after a choice", () => {
     expect(
-      resolveDraftProjectSelection("environment:t3code-2", projects, [makeScope(projects)], {
+      resolveDraftProjectSelection("environment:butlr-2", projects, [makeScope(projects)], {
         ...draft,
         pickerClosed: true,
       }),
@@ -282,7 +282,7 @@ describe("resolveDraftProjectSelection", () => {
       incomingShareId: "share",
       pickerClosed: false,
       useLastProject: undefined,
-      lastProject: { environmentId: "environment", projectId: "t3code-2" },
+      lastProject: { environmentId: "environment", projectId: "butlr-2" },
     };
     expect(resolveDraftProjectSelection(null, projects, scopes, shareDraft)).toEqual({
       kind: "select",

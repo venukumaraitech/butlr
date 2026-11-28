@@ -9,9 +9,9 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/toolActivity";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { imageMimeTypeFromBytes } from "@butlr/shared/image";
+import { formatReadToolLabel, formatSearchToolLabel } from "@butlr/shared/toolActivity";
+import * as HostProcess from "@butlr/shared/HostProcess";
 import {
   isOrchestrationV2WorkActive,
   defaultInstanceIdForDriver,
@@ -32,7 +32,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSkill,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@butlr/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -45,12 +45,12 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+import * as ProviderContinuationRequests from "@butlr/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@butlr/provider-core/server/ProviderHost";
+import { backgroundWorkNotification } from "@butlr/provider-core/server/notification";
+import { mcpToolPresentation } from "@butlr/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@butlr/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@butlr/provider-core/server/mcpSession";
 import { CursorTransportFailure } from "./transportFailure.ts";
 import { cursorContextWindowTokens, cursorSdkModelSelection } from "./sdkModel.ts";
 import {
@@ -61,21 +61,21 @@ import {
   rewriteCursorSkillMentions,
 } from "./skills.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { t3OrchestrationPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+import { t3OrchestrationPrompt } from "@butlr/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@butlr/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@butlr/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@butlr/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@butlr/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@butlr/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@butlr/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@butlr/provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { isCursorSdkError } from "./sdk.ts";
 export { cursorSdkModelSelection } from "./sdkModel.ts";
@@ -214,7 +214,7 @@ export function cursorRuntimeAgentPolicy(
   };
 }
 
-const T3_MCP_SERVER = "t3-code";
+const BUTLR_MCP_SERVER = "butlr";
 
 export function cursorMcpServers(
   session: McpProviderSession.McpProviderSessionConfig | undefined,
@@ -223,7 +223,7 @@ export function cursorMcpServers(
     return undefined;
   }
   return {
-    [T3_MCP_SERVER]: {
+    [BUTLR_MCP_SERVER]: {
       type: "http",
       url: session.endpoint,
       headers: {
@@ -335,7 +335,7 @@ export function makeCursorAgentOptions(input: {
   const policy = cursorRuntimeAgentPolicy(input.runtimePolicy, input.platform);
   return {
     model: cursorSdkModelSelection(input.modelSelection, input.models, input.sdkModels),
-    name: `T3 Code ${input.threadId}`,
+    name: `Butlr ${input.threadId}`,
     mode: input.runtimePolicy.interactionMode === "plan" ? "plan" : "agent",
     ...(input.apiKey === undefined ? {} : { apiKey: input.apiKey }),
     local: {
@@ -368,11 +368,11 @@ class CursorModelUnavailableError extends Schema.TaggedError<CursorModelUnavaila
 }
 
 function cursorBlockedMcpServersNotice(servers: ReadonlyArray<string>): string {
-  const others = servers.filter((server) => server !== T3_MCP_SERVER);
+  const others = servers.filter((server) => server !== BUTLR_MCP_SERVER);
   return [
-    ...(servers.includes(T3_MCP_SERVER)
+    ...(servers.includes(BUTLR_MCP_SERVER)
       ? [
-          "Your Cursor team's MCP policy blocks T3 Code's MCP server, so Cursor runs in this thread without T3 Code tools such as delegation, thread tools, and device control. A Cursor team admin can allow the t3-code server.",
+          "Your Cursor team's MCP policy blocks Butlr's MCP server, so Cursor runs in this thread without Butlr tools such as delegation, thread tools, and device control. A Cursor team admin can allow the butlr server.",
         ]
       : []),
     ...(others.length === 0
@@ -1026,7 +1026,7 @@ interface ActiveCursorTurn {
 type CursorTurnUsage = NonNullable<Extract<InteractionUpdate, { type: "turn-ended" }>["usage"]>;
 
 const CURSOR_BACKGROUND_WAIT_INSTRUCTIONS =
-  "To wait for a background shell you started (tests, a build), call `t3_background_wait` with its shell ID or pid before you end your turn. It returns at once, and T3 wakes you when the shell exits. Do not mark work you leave running, or PRs.";
+  "To wait for a background shell you started (tests, a build), call `butlr_background_wait` with its shell ID or pid before you end your turn. It returns at once, and Butlr wakes you when the shell exits. Do not mark work you leave running, or PRs.";
 
 const BACKGROUND_SHELL_DETAIL_COMMAND_MAX_LENGTH = 200;
 
@@ -3101,12 +3101,12 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
             let starting = true;
             // The message depends on which servers run, so a retry without blocked servers rebuilds it.
             const sendWithout = Effect.fnUntraced(function* (blocked: ReadonlySet<string>) {
-              const mcpServers = blocked.has(T3_MCP_SERVER)
+              const mcpServers = blocked.has(BUTLR_MCP_SERVER)
                 ? undefined
                 : cursorMcpServers(mcpSession);
               const hasDeviceTools =
                 mcpServers !== undefined && mcpSession?.capabilities?.has("device") === true;
-              // A replay resends the stopped request as written, T3 instructions included.
+              // A replay resends the stopped request as written, Butlr instructions included.
               const { message, prompt, runtimeInstructions } =
                 resume === "native"
                   ? {

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
   useRef,
@@ -21,7 +21,7 @@ import {
   type MarkdownFootnotes,
   type MarkdownFootnotesSection,
   prepareMarkdownChunk,
-} from "@t3tools/shared/markdownChunks";
+} from "@butlr/shared/markdownChunks";
 
 const ESTIMATED_LINE_PX = 24;
 const FOOTNOTE_TARGET_ID = /^fn-\d+$/;

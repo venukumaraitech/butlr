@@ -1,4 +1,4 @@
-import { createOrchestrationEnvironmentAtoms } from "@t3tools/client-runtime/state/orchestration";
+import { createOrchestrationEnvironmentAtoms } from "@butlr/client-runtime/state/orchestration";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

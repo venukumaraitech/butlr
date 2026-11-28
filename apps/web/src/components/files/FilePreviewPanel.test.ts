@@ -3,8 +3,8 @@ import { openRtf, openNotebook, openDocument } from "./extendedDocumentPreview";
 import { openEpub } from "./epubPreview";
 import { parseXml } from "./documentPreviewXml";
 import { unlockOpenDocument } from "./openDocumentEncryption";
-import type { ScopedThreadRef } from "@t3tools/contracts";
-import { ProjectReadFileError } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts";
+import { ProjectReadFileError } from "@butlr/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -428,7 +428,7 @@ Third}`;
       ),
     );
     if (result.type !== "document") throw new Error("Expected document");
-    expect(result.pages[0]!.html).toBe("<p data-rtf-whitespace>Apples green\t3\t<br>After<br></p>");
+    expect(result.pages[0]!.html).toBe("<p data-rtf-whitespace>Apples green\butlr\t<br>After<br></p>");
   });
 
   it("preserves rich text page breaks and formatting without splitting hidden destinations", () => {

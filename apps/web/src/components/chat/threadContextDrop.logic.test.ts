@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { threadContextRecord } from "@butlr/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 

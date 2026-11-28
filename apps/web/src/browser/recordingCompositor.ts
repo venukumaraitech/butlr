@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@t3tools/contracts";
+import type { DesktopPreviewRecordingInput } from "@butlr/contracts";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

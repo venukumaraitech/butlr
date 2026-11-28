@@ -1,5 +1,5 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isWindowsDrivePath } from "@t3tools/shared/path";
+import * as HostProcess from "@butlr/shared/HostProcess";
+import { isWindowsDrivePath } from "@butlr/shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

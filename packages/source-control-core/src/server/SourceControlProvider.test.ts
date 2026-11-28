@@ -15,17 +15,17 @@ it("removes URL credentials, query parameters, and fragments from error transpor
 });
 
 it.each([
-  ["git@github.com:T3Tools/t3code.git", "T3Tools/t3code"],
-  ["git@github.com:/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["github.com:T3Tools/t3code.git", "T3Tools/t3code"],
-  ["github.com:/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["gitlab.com:T3Tools/platform/t3code", "T3Tools/platform/t3code"],
+  ["git@github.com:Butlr/butlr.git", "Butlr/butlr"],
+  ["git@github.com:/Butlr/butlr.git", "Butlr/butlr"],
+  ["github.com:Butlr/butlr.git", "Butlr/butlr"],
+  ["github.com:/Butlr/butlr.git", "Butlr/butlr"],
+  ["gitlab.com:Butlr/platform/butlr", "Butlr/platform/butlr"],
   ["hg::user@host:Owner/Repo.git", null],
-  ["https://github.com/T3Tools/t3code.git", "T3Tools/t3code"],
-  ["https://github.com/T3Tools/t3code.git?view=compact", "T3Tools/t3code"],
-  ["https://github.com/T3Tools/t3code.git#section", "T3Tools/t3code"],
-  ["C:/repos/t3code", null],
-  ["file:///tmp/T3Tools/t3code.git", null],
+  ["https://github.com/Butlr/butlr.git", "Butlr/butlr"],
+  ["https://github.com/Butlr/butlr.git?view=compact", "Butlr/butlr"],
+  ["https://github.com/Butlr/butlr.git#section", "Butlr/butlr"],
+  ["C:/repos/butlr", null],
+  ["file:///tmp/Butlr/butlr.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

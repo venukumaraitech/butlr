@@ -1,9 +1,9 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Pure synchronous hashing keeps page matching bounded without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
-import type { ProviderApprovalPushHooks, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
-import type { HtmlRenderReference } from "@t3tools/shared/htmlRender";
-import { stableStringify } from "@t3tools/shared/relaySigning";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import type { ProviderApprovalPushHooks, ProviderInstanceId, ThreadId } from "@butlr/contracts";
+import type { HtmlRenderReference } from "@butlr/shared/htmlRender";
+import { stableStringify } from "@butlr/shared/relaySigning";
+import { resolveT3McpToolId } from "@butlr/shared/t3McpToolPresentation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,7 +42,7 @@ interface KeptToolResult {
   readonly output: Record<string, unknown>;
 }
 
-/** What one of T3's own MCP tools is asking the person behind a thread to approve. */
+/** What one of Butlr's own MCP tools is asking the person behind a thread to approve. */
 export interface T3ApprovalRequest {
   /** The whole question, as the provider's client hands it on. */
   readonly message: string;
@@ -51,7 +51,7 @@ export interface T3ApprovalRequest {
   readonly state?: string | undefined;
 }
 
-/** A request T3 is waiting on, and what the person answered once an adapter has shown it. */
+/** A request Butlr is waiting on, and what the person answered once an adapter has shown it. */
 export interface KeptApprovalRequest extends T3ApprovalRequest {
   readonly id: string;
   readonly approved?: boolean | undefined;
@@ -113,8 +113,8 @@ export class McpProviderSessions extends Context.Service<
     ) => Effect.Effect<Record<string, unknown> | undefined>;
     readonly clearToolResults: (threadId: ThreadId) => Effect.Effect<void>;
     // The provider's client hands an adapter a server name and the message. This is how the
-    // adapter learns a request is T3's own, and what it names, from T3 itself: kept from when
-    // T3 asks until it has the answer. Recording returns the request's own id, and only that id
+    // adapter learns a request is Butlr's own, and what it names, from Butlr itself: kept from when
+    // Butlr asks until it has the answer. Recording returns the request's own id, and only that id
     // forgets it: two calls may ask the same thing at once, and one may outlive its session.
     readonly recordApprovalRequest: (
       threadId: ThreadId,
@@ -125,12 +125,12 @@ export class McpProviderSessions extends Context.Service<
       message: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
     readonly forgetApprovalRequest: (threadId: ThreadId, id: string) => Effect.Effect<void>;
-    // An adapter that shows T3's own requests says so for its provider instance and passes on
+    // An adapter that shows Butlr's own requests says so for its provider instance and passes on
     // each answer the person gave in the app. It is handed the message and no id, so the answer
     // counts for every request of the thread asking `message` that has none yet. For those
-    // instances that answer, not the client's reply, is what T3 goes by.
+    // instances that answer, not the client's reply, is what Butlr goes by.
     readonly showsApprovalRequests: (providerInstanceId: ProviderInstanceId) => Effect.Effect<void>;
-    // An adapter that recovers T3 tool results says so for its provider instance, so screenshot
+    // An adapter that recovers Butlr tool results says so for its provider instance, so screenshot
     // results are kept only where something will take them back out.
     readonly recoversToolResultImages: (
       providerInstanceId: ProviderInstanceId,
@@ -152,7 +152,7 @@ export class McpProviderSessions extends Context.Service<
       id: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
   }
->()("@t3tools/provider-core/server/McpProviderSessions") {}
+>()("@butlr/provider-core/server/McpProviderSessions") {}
 
 interface PageInput {
   readonly html?: unknown;

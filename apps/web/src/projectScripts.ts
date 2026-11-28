@@ -4,9 +4,9 @@ import {
   type KeybindingCommand,
   type ProjectId,
   type ProjectScript,
-} from "@t3tools/contracts";
-import type { UnifiedSettings } from "@t3tools/contracts/settings";
-import { resolveProjectScripts } from "@t3tools/shared/projectScripts";
+} from "@butlr/contracts";
+import type { UnifiedSettings } from "@butlr/contracts/settings";
+import { resolveProjectScripts } from "@butlr/shared/projectScripts";
 import * as Schema from "effect/Schema";
 const isScriptRunCommand = Schema.is(SCRIPT_RUN_COMMAND_PATTERN);
 

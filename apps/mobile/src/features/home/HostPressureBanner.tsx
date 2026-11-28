@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
+import { scopeThreadRef } from "@butlr/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@butlr/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type HostPressure,
@@ -9,7 +9,7 @@ import {
   type RunId,
   hostPressureRanking,
   severeHostPressureKinds,
-} from "@t3tools/contracts";
+} from "@butlr/contracts";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
@@ -132,7 +132,7 @@ function kindExplanation(gt: GT, kind: HostPressureKind, pressure: HostPressure 
       return pressure === null || pressure.diskFreeBytes === null
         ? gt("Agents fail once the disk is full. Remove worktrees you no longer need.")
         : gt(
-            "{free} left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.",
+            "{free} left where Butlr keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.",
             { free: formatBytes(pressure.diskFreeBytes) },
           );
     case "cpu":

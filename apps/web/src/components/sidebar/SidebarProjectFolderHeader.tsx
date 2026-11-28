@@ -1,7 +1,7 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
-import type { ContextMenuSource } from "@t3tools/contracts";
+import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@butlr/client-runtime/environment";
+import { groupIconFallbacks } from "@butlr/client-runtime/state/project-grouping";
+import type { ContextMenuSource } from "@butlr/contracts";
 import { ChevronDownIcon, SquarePenIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";

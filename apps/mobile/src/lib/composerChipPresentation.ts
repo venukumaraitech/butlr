@@ -1,6 +1,6 @@
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { imageMimeType } from "@t3tools/shared/image";
-import { videoMimeType } from "@t3tools/shared/video";
+import { formatAttachmentSize } from "@butlr/client-runtime/state/attachments";
+import { imageMimeType } from "@butlr/shared/image";
+import { videoMimeType } from "@butlr/shared/video";
 
 import { m, type MessageResolver } from "../i18n/messages";
 

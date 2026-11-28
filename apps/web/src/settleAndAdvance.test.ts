@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { scopeThreadRef } from "@butlr/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@butlr/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { registerSettleAndAdvance, settleAndAdvance } from "./settleAndAdvance";
