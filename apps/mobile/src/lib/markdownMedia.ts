@@ -2,10 +2,7 @@ import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
 } from "@butlr/client-runtime/markdown-images";
-import {
-  audioMimeTypeFromExtension,
-  mediaMimeTypeFromExtension,
-} from "@butlr/shared/mediaPreview";
+import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@butlr/shared/mediaPreview";
 import { splitFilePathPosition } from "@butlr/shared/fileLinks";
 import { parseMarkdownFileLink } from "@butlr/shared/markdownLinks";
 import {

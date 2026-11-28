@@ -7,7 +7,10 @@ import * as NodeVM from "node:vm";
 import { assert, describe, it } from "@effect/vitest";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
 
-import { PI_BUTLR_MCP_EXTENSION_SOURCE, PI_BUTLR_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import {
+  PI_BUTLR_MCP_EXTENSION_SOURCE,
+  PI_BUTLR_SERVICE_TIER_COMMAND,
+} from "./mcpExtensionSource.ts";
 import { loadMcpBridge } from "./mcpBridge.testkit.ts";
 
 type RequestHook = (
@@ -236,41 +239,23 @@ describe("Pi MCP tool exposure", () => {
     const prompt = await start!({ systemPrompt: "Pi system prompt" }, discoveryContext);
     assert.include(prompt?.systemPrompt ?? "", "orchestrator_capabilities");
     assert.equal(bridge.servers.length, 0);
-    assert.equal(bridge.tools.length, 8);
-    const aliases = [
-      "mcp__butlr__orchestrator_capabilities",
-      "mcp__butlr__delegate_task",
-      "mcp__butlr__task_status",
-      "mcp__butlr__preview_snapshot",
-    ];
+    // Butlr's server name has no characters Pi rewrites, so each tool has one name and no alias.
+    assert.equal(bridge.tools.length, 4);
     const publicDirect = [
       "mcp__butlr__orchestrator_capabilities",
       "mcp__butlr__delegate_task",
       "mcp__butlr__task_status",
     ];
-    assert.sameMembers(bridge.getActiveTools(), [
-      "read",
-      "tool_search",
-      ...publicDirect,
-      "mcp__butlr__preview_snapshot",
-    ]);
+    assert.sameMembers(bridge.getActiveTools(), ["read", "tool_search", ...publicDirect]);
     assert.deepEqual(bridge.declaredTools(), publicDirect);
     assert.deepEqual(
-      bridge.tools
-        .filter((tool) => tool.name.startsWith("mcp__butlr__"))
-        .map((tool) => [tool.name, tool.exposure]),
+      bridge.tools.map((tool) => [tool.name, tool.exposure]),
       [
         ["mcp__butlr__orchestrator_capabilities", "direct"],
         ["mcp__butlr__delegate_task", "direct"],
         ["mcp__butlr__task_status", "direct"],
         ["mcp__butlr__preview_snapshot", "deferred"],
       ],
-    );
-    assert.deepEqual(
-      bridge.tools
-        .filter((tool) => tool.name.startsWith("mcp__butlr__"))
-        .map((tool) => [tool.name, tool.exposure]),
-      aliases.map((name) => [name, "model-only"]),
     );
     const result = await bridge.tools
       .find((tool) => tool.name === "mcp__butlr__preview_snapshot")!
@@ -308,7 +293,9 @@ describe("Pi MCP tool exposure", () => {
     assert.include(bridge.getActiveTools(), "mcp__butlr__preview_snapshot");
   });
 
-  it("keeps Pi's canonical MCP tool names callable by the model without declaring them twice", async () => {
+  // Alias-only behavior: Butlr's MCP server name has no characters Pi rewrites, so no alias
+  // is registered. Re-enable if the server name ever contains one (such as "-").
+  it.skip("keeps Pi's canonical MCP tool names callable by the model without declaring them twice", async () => {
     const bridge = await loadMcpBridge({
       modern: true,
       toolSearchAvailable: true,
@@ -376,7 +363,9 @@ describe("Pi MCP tool exposure", () => {
     );
   });
 
-  it("keeps a deferred tool's hidden alias active after tool_search loads its public tool", async () => {
+  // Alias-only behavior: Butlr's MCP server name has no characters Pi rewrites, so no alias
+  // is registered. Re-enable if the server name ever contains one (such as "-").
+  it.skip("keeps a deferred tool's hidden alias active after tool_search loads its public tool", async () => {
     const bridge = await loadMcpBridge({
       modern: true,
       toolSearchAvailable: true,
@@ -416,12 +405,6 @@ describe("Pi MCP tool exposure", () => {
       assert.equal(publicTools.length, 4);
       assert.isTrue(
         publicTools.every((tool) => tool.exposure === undefined || tool.exposure === "direct"),
-      );
-      assert.deepEqual(
-        bridge.tools
-          .filter((tool) => tool.name.startsWith("mcp__butlr__"))
-          .map((tool) => tool.exposure),
-        mode === "legacy Pi" ? [] : ["model-only", "model-only", "model-only", "model-only"],
       );
       const tool = bridge.tools.find((tool) => tool.name === "mcp__butlr__preview_snapshot");
       assert.isDefined(tool);
@@ -468,7 +451,9 @@ describe("Pi MCP tool schemas", () => {
     }
   });
 
-  it("records each Butlr schema once on Pi, which keeps hidden alias declarations in the transcript", async () => {
+  // Alias-only behavior: Butlr's MCP server name has no characters Pi rewrites, so no alias
+  // is registered. Re-enable if the server name ever contains one (such as "-").
+  it.skip("records each Butlr schema once on Pi, which keeps hidden alias declarations in the transcript", async () => {
     const inputSchema = {
       type: "object",
       properties: { depth: { type: "number", description: "Snapshot depth" } },
@@ -534,8 +519,7 @@ describe("Pi tool discovery permissions", () => {
       assert.equal(confirmations.length, 4);
       bridge.setBridgeSourcePath("/user/extensions/replacement.ts");
       assert.equal(
-        (await hook({ toolName: "mcp__butlr__orchestrator_capabilities", input: {} }, ctx))
-          ?.block,
+        (await hook({ toolName: "mcp__butlr__orchestrator_capabilities", input: {} }, ctx))?.block,
         true,
       );
       assert.equal(

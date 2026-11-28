@@ -1,8 +1,4 @@
-import type {
-  EnvironmentId,
-  ScopedProjectRef,
-  SidebarProjectGroupingMode,
-} from "@butlr/contracts";
+import type { EnvironmentId, ScopedProjectRef, SidebarProjectGroupingMode } from "@butlr/contracts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,

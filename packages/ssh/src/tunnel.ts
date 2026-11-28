@@ -2,10 +2,7 @@ import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
 } from "@butlr/contracts";
-import type {
-  DesktopSshEnvironmentBootstrap,
-  DesktopSshEnvironmentTarget,
-} from "@butlr/contracts";
+import type { DesktopSshEnvironmentBootstrap, DesktopSshEnvironmentTarget } from "@butlr/contracts";
 import { waitForHttpReady as waitForHttpReadyShared } from "@butlr/shared/httpReadiness";
 import { cliReleaseDownloadBaseUrl } from "@butlr/shared/cliRelease";
 import * as KeyedLock from "@butlr/shared/KeyedLock";
@@ -382,12 +379,12 @@ const REMOTE_NODE_ENV_SCRIPT = `prepend_path_if_dir() {
 }
 
 remote_node_satisfies_engine() {
-  BUTLR_NODE_ENGINE_RANGE=@@T3_NODE_ENGINE_RANGE@@
+  BUTLR_NODE_ENGINE_RANGE=@@BUTLR_NODE_ENGINE_RANGE@@
   if [ -z "$BUTLR_NODE_ENGINE_RANGE" ]; then
     return 0
   fi
   node - "$BUTLR_NODE_ENGINE_RANGE" <<'NODE'
-@@T3_NODE_ENGINE_CHECK_SCRIPT@@
+@@BUTLR_NODE_ENGINE_CHECK_SCRIPT@@
 NODE
 }
 
@@ -468,8 +465,8 @@ ensure_remote_node_path() {
 
 const REMOTE_RUNNER_SCRIPT = `#!/bin/sh
 set -eu
-@@T3_NODE_ENV_SCRIPT@@
-BUTLR_NODE_SCRIPT_PATH=@@T3_NODE_SCRIPT_PATH@@
+@@BUTLR_NODE_ENV_SCRIPT@@
+BUTLR_NODE_SCRIPT_PATH=@@BUTLR_NODE_SCRIPT_PATH@@
 if [ -n "$BUTLR_NODE_SCRIPT_PATH" ]; then
   # Dev mode: a source checkout on the remote. This is the only path that
   # needs Node, so Node discovery runs here and nowhere else.
@@ -480,7 +477,7 @@ if [ -n "$BUTLR_NODE_SCRIPT_PATH" ]; then
   fi
   exec node "$BUTLR_NODE_SCRIPT_PATH" "$@"
 fi
-BUTLR_ARCHIVE_VERSION=@@T3_ARCHIVE_VERSION@@
+BUTLR_ARCHIVE_VERSION=@@BUTLR_ARCHIVE_VERSION@@
 if [ -z "$BUTLR_ARCHIVE_VERSION" ]; then
   printf 'No butlr release version was provided for the remote runtime.\\n' >&2
   exit 1
@@ -493,7 +490,7 @@ if [ -n "$BUTLR_SYSTEM_EXECUTABLE" ] && BUTLR_SYSTEM_VERSION="$("$BUTLR_SYSTEM_E
 fi
 # Self-contained release archive: no Node, npm, or compiler on the remote.
 # Unpacked into the pinned-runtime layout so \`butlr service install\` reuses it.
-BUTLR_RELEASE_BASE_URL=@@T3_RELEASE_BASE_URL@@
+BUTLR_RELEASE_BASE_URL=@@BUTLR_RELEASE_BASE_URL@@
 BUTLR_RUNTIME_DIR="$HOME/.butlr/runtime/versions/$BUTLR_ARCHIVE_VERSION"
 butlr_runtime_ready() {
   [ -x "$BUTLR_RUNTIME_DIR/butlr" ] && [ "$(cat "$BUTLR_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$BUTLR_ARCHIVE_VERSION" ]
@@ -520,7 +517,7 @@ if ! butlr_runtime_ready; then
         continue
       fi
     fi
-    if [ "$BUTLR_LOCK_WAITED" -ge @@T3_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
+    if [ "$BUTLR_LOCK_WAITED" -ge @@BUTLR_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
       printf 'Another butlr %s installation has held %s for too long.\\n' "$BUTLR_ARCHIVE_VERSION" "$BUTLR_LOCK" >&2
       exit 1
     fi
@@ -553,8 +550,8 @@ if ! butlr_runtime_ready; then
       exit 1
     }
   }
-  butlr_fetch "$BUTLR_RELEASE_BASE_URL/v$BUTLR_ARCHIVE_VERSION/SHA256SUMS" "$BUTLR_STAGING/SHA256SUMS" @@T3_ARCHIVE_CHECKSUMS_SECONDS@@
-  butlr_fetch "$BUTLR_RELEASE_BASE_URL/v$BUTLR_ARCHIVE_VERSION/$BUTLR_ARCHIVE" "$BUTLR_STAGING/$BUTLR_ARCHIVE" @@T3_ARCHIVE_DOWNLOAD_SECONDS@@
+  butlr_fetch "$BUTLR_RELEASE_BASE_URL/v$BUTLR_ARCHIVE_VERSION/SHA256SUMS" "$BUTLR_STAGING/SHA256SUMS" @@BUTLR_ARCHIVE_CHECKSUMS_SECONDS@@
+  butlr_fetch "$BUTLR_RELEASE_BASE_URL/v$BUTLR_ARCHIVE_VERSION/$BUTLR_ARCHIVE" "$BUTLR_STAGING/$BUTLR_ARCHIVE" @@BUTLR_ARCHIVE_DOWNLOAD_SECONDS@@
   BUTLR_EXPECTED="$(grep " \\*\\{0,1\\}$BUTLR_ARCHIVE$" "$BUTLR_STAGING/SHA256SUMS" | cut -d' ' -f1)"
   if command -v sha256sum >/dev/null 2>&1; then
     BUTLR_ACTUAL="$(sha256sum < "$BUTLR_STAGING/$BUTLR_ARCHIVE" | cut -d' ' -f1)"
@@ -609,7 +606,7 @@ const REMOTE_ENSURE_BUTLR_HOME_SCRIPT = `if [ -L "$HOME/.butlr" ] && [ ! -e "$HO
 fi`;
 
 const REMOTE_LAUNCH_SCRIPT = `set -eu
-@@T3_NODE_ENV_SCRIPT@@
+@@BUTLR_NODE_ENV_SCRIPT@@
 STATE_KEY="$1"
 LAUNCHER_ID="\${2:-}"
 STATE_DIR="$HOME/.butlr/ssh-launch/$STATE_KEY"
@@ -619,11 +616,11 @@ PORT_FILE="$STATE_DIR/port"
 PID_FILE="$STATE_DIR/pid"
 MANAGED_FILE="$STATE_DIR/managed"
 LOG_FILE="$STATE_DIR/server.log"
-RUNNER_FILE="$STATE_DIR/run-t3.sh"
-RUNNER_NEXT="$STATE_DIR/run-t3.next.$$"
+RUNNER_FILE="$STATE_DIR/run-butlr.sh"
+RUNNER_NEXT="$STATE_DIR/run-butlr.next.$$"
 LAUNCH_LOCK="$DEFAULT_SERVER_HOME/ssh-launch/.launch.lock"
 LAUNCH_BREAK_LOCK="$LAUNCH_LOCK.break"
-@@T3_ENSURE_BUTLR_HOME_SCRIPT@@
+@@BUTLR_ENSURE_BUTLR_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 # The state directory and log are for their owner only. A umask set here would reach the server.
 chmod 700 "$STATE_DIR"
@@ -640,10 +637,10 @@ trap cleanup_launch EXIT
 # the lock is released.
 trap 'exit 1' HUP INT PIPE TERM
 cat >"$RUNNER_NEXT" <<'SH'
-@@T3_RUNNER_SCRIPT@@
+@@BUTLR_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_NEXT"
-BUTLR_ARCHIVE_MODE=@@T3_ARCHIVE_MODE@@
+BUTLR_ARCHIVE_MODE=@@BUTLR_ARCHIVE_MODE@@
 if [ "$BUTLR_ARCHIVE_MODE" = "1" ]; then
   # The archive ships the helpers below inside the executable; the remote
   # needs no Node at all. Resolving the runner once here also downloads the
@@ -686,7 +683,7 @@ while ! (set -C; printf '%s\\n' "$$" >"$LAUNCH_LOCK") 2>/dev/null; do
       continue
     fi
   fi
-  if [ "$LAUNCH_LOCK_WAITED" -ge @@T3_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
+  if [ "$LAUNCH_LOCK_WAITED" -ge @@BUTLR_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
     if [ -e "$LAUNCH_BREAK_LOCK" ]; then
       printf 'A Butlr server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
     else
@@ -714,26 +711,26 @@ elif [ -n "$LAUNCHER_ID" ]; then
 fi
 pick_port() {
   if [ "$BUTLR_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@T3_DEFAULT_REMOTE_PORT@@" "@@T3_REMOTE_PORT_SCAN_WINDOW@@"
+    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@BUTLR_DEFAULT_REMOTE_PORT@@" "@@BUTLR_REMOTE_PORT_SCAN_WINDOW@@"
     return
   fi
-  node - "$PORT_FILE" "@@T3_DEFAULT_REMOTE_PORT@@" "@@T3_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
-@@T3_PICK_PORT_SCRIPT@@
+  node - "$PORT_FILE" "@@BUTLR_DEFAULT_REMOTE_PORT@@" "@@BUTLR_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
+@@BUTLR_PICK_PORT_SCRIPT@@
 NODE
 }
 wait_ready() {
   if [ "$BUTLR_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@T3_READY_PROBE_TIMEOUT_MS@@"
+    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@BUTLR_READY_PROBE_TIMEOUT_MS@@"
     return
   fi
-  node - "$REMOTE_PORT" "$1" "@@T3_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
-@@T3_WAIT_READY_SCRIPT@@
+  node - "$REMOTE_PORT" "$1" "@@BUTLR_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
+@@BUTLR_WAIT_READY_SCRIPT@@
 NODE
 }
 wait_for_pid_exit() {
   PID_TO_WAIT="$1"
   WAIT_COUNT=0
-  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@T3_PID_EXIT_WAIT_TICKS@@ ]; do
+  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@BUTLR_PID_EXIT_WAIT_TICKS@@ ]; do
     WAIT_COUNT=$((WAIT_COUNT + 1))
     sleep 0.1
   done
@@ -751,14 +748,14 @@ keeps_running_server() {
   [ "$BUTLR_ARCHIVE_MODE" = "1" ] &&
     "$RUNNER_FILE" __ssh-helper keep-server "$DEFAULT_RUNTIME_FILE" "$REMOTE_PID" >/dev/null 2>&1
 }
-@@T3_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@BUTLR_MANAGED_SERVER_RUNNING_SCRIPT@@
 # The server publishes its runtime record only after it answers, so one that
 # has published and now refuses every connection has closed its listener to
 # shut down; a starting server has not published yet. Exit 2 means refused.
 managed_server_stopping() {
   [ "$DEFAULT_RUNTIME_PID" = "$REMOTE_PID" ] || return 1
   READY_STATUS=0
-  wait_ready "@@T3_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
+  wait_ready "@@BUTLR_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
   [ "$READY_STATUS" -eq 2 ]
 }
 # Both are SQLite locks the OS drops with their holder: a server holds
@@ -823,10 +820,10 @@ NODE
 # This script ships with the SSH client; older clients do not honor this marker.
 update_remaining() {
   if [ "$BUTLR_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@T3_UPDATE_MARKER_FILE@@"
+    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@BUTLR_UPDATE_MARKER_FILE@@"
     return
   fi
-  node - "$DEFAULT_SERVER_HOME/runtime/@@T3_UPDATE_MARKER_FILE@@" <<'NODE'
+  node - "$DEFAULT_SERVER_HOME/runtime/@@BUTLR_UPDATE_MARKER_FILE@@" <<'NODE'
 const fs = require("node:fs");
 const path = process.argv[2];
 try {
@@ -834,7 +831,7 @@ try {
   const now = Date.now();
   if (Number.isFinite(startedAt) && Number.isFinite(expiresAt) &&
       startedAt <= now && expiresAt > now && expiresAt > startedAt) {
-    process.stdout.write(String(Math.min(expiresAt - now, @@T3_UPDATE_TTL_MS@@)));
+    process.stdout.write(String(Math.min(expiresAt - now, @@BUTLR_UPDATE_TTL_MS@@)));
   }
 } catch {}
 NODE
@@ -860,7 +857,7 @@ if [ -n "$DEFAULT_REMOTE_PORT" ] && [ "$REMOTE_MANAGED" = "managed" ] && [ "$DEF
   return 0
 elif [ -n "$DEFAULT_REMOTE_PORT" ]; then
   REMOTE_PORT="$DEFAULT_REMOTE_PORT"
-  if wait_ready "@@T3_REUSE_READY_TIMEOUT_MS@@"; then
+  if wait_ready "@@BUTLR_REUSE_READY_TIMEOUT_MS@@"; then
     ADOPTED_PID="$DEFAULT_RUNTIME_PID"
     if [ "$REMOTE_MANAGED" = "managed" ]; then
       if managed_server_running "$REMOTE_PID"; then
@@ -907,7 +904,7 @@ if adopt_default_server && [ -n "$ADOPTED_PID" ] && [ -n "$LAUNCHER_ID" ]; then
     printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
     FOREIGN_LAUNCHER=0
     RUNNER_CHANGED=1
-    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-t3.sh"; then
+    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-butlr.sh"; then
       RUNNER_CHANGED=0
     fi
     break
@@ -918,7 +915,7 @@ if [ "$REMOTE_MANAGED" = "external" ]; then
   # it again could catch a momentary stall and launch a second server beside it.
   if server_running "$ADOPTED_PID"; then
     :
-  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@T3_REUSE_READY_TIMEOUT_MS@@"; then
+  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@BUTLR_REUSE_READY_TIMEOUT_MS@@"; then
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
@@ -941,7 +938,7 @@ elif [ -n "$REMOTE_PORT" ] && managed_server_running "$REMOTE_PID"; then
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
-  elif ! wait_ready "@@T3_READY_TIMEOUT_MS@@"; then
+  elif ! wait_ready "@@BUTLR_READY_TIMEOUT_MS@@"; then
     printf 'Remote Butlr server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
     exit 1
   elif [ "$FOREIGN_LAUNCHER" -eq 1 ]; then
@@ -960,7 +957,7 @@ if [ -z "$REMOTE_PORT" ] && [ -z "$DEFAULT_RUNTIME_INFO" ]; then
     [ "$SIBLING_DIR" != "$STATE_DIR" ] && [ "$(cat "$SIBLING_DIR/managed" 2>/dev/null || true)" = "managed" ] || continue
     managed_server_running "$(cat "$SIBLING_DIR/pid" 2>/dev/null || true)" || continue
     REMOTE_PORT="$(cat "$SIBLING_DIR/port" 2>/dev/null || true)"
-    if [ -n "$REMOTE_PORT" ] && wait_ready "@@T3_REUSE_READY_TIMEOUT_MS@@"; then
+    if [ -n "$REMOTE_PORT" ] && wait_ready "@@BUTLR_REUSE_READY_TIMEOUT_MS@@"; then
       REMOTE_MANAGED="external"
       rm -f "$PID_FILE"
       printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -975,11 +972,11 @@ if [ -z "$REMOTE_PORT" ]; then
   # The sleep count bounds a host clock that stops advancing.
   UPDATE_WAITED=0
   UPDATE_SAW_MARKER=0
-  while [ "$UPDATE_WAITED" -le @@T3_UPDATE_TTL_SECONDS@@ ]; do
+  while [ "$UPDATE_WAITED" -le @@BUTLR_UPDATE_TTL_SECONDS@@ ]; do
     UPDATE_REMAINING="$(update_remaining 2>/dev/null || true)"
     [ -n "$UPDATE_REMAINING" ] || break
     UPDATE_SAW_MARKER=1
-    [ "$UPDATE_WAITED" -lt @@T3_UPDATE_TTL_SECONDS@@ ] || break
+    [ "$UPDATE_WAITED" -lt @@BUTLR_UPDATE_TTL_SECONDS@@ ] || break
     if adopt_default_server; then break; fi
     REMOTE_PID=""
     REMOTE_PORT=""
@@ -1001,13 +998,13 @@ fi
 # held and start one only once it is free. The managed server an update just
 # stopped may still be exiting. The sleep count bounds a host clock that stops.
 OWNER_WAITED=0
-OWNER_DEADLINE=$(($(date +%s) + @@T3_READY_TIMEOUT_SECONDS@@))
+OWNER_DEADLINE=$(($(date +%s) + @@BUTLR_READY_TIMEOUT_SECONDS@@))
 while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/dev/null || true)" && home_owned; do
   if adopt_default_server; then break; fi
   REMOTE_PID=""
   REMOTE_PORT=""
   REMOTE_MANAGED=""
-  if [ "$OWNER_WAITED" -ge @@T3_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
+  if [ "$OWNER_WAITED" -ge @@BUTLR_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
     printf 'A Butlr server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
     exit 1
   fi
@@ -1039,7 +1036,7 @@ if [ -z "$REMOTE_PORT" ]; then
   else
     rm -f "$STATE_DIR/launcher"
   fi
-  if ! wait_ready "@@T3_READY_TIMEOUT_MS@@"; then
+  if ! wait_ready "@@BUTLR_READY_TIMEOUT_MS@@"; then
     printf 'Remote Butlr server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
     if [ -s "$LOG_FILE" ]; then
       tail -n 80 "$LOG_FILE" >&2 2>/dev/null || true
@@ -1053,7 +1050,7 @@ if [ -z "$REMOTE_PORT" ]; then
   fi
   # Keep the lock until another alias's launch can find this server, or it
   # would start a second one that loses the home's owner lock.
-  RECORD_DEADLINE=$(($(date +%s) + @@T3_RUNTIME_RECORD_WAIT_SECONDS@@))
+  RECORD_DEADLINE=$(($(date +%s) + @@BUTLR_RUNTIME_RECORD_WAIT_SECONDS@@))
   while [ "$(date +%s)" -lt "$RECORD_DEADLINE" ]; do
     DEFAULT_RUNTIME_INFO="$(resolve_default_runtime_port 2>/dev/null || true)"
     [ "\${DEFAULT_RUNTIME_INFO%% *}" = "$REMOTE_PID" ] && break
@@ -1077,13 +1074,13 @@ printf '{"remotePort":%s,"serverKind":"%s"}\\n' "$REMOTE_PORT" "\${REMOTE_MANAGE
 `;
 
 const REMOTE_PAIRING_SCRIPT = `set -eu
-STATE_DIR="$HOME/.butlr/ssh-launch/@@T3_STATE_KEY@@"
+STATE_DIR="$HOME/.butlr/ssh-launch/@@BUTLR_STATE_KEY@@"
 DEFAULT_SERVER_HOME="$HOME/.butlr"
-RUNNER_FILE="$STATE_DIR/run-t3.sh"
-@@T3_ENSURE_BUTLR_HOME_SCRIPT@@
+RUNNER_FILE="$STATE_DIR/run-butlr.sh"
+@@BUTLR_ENSURE_BUTLR_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 cat >"$RUNNER_FILE" <<'SH'
-@@T3_RUNNER_SCRIPT@@
+@@BUTLR_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_FILE"
 PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
@@ -1091,11 +1088,11 @@ PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
 `;
 
 const REMOTE_STOP_SCRIPT = `set -eu
-STATE_DIR="$HOME/.butlr/ssh-launch/@@T3_STATE_KEY@@"
+STATE_DIR="$HOME/.butlr/ssh-launch/@@BUTLR_STATE_KEY@@"
 PID_FILE="$STATE_DIR/pid"
 PORT_FILE="$STATE_DIR/port"
 MANAGED_FILE="$STATE_DIR/managed"
-LAUNCHER_ID="@@T3_LAUNCHER_ID@@"
+LAUNCHER_ID="@@BUTLR_LAUNCHER_ID@@"
 RECORDED_LAUNCHER="$(cat "$STATE_DIR/launcher" 2>/dev/null || true)"
 # Another desktop with the same connection details launched this server.
 if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER" != "$LAUNCHER_ID" ]; then
@@ -1104,7 +1101,7 @@ if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER
 fi
 REMOTE_MANAGED="$(cat "$MANAGED_FILE" 2>/dev/null || true)"
 REMOTE_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-@@T3_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@BUTLR_MANAGED_SERVER_RUNNING_SCRIPT@@
 if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; then
   kill "$REMOTE_PID" 2>/dev/null || true
   WAIT_COUNT=0
@@ -1122,7 +1119,7 @@ printf '{"stopped":true}\\n'
 `;
 
 const REMOTE_LOG_TAIL_SCRIPT = `set -eu
-STATE_DIR="$HOME/.butlr/ssh-launch/@@T3_STATE_KEY@@"
+STATE_DIR="$HOME/.butlr/ssh-launch/@@BUTLR_STATE_KEY@@"
 LOG_FILE="$STATE_DIR/server.log"
 if [ -f "$LOG_FILE" ]; then
   tail -n 80 "$LOG_FILE" 2>/dev/null || true

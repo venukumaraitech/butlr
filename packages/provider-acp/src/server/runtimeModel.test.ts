@@ -765,7 +765,7 @@ describe("AcpRuntimeModel", () => {
       { locations: [...inside, {}] },
       { locations: inside, rawInput: { path: 7 } },
       { locations: inside, content: [{ type: "diff", changes: [{ operation: "_swap" }] }] },
-      { locations: inside, content: [{ type: "_t3_unknown", originalType: "_patch", raw: {} }] },
+      { locations: inside, content: [{ type: "_butlr_unknown", originalType: "_patch", raw: {} }] },
     ]) {
       const tracked = trackedToolCall(update);
       // The card still lists the paths it can show.
@@ -1274,7 +1274,7 @@ describe("AcpRuntimeModel", () => {
   it("turns future ACP content and session updates into explicit placeholders", () => {
     expect(
       acpContentBlockDisplayText({
-        type: "_t3_unknown",
+        type: "_butlr_unknown",
         originalType: "chart",
         raw: { type: "chart", points: [] },
       }),
@@ -1284,7 +1284,7 @@ describe("AcpRuntimeModel", () => {
       parseSessionUpdateEvent({
         sessionId: "session-1",
         update: {
-          sessionUpdate: "_t3_unknown",
+          sessionUpdate: "_butlr_unknown",
           originalSessionUpdate: "timeline_update",
           raw: { sessionUpdate: "timeline_update", entries: [] },
         },
@@ -1801,7 +1801,7 @@ describe("extractMcpToolCallIdentity", () => {
       input: { threadId: "thread-1" },
     });
 
-    // A bare non-T3 `tool_call` title must not be misclassified as a Butlr proxy call.
+    // A bare non-Butlr `tool_call` title must not be misclassified as a Butlr proxy call.
     expect(
       extractMcpToolCallIdentity(
         toolCallFromUpdate({

@@ -517,14 +517,15 @@ export const BUTLR_CONNECT_TROUBLESHOOTING_SECTIONS = [
   "the-hosts-tunnel-is-offline",
   "port-7844-is-blocked-on-the-host",
   "the-tunnel-works-but-butlr-does-not-answer",
-  "the-t3-connect-address-does-not-resolve-or-answer",
-  "this-device-cant-reach-t3-connect",
+  "the-butlr-connect-address-does-not-resolve-or-answer",
+  "this-device-cant-reach-butlr-connect",
   "sign-in-account-or-link-problems",
   "the-clock-is-off",
   "the-host-runs-an-older-butlr",
   "butlr-connect-returned-an-error",
 ] as const;
-export type T3ConnectTroubleshootingSection = (typeof BUTLR_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
+export type T3ConnectTroubleshootingSection =
+  (typeof BUTLR_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
 
 /** Clients, the CLI, and server logs link here as "More info". */
 export function t3ConnectTroubleshootingUrl(section: T3ConnectTroubleshootingSection): string {
@@ -539,8 +540,8 @@ const REACHABILITY_SECTION = {
   edge_unreachable: "port-7844-is-blocked-on-the-host",
   origin_unreachable: "the-tunnel-works-but-butlr-does-not-answer",
   unexpected_response: "the-tunnel-works-but-butlr-does-not-answer",
-  dns_failed: "the-t3-connect-address-does-not-resolve-or-answer",
-  timeout: "the-t3-connect-address-does-not-resolve-or-answer",
+  dns_failed: "the-butlr-connect-address-does-not-resolve-or-answer",
+  timeout: "the-butlr-connect-address-does-not-resolve-or-answer",
 } satisfies Record<EnvironmentConnectReachabilityCause, T3ConnectTroubleshootingSection>;
 
 export function connectReachabilityHelpUrl(cause: EnvironmentConnectReachabilityCause): string {

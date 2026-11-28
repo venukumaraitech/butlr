@@ -6,15 +6,15 @@ Run Butlr as a background user service on Linux, macOS, or Windows so your host 
 
 Install the `butlr` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
-| Set up access from other devices        | `butlr up`                                                   |
-| Check how other devices reach it        | `butlr status`                                               |
-| Install and start (or repair)           | `butlr service install`                                      |
-| Check status and log path               | `butlr service status`                                       |
-| Update to a newer release               | `butlr update`                                               |
-| Restart                                 | `butlr service restart`                                      |
-| Stop and remove from startup            | `butlr service uninstall`                                    |
+| Task                                    | Command                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| Set up access from other devices        | `butlr up`                                                      |
+| Check how other devices reach it        | `butlr status`                                                  |
+| Install and start (or repair)           | `butlr service install`                                         |
+| Check status and log path               | `butlr service status`                                          |
+| Update to a newer release               | `butlr update`                                                  |
+| Restart                                 | `butlr service restart`                                         |
+| Stop and remove from startup            | `butlr service uninstall`                                       |
 | Remove service, launcher, and downloads | `butlr uninstall` (keeps `~/.butlr/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `butlr pair` or `butlr up` on the host to connect a device.
@@ -67,13 +67,13 @@ rest. Their threads also show a warning icon in the thread list.
 
 Run `butlr service status` on the host to see the log path and health checks:
 
-| Status                                 | Fix                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                                 | Fix                                                                                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run Butlr as root. |
-| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
-| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status butlr.service`, then run `butlr service install`.                                                      |
-| `restart-pending`                      | Run `butlr service restart` to switch to the newly installed version.                                                                              |
+| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                         |
+| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                              |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status butlr.service`, then run `butlr service install`.                                                  |
+| `restart-pending`                      | Run `butlr service restart` to switch to the newly installed version.                                                                         |
 
 For Butlr Connect issues, see [Butlr Connect troubleshooting](./butlr-connect-troubleshooting.md).
 

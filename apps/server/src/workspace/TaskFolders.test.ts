@@ -37,7 +37,9 @@ const layerFor = (state: TaskFoldersTestState, policy?: ManagedPolicyDocument) =
   layerTaskFoldersWithGit(state, policy).pipe(
     Layer.provideMerge(
       GitVcsDriver.layer.pipe(
-        Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "butlr-task-folders-" })),
+        Layer.provideMerge(
+          ServerConfig.layerTest(process.cwd(), { prefix: "butlr-task-folders-" }),
+        ),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),
@@ -786,7 +788,8 @@ it.live("adopts a layout command's worktree in a reftable repository", (ctx) =>
         path.join(mono, "butlr.json"),
         JSON.stringify({
           worktreeLayout: {
-            create: 'git worktree add -q -b "$BUTLR_WORKTREE_BRANCH" "$BUTLR_WORKTREE_PROJECT_PATH"',
+            create:
+              'git worktree add -q -b "$BUTLR_WORKTREE_BRANCH" "$BUTLR_WORKTREE_PROJECT_PATH"',
           },
         }),
       );

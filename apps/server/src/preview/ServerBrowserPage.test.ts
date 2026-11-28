@@ -341,10 +341,10 @@ describe("server browser element refs", () => {
         ServerBrowserPage.toOperationError,
       );
 
-    const absent = await failure(".definitely-no-such-t3-target");
+    const absent = await failure(".definitely-no-such-butlr-target");
     expect(absent.tag).toBe("PreviewAutomationTimeoutError");
     expect(absent.message).toBe(
-      'The click may have happened and removed its target or navigated; check the page before retrying. No element matches ".definitely-no-such-t3-target" after the timeout; take a fresh snapshot and use its locator.',
+      'The click may have happened and removed its target or navigated; check the page before retrying. No element matches ".definitely-no-such-butlr-target" after the timeout; take a fresh snapshot and use its locator.',
     );
     expect(absent.cause).toMatchObject({ name: "TimeoutError" });
     const hidden = await failure("button");

@@ -99,9 +99,7 @@ export const traceFileConfig = Config.String("BUTLR_TRACE_FILE").pipe(
   Config.option,
   Config.map(Option.getOrUndefined),
 );
-export const traceMaxFilesConfig = Config.Int("BUTLR_TRACE_MAX_FILES").pipe(
-  Config.withDefault(10),
-);
+export const traceMaxFilesConfig = Config.Int("BUTLR_TRACE_MAX_FILES").pipe(Config.withDefault(10));
 
 const EnvServerConfig = Config.all({
   logLevel: Config.LogLevel("BUTLR_LOG_LEVEL").pipe(Config.withDefault("Info")),

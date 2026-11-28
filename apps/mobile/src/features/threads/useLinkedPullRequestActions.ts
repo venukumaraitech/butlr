@@ -3,10 +3,7 @@ import {
   resolveLinkPullRequestInput,
 } from "@butlr/client-runtime/pull-request-link-input";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@butlr/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

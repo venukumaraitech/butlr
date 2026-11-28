@@ -311,7 +311,10 @@ it.effect.each([false, true])(
       response: () =>
         Response.json({
           ...bitbucketPullRequest,
-          source: { ...bitbucketPullRequest.source, repository: { full_name: "venukumaraitech/butlr" } },
+          source: {
+            ...bitbucketPullRequest.source,
+            repository: { full_name: "venukumaraitech/butlr" },
+          },
         }),
     });
     return Effect.gen(function* () {
@@ -328,7 +331,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/Butlr.git",
+                remoteUrl: "git@bitbucket.org:Venukumaraitech/Butlr.git",
               },
             }
           : {}),
@@ -479,7 +482,10 @@ it.effect("prefers an explicit repository and uses context when the repository i
       remoteName: "origin",
       remoteUrl: "alice+ci@bitbucket.org:another/context.git",
     };
-    for (const repository of ["venukumaraitech/butlr", "https://bitbucket.org/venukumaraitech/butlr.git"]) {
+    for (const repository of [
+      "venukumaraitech/butlr",
+      "https://bitbucket.org/venukumaraitech/butlr.git",
+    ]) {
       yield* bitbucket.getRepositoryCloneUrls({ cwd: "/repo", context, repository });
     }
     yield* bitbucket.getDefaultBranch({ cwd: "/repo", context });

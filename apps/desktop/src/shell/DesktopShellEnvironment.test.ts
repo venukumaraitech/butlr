@@ -38,11 +38,7 @@ const decodeCache = Schema.decodeUnknownEffect(cacheCodec);
 
 function envOutput(values: Readonly<Record<string, string>>): string {
   return Object.entries(values)
-    .flatMap(([name, value]) => [
-      `__BUTLR_ENV_${name}_START__`,
-      value,
-      `__BUTLR_ENV_${name}_END__`,
-    ])
+    .flatMap(([name, value]) => [`__BUTLR_ENV_${name}_START__`, value, `__BUTLR_ENV_${name}_END__`])
     .join("\n");
 }
 
@@ -197,9 +193,9 @@ describe("DesktopShellEnvironment", () => {
         const stateDir = yield* fs.makeTempDirectoryScoped();
         const cachePath = `${stateDir}/shell-environment-cache.json`;
         const inheritedPath =
-          "/tmp/.mount_T3-Codold123/usr/bin:/launcher/bin:/opt/butlr.AppDir/usr/bin";
-        const cachedPath = "/cached/bin:/tmp/.mount_T3-Codcache1/usr/bin";
-        const discoveredPath = "/fresh/bin:/tmp/.mount_T3-Codprobe1/usr/bin";
+          "/tmp/.mount_Butlr-Codold123/usr/bin:/launcher/bin:/opt/butlr.AppDir/usr/bin";
+        const cachedPath = "/cached/bin:/tmp/.mount_Butlr-Codcache1/usr/bin";
+        const discoveredPath = "/fresh/bin:/tmp/.mount_Butlr-Codprobe1/usr/bin";
         const retainedPath = "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/butlr.AppDir-backup/bin";
         const cleanInherited = scrub
           ? `/launcher/bin${runtime.APPDIR ? "" : ":/opt/butlr.AppDir/usr/bin"}`
@@ -270,12 +266,15 @@ describe("DesktopShellEnvironment", () => {
     { platform: "darwin" as const, env: { PATH: "/usr/bin" }, expectedPath: "/usr/bin" },
     {
       platform: "linux" as const,
-      env: { APPDIR: "/tmp/.mount_T3-Codnew123", PATH: ":/tmp/.mount_T3-Codold123/bin::/usr/bin:" },
+      env: {
+        APPDIR: "/tmp/.mount_Butlr-Codnew123",
+        PATH: ":/tmp/.mount_Butlr-Codold123/bin::/usr/bin:",
+      },
       expectedPath: "::/usr/bin:",
     },
     {
       platform: "linux" as const,
-      env: { APPDIR: "/tmp/.mount_T3-Codnew123", PATH: "/tmp/.mount_T3-Codnew123/bin" },
+      env: { APPDIR: "/tmp/.mount_Butlr-Codnew123", PATH: "/tmp/.mount_Butlr-Codnew123/bin" },
       expectedPath: undefined,
     },
   ])(

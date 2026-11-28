@@ -46,13 +46,13 @@ it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const workspace = yield* fileSystem.realPath(yield* fileSystem.makeTempDirectoryScoped());
-      yield* fileSystem.writeFileString(`${workspace}/claude`, '#!/bin/bash\nt3_launch "$@"\n');
+      yield* fileSystem.writeFileString(`${workspace}/claude`, '#!/bin/bash\nbutlr_launch "$@"\n');
       yield* fileSystem.chmod(`${workspace}/claude`, 0o755);
       const child = spawnClaudeProbeThroughEnv({
         command: "claude",
         args: ["--probe"],
         cwd: workspace,
-        env: { PATH: `.:${hostPath}`, "BASH_FUNC_t3_launch%%": '() { echo "$PWD $@"; }' },
+        env: { PATH: `.:${hostPath}`, "BASH_FUNC_butlr_launch%%": '() { echo "$PWD $@"; }' },
         // @effect-diagnostics-next-line abortControllerInEffect:off - The launcher exits on its own.
         signal: new AbortController().signal,
       });

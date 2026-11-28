@@ -26,7 +26,12 @@ describe("OtelEnvironment", () => {
       disabled: false,
       warnings: [specIgnored("1")],
     },
-    { name: "butlr 1", env: { BUTLR_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [BUTLR_OFF] },
+    {
+      name: "butlr 1",
+      env: { BUTLR_OTEL_SDK_DISABLED: "1" },
+      disabled: true,
+      warnings: [BUTLR_OFF],
+    },
     {
       name: "butlr false overrides spec true",
       env: { BUTLR_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },

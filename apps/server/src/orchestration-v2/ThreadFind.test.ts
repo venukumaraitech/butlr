@@ -445,21 +445,21 @@ describe("V2 thread find", () => {
   it.effect("searches displayed skill labels and invalidates parsed text when labels change", () =>
     Effect.gen(function* () {
       const projection = yield* setup;
-      yield* putItems([item("skill", 1, "Use $test-t3-app now")]);
+      yield* putItems([item("skill", 1, "Use $test-butlr-app now")]);
       const input = {
         threadId,
         query: "Butlr App Testing",
-        skills: [{ name: "test-t3-app", displayName: "Butlr App Testing" }],
+        skills: [{ name: "test-butlr-app", displayName: "Butlr App Testing" }],
       };
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal((yield* projection.searchThread({ ...input, skills: [] })).totalMatches, 0);
       yield* putItems(
-        [item("skill-plan", 2, "# Verify\nUse $test-t3-app now", "proposed_plan")],
+        [item("skill-plan", 2, "# Verify\nUse $test-butlr-app now", "proposed_plan")],
         "plan",
       );
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal(
-        (yield* projection.searchThread({ ...input, query: "$test-t3-app" })).totalMatches,
+        (yield* projection.searchThread({ ...input, query: "$test-butlr-app" })).totalMatches,
         1,
       );
       assert.equal((yield* projection.searchThread({ ...input, query: "App" })).totalMatches, 2);

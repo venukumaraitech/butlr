@@ -1,9 +1,6 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@butlr/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@butlr/client-runtime/connection";
 import { EnvironmentRpcUnavailableError } from "@butlr/client-runtime/rpc";
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
 import * as Cause from "effect/Cause";

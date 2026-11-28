@@ -92,7 +92,8 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
       Effect.mapError(() => new CliUpdateError({ reason: "Could not list butlr releases." })),
       Effect.timeoutOrElse({
         duration: RELEASE_INDEX_TIMEOUT,
-        orElse: () => Effect.fail(new CliUpdateError({ reason: "Timed out listing butlr releases." })),
+        orElse: () =>
+          Effect.fail(new CliUpdateError({ reason: "Timed out listing butlr releases." })),
       }),
     );
     const releases = yield* decodeReleaseIndex(body).pipe(
@@ -182,7 +183,8 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
       .writeFileString(shimPath, `@echo off\r\n"${input.targetEntryPath}" %*`)
       .pipe(
         Effect.mapError(
-          () => new CliUpdateError({ reason: `Could not rewrite the butlr launcher at ${shimPath}.` }),
+          () =>
+            new CliUpdateError({ reason: `Could not rewrite the butlr launcher at ${shimPath}.` }),
         ),
       );
     return Option.some(shimPath);
@@ -198,7 +200,10 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
   }).pipe(
     Effect.mapError(
       (cause) =>
-        new CliUpdateError({ reason: `Could not repoint the butlr launcher at ${launcher}.`, cause }),
+        new CliUpdateError({
+          reason: `Could not repoint the butlr launcher at ${launcher}.`,
+          cause,
+        }),
     ),
   );
   return Option.some(launcher);

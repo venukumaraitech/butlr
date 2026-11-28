@@ -807,7 +807,9 @@ function ConfiguredCloudLinkRow({
                     "Sign in to make this environment available to your other devices through Butlr Connect.",
                   )
                 : linkRevoked
-                  ? gt("This environment was removed from Butlr Connect. Turn it on to link it again.")
+                  ? gt(
+                      "This environment was removed from Butlr Connect. Turn it on to link it again.",
+                    )
                   : managedTunnelActive
                     ? reachability?.status === "unreachable"
                       ? gt("Butlr Connect is on, but other devices cannot reach this environment.")
@@ -862,7 +864,9 @@ function ConfiguredCloudLinkRow({
           description={
             signedOut
               ? gt("Sign in to send activity to mobile notifications and Live Activities.")
-              : gt("Send activity to mobile notifications and Live Activities without Butlr Connect.")
+              : gt(
+                  "Send activity to mobile notifications and Live Activities without Butlr Connect.",
+                )
           }
           managed={connectDenial}
           control={

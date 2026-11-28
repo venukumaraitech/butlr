@@ -54,7 +54,7 @@ internal object T3ComposerClipboard {
         ClipData.newHtmlText(
           "Butlr",
           text,
-          "<pre data-t3-context-fragment=\"$encoded\">$escaped</pre>"
+          "<pre data-butlr-context-fragment=\"$encoded\">$escaped</pre>"
         )
       }
     )
@@ -75,7 +75,7 @@ internal object T3ComposerClipboard {
       "text" to text,
       "html" to html,
       "fragment" to
-        if (!html.contains("data-t3-context-fragment=")) copied?.second.orEmpty() else ""
+        if (!html.contains("data-butlr-context-fragment=")) copied?.second.orEmpty() else ""
     )
   }
 }

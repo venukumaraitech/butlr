@@ -10,10 +10,7 @@ import {
 } from "@butlr/contracts";
 import { waitForHttpReady } from "@butlr/shared/httpReadiness";
 import * as HostProcess from "@butlr/shared/HostProcess";
-import {
-  resolveNodeExecutable,
-  type NodeRuntimeUnavailableError,
-} from "@butlr/shared/nodeRuntime";
+import { resolveNodeExecutable, type NodeRuntimeUnavailableError } from "@butlr/shared/nodeRuntime";
 import * as NetService from "@butlr/shared/Net";
 import { isCommandAvailable } from "@butlr/shared/shell";
 import * as Clock from "effect/Clock";

@@ -97,7 +97,11 @@ test(
     try {
       await runPromise(settings.apply);
       const project = await butlr.project("demo");
-      const thread = await butlr.thread({ project, title: "Archived elsewhere", messages: ["first"] });
+      const thread = await butlr.thread({
+        project,
+        title: "Archived elsewhere",
+        messages: ["first"],
+      });
       await butlr.open("/settings/archived");
       await expect(screen.getByText("No archived threads")).toBeVisible();
 

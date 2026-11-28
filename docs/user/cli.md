@@ -6,47 +6,47 @@ See [Install Butlr](./install.md#command-line) for installation (`curl -fsSL htt
 
 ## Running and connecting
 
-| Command                  | Description                                                                                                                      |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `butlr [path]` / `butlr start` | Start a foreground server and open the web app (optionally in a project directory).                                              |
-| `butlr serve`               | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                     |
-| `butlr app [path]`          | Open a directory as a project/thread in the running desktop app.                                                                 |
-| `butlr up`                  | Interactive setup for remote access (Butlr Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
-| `butlr connect`             | Manage Butlr Connect (`butlr connect`, `status`, `login`, `logout`, `link`, `unlink`).                                                 |
-| `butlr status`              | Show how other devices can reach this host (`--json`).                                                                           |
-| `butlr pair`                | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                    |
+| Command                        | Description                                                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `butlr [path]` / `butlr start` | Start a foreground server and open the web app (optionally in a project directory).                                                 |
+| `butlr serve`                  | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                        |
+| `butlr app [path]`             | Open a directory as a project/thread in the running desktop app.                                                                    |
+| `butlr up`                     | Interactive setup for remote access (Butlr Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
+| `butlr connect`                | Manage Butlr Connect (`butlr connect`, `status`, `login`, `logout`, `link`, `unlink`).                                              |
+| `butlr status`                 | Show how other devices can reach this host (`--json`).                                                                              |
+| `butlr pair`                   | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                       |
 
 ## Background service and updates
 
-| Command                       | Description                                                                                                                                         |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `butlr service`                  | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
-| `butlr update [version]`         | Update `butlr` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                    |
-| `butlr install` / `butlr uninstall` | Install or remove the `butlr` launcher and background service (keeps `~/.butlr/userdata`).                                                                |
+| Command                             | Description                                                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `butlr service`                     | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
+| `butlr update [version]`            | Update `butlr` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                 |
+| `butlr install` / `butlr uninstall` | Install or remove the `butlr` launcher and background service (keeps `~/.butlr/userdata`).                                                          |
 
 ## Threads, projects, and workflows
 
-| Command       | Description                                                                                                                                                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `butlr thread`   | Script threads on the host (`start`, `send`, `show`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-t3-thread). |
+| Command          | Description                                                                                                                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `butlr thread`   | Script threads on the host (`start`, `send`, `show`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-butlr-thread). |
 | `butlr project`  | Manage projects on the host (e.g. `butlr project add <path> --track <folder>`).                                                                                                                                  |
-| `butlr workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                        |
+| `butlr workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                           |
 
 ## Environments, auth, themes, and policy
 
-| Command          | Description                                                                                                                                            |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Command             | Description                                                                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `butlr environment` | Link or manage peer environments (`butlr environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                                |
 | `butlr auth`        | Manage pairing codes, sessions, and Butlr Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`). |
-| `butlr theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                    |
-| `butlr policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).              |
+| `butlr theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                       |
+| `butlr policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).                 |
 
 ## Diagnostics and maintenance
 
-| Command            | Description                                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Command               | Description                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `butlr doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`).                                       |
 | `butlr browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
 | `butlr trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |
-| `butlr triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Butlr triage playbook.                    |
+| `butlr triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Butlr triage playbook.                 |
 | `butlr feedback`      | Send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |

@@ -118,10 +118,7 @@ import * as ProviderEventLoggers from "@butlr/provider-core/server/ProviderEvent
 import { AGENT_FEEDBACK_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
 import * as ProviderAdapter from "@butlr/provider-core/server/ProviderAdapter";
 import type * as ProviderContinuationRequests from "@butlr/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  PROVIDER_RETRY_BUDGET_MS,
-} from "@butlr/provider-core/server/failure";
+import { makeProviderFailure, PROVIDER_RETRY_BUDGET_MS } from "@butlr/provider-core/server/failure";
 import * as ClaudeAdapterV2 from "./ClaudeAdapterV2.ts";
 import * as IdAllocator from "@butlr/provider-core/server/IdAllocator";
 import * as ProviderInstallationGate from "../../provider/ProviderInstallationGate.ts";
@@ -734,7 +731,7 @@ describe("ClaudeAdapterV2 runtime query policy", () => {
 
 describe("ClaudeAdapterV2 MCP query overrides", () => {
   const BUTLR_MCP_SERVERS = {
-    "butlr": {
+    butlr: {
       type: "http",
       url: "http://127.0.0.1:43123/mcp",
       headers: {
@@ -773,7 +770,9 @@ describe("ClaudeAdapterV2 MCP query overrides", () => {
       ],
       mcpServers: BUTLR_MCP_SERVERS,
     });
-    assert.isFalse(overrides.allowedTools?.includes(ClaudeAdapterV2.CLAUDE_BUTLR_MCP_TOOL_WILDCARD));
+    assert.isFalse(
+      overrides.allowedTools?.includes(ClaudeAdapterV2.CLAUDE_BUTLR_MCP_TOOL_WILDCARD),
+    );
   });
 
   it("invalidates live-query reuse when MCP credentials rotate or tracked folders change", () => {
@@ -837,7 +836,7 @@ describe("ClaudeAdapterV2 MCP query overrides", () => {
       .sort();
 
     // regression: #32022 Claude Plan mode asks before every non-read-only MCP call
-    assert.include(readOnlyToolNames, "mcp__butlr__t3_background_wait");
+    assert.include(readOnlyToolNames, "mcp__butlr__butlr_background_wait");
     assert.deepEqual(
       [...ClaudeAdapterV2.CLAUDE_READ_ONLY_BUTLR_MCP_ALLOWED_TOOLS].sort(),
       readOnlyToolNames,
@@ -899,7 +898,7 @@ describe("ClaudeAdapterV2 native protocol logging", () => {
     assert.deepEqual(overrides, {
       allowedTools: ["Read", "mcp__butlr__*"],
       mcpServers: {
-        "butlr": {
+        butlr: {
           type: "http",
           url: "http://127.0.0.1:43123/mcp",
           headers: {
@@ -967,7 +966,7 @@ describe("ClaudeAdapterV2 Butlr tool instructions", () => {
       resume: false,
       cwd: "/workspace",
       ...(input.mcp
-        ? { mcpServers: { "butlr": { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
+        ? { mcpServers: { butlr: { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
         : {}),
       deviceToolsAvailable: input.deviceToolsAvailable,
       agentFeedback: input.agentFeedback ?? "off",
@@ -1215,7 +1214,7 @@ describe("ClaudeAdapterV2 session permissions", () => {
 
   it("adds a whole-tool session rule when Claude offers no suggestion", () => {
     const result = ClaudeAdapterV2.permissionResultFromDecision({
-      toolName: "mcp__t3__custom_tool",
+      toolName: "mcp__butlr__custom_tool",
       decision: "acceptForSession",
       toolInput: {},
       toolUseID: "tool-2",
@@ -1228,7 +1227,7 @@ describe("ClaudeAdapterV2 session permissions", () => {
     assert.deepEqual(result.updatedPermissions, [
       {
         type: "addRules",
-        rules: [{ toolName: "mcp__t3__custom_tool" }],
+        rules: [{ toolName: "mcp__butlr__custom_tool" }],
         behavior: "allow",
         destination: "session",
       },
@@ -1585,7 +1584,9 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
     Effect.scoped(
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-append-cwd-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-append-cwd-",
+        });
         const plain = yield* startTurnWithLaunchArgs("", cwd);
         const { exit, opened } = yield* startTurnWithLaunchArgs(
           '--append-system-prompt "-- Always answer in English"',
@@ -3414,7 +3415,7 @@ describe("ClaudeAdapterV2 MCP credential channel", () => {
             resume: false,
             cwd: null,
             environment: { PATH: "/usr/bin" },
-            mcpServers: { "butlr": t3McpServer },
+            mcpServers: { butlr: t3McpServer },
           }),
           pathToClaudeCodeExecutable: "/opt/claude/cli.js",
           spawnClaudeCodeProcess: cli.spawn,
@@ -3463,7 +3464,7 @@ describe("ClaudeAdapterV2 MCP credential channel", () => {
 
       assert.deepInclude(cli.controlRequests, {
         subtype: "mcp_set_servers",
-        servers: { "butlr": t3McpServer },
+        servers: { butlr: t3McpServer },
       });
       assert.deepInclude(
         cli.controlRequests.find((request) => Reflect.get(request, "subtype") === "initialize"),
@@ -5161,7 +5162,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-remote-" });
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-remote-cwd-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-remote-cwd-",
+        });
         const remoteFile = path.join(home, "remote-settings.json");
         const sdk = yield* Effect.promise(() =>
           vi.importActual<typeof ClaudeSdk>("@anthropic-ai/claude-agent-sdk"),
@@ -5257,7 +5260,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-launch-" });
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-launch-cwd-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-launch-cwd-",
+        });
         const sdk = yield* Effect.promise(() =>
           vi.importActual<typeof ClaudeSdk>("@anthropic-ai/claude-agent-sdk"),
         );
@@ -5343,7 +5348,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           const home = yield* fileSystem.makeTempDirectoryScoped({
             prefix: "butlr-claude-auto-home-",
           });
-          const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-auto-cwd-" });
+          const cwd = yield* fileSystem.makeTempDirectoryScoped({
+            prefix: "butlr-claude-auto-cwd-",
+          });
           yield* fileSystem.makeDirectory(path.join(cwd, ".claude"));
           if (file !== null) {
             yield* fileSystem.writeFileString(
@@ -5906,7 +5913,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         );
 
         // Project settings beat user settings, and the process env applies only when no file sets it.
-        const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-project-" });
+        const project = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-project-",
+        });
         yield* fileSystem.makeDirectory(path.join(project, ".claude"));
         yield* fileSystem.writeFileString(
           path.join(project, ".claude", "settings.json"),
@@ -6370,7 +6379,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "butlr-claude-skill-dispatch-" });
+        const homePath = yield* fs.makeTempDirectoryScoped({
+          prefix: "butlr-claude-skill-dispatch-",
+        });
         for (const [name, userOnly] of [
           ["interrogate", true],
           ["implement", true],
@@ -8336,8 +8347,12 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           vi.importActual<typeof ClaudeSdk>("@anthropic-ai/claude-agent-sdk"),
         );
         vi.mocked(ClaudeSdk.resolveSettings).mockImplementation(sdk.resolveSettings);
-        const probeCwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-probe-" });
-        const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-project-" });
+        const probeCwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-probe-",
+        });
+        const project = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-project-",
+        });
         const overridden = yield* fileSystem.makeTempDirectoryScoped({
           prefix: "butlr-claude-local-",
         });
@@ -12005,7 +12020,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-compact-" });
-        const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-compact-" });
+        const project = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "butlr-claude-compact-",
+        });
         if (userSettings !== undefined) {
           yield* fileSystem.writeFileString(path.join(home, "settings.json"), userSettings);
         }
@@ -12285,7 +12302,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     }) {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "butlr-claude-stale-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "butlr-claude-stale-",
+      });
       const projectDir = path.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       const transcriptOpened = yield* Deferred.make<void>();

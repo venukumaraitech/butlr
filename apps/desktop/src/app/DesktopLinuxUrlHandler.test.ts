@@ -329,7 +329,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const iconPath = "/home/alice/.local/share/icons/com.butlr.Butlr.desktop.png";
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_T3/resources/icon.png",
+        iconSource: "/tmp/.mount_Butlr/resources/icon.png",
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "Butlr (Alpha)",
           execTarget: "/home/alice/Applications/Butlr.AppImage",
@@ -348,7 +348,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const recorded = emptyRecording();
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_T3/resources/icon.png",
+        iconSource: "/tmp/.mount_Butlr/resources/icon.png",
         iconWriteError: PlatformError.systemError({
           _tag: "PermissionDenied",
           module: "FileSystem",

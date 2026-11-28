@@ -3255,7 +3255,7 @@ describe("CursorAdapterV2", () => {
     };
 
     assert.deepEqual(cursorMcpServers(mcpSession), {
-      "butlr": {
+      butlr: {
         type: "http",
         url: "http://127.0.0.1:43123/mcp",
         headers: {

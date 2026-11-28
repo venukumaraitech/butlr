@@ -9,10 +9,7 @@ import {
   snoozeWakeLabel,
   threadWokeAt,
 } from "@butlr/client-runtime/state/thread-settled";
-import {
-  hasUnseenRunFailure,
-  type SnoozePreset,
-} from "@butlr/client-runtime/state/thread-settled";
+import { hasUnseenRunFailure, type SnoozePreset } from "@butlr/client-runtime/state/thread-settled";
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
 import { resolveThreadConnectionStatus } from "@butlr/client-runtime/state/models";
 import {

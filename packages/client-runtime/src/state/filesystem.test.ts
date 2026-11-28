@@ -71,10 +71,10 @@ describe("filesystem read access", () => {
 
 describe("filesystem browse model", () => {
   it("derives the browse target and navigation state", () => {
-    expect(getFilesystemBrowsePath("~/projects/butlr")).toEqual({
+    expect(getFilesystemBrowsePath("~/projects/t3")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "butlr",
+      filterQuery: "t3",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -115,8 +115,8 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("butlr"), entry("my-butlr")], "butlr")).toEqual({
-      name: "butlr",
+    expect(getFilesystemBrowseTabCompletion([entry("t3code"), entry("my-t3code")], "t3")).toEqual({
+      name: "t3code",
       isComplete: true,
     });
     expect(
@@ -125,7 +125,7 @@ describe("filesystem browse model", () => {
         "op",
       ),
     ).toEqual({ name: "Open", isComplete: false });
-    expect(getFilesystemBrowseTabCompletion([entry("butlr")], "tcd")).toBeNull();
+    expect(getFilesystemBrowseTabCompletion([entry("t3code")], "tcd")).toBeNull();
     // A decomposed and a composed name share their composed prefix.
     expect(
       getFilesystemBrowseTabCompletion([entry("e\u0301clair"), entry("\u00e9cole")], "\u00e9"),
@@ -193,7 +193,7 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-butlr", "butlr", "cotton", "Butlr-old", ".butlr", "docs"].map((name) => ({
+  const entries = ["my-t3code", "t3code", "cotton", "T3Code-old", ".t3", "docs"].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));
@@ -201,13 +201,13 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("keeps every visible entry in order for an empty query", () => {
-    expect(names("")).toEqual(["my-butlr", "butlr", "cotton", "Butlr-old", "docs"]);
+    expect(names("")).toEqual(["my-t3code", "t3code", "cotton", "T3Code-old", "docs"]);
   });
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["butlr", "Butlr-old", "my-butlr"]);
-    expect(names("t3c")).toEqual(["butlr", "Butlr-old", "my-butlr"]);
-    expect(names("tcd")).toEqual(["butlr", "Butlr-old", "my-butlr"]);
+    expect(names("code")).toEqual(["t3code", "T3Code-old", "my-t3code"]);
+    expect(names("t3c")).toEqual(["t3code", "T3Code-old", "my-t3code"]);
+    expect(names("tcd")).toEqual(["t3code", "T3Code-old", "my-t3code"]);
     expect(names("xyz")).toEqual([]);
   });
 
@@ -223,8 +223,8 @@ describe("browse entry filtering", () => {
   });
 
   it("shows dot folders only when the query starts with a dot", () => {
-    expect(names("butlr")).not.toContain(".butlr");
-    expect(filterFilesystemBrowseEntries(entries, ".butlr")).toEqual({
+    expect(names("t3")).not.toContain(".t3");
+    expect(filterFilesystemBrowseEntries(entries, ".t3")).toEqual({
       visibleEntries: [entries[4]],
       exactEntry: entries[4],
     });

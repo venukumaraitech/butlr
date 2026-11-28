@@ -2764,9 +2764,7 @@ export function makeClaudeQueryOptions(input: {
             : BUTLR_ORCHESTRATION_INSTRUCTIONS +
               CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS +
               CLAUDE_SEND_TO_USER_INSTRUCTIONS +
-              (deviceInstructions
-                ? `\n${BUTLR_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
-                : "")),
+              (deviceInstructions ? `\n${BUTLR_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n` : "")),
         ...launchAppendSystemPrompt,
       ].join("\n\n"),
     },
@@ -2883,22 +2881,22 @@ export const CLAUDE_BUTLR_MCP_TOOL_WILDCARD = "mcp__butlr__*";
 export const CLAUDE_READ_ONLY_BUTLR_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__butlr__orchestrator_capabilities",
   "mcp__butlr__list_scheduled_tasks",
-  "mcp__butlr__t3_background_wait",
-  "mcp__butlr__t3_thread_list",
-  "mcp__butlr__t3_thread_wait",
-  "mcp__butlr__t3_worktree_status",
-  "mcp__butlr__t3_worktree_list",
-  "mcp__butlr__t3_project_list",
-  "mcp__butlr__t3_project_read",
-  "mcp__butlr__t3_thread_search",
-  "mcp__butlr__t3_preview_list",
-  "mcp__butlr__t3_environment_read",
-  "mcp__butlr__t3_environment_links",
-  "mcp__butlr__t3_theme_read",
+  "mcp__butlr__butlr_background_wait",
+  "mcp__butlr__butlr_thread_list",
+  "mcp__butlr__butlr_thread_wait",
+  "mcp__butlr__butlr_worktree_status",
+  "mcp__butlr__butlr_worktree_list",
+  "mcp__butlr__butlr_project_list",
+  "mcp__butlr__butlr_project_read",
+  "mcp__butlr__butlr_thread_search",
+  "mcp__butlr__butlr_preview_list",
+  "mcp__butlr__butlr_environment_read",
+  "mcp__butlr__butlr_environment_links",
+  "mcp__butlr__butlr_theme_read",
   "mcp__butlr__html_preview",
   "mcp__butlr__html_render",
   "mcp__butlr__send_to_user",
-  "mcp__butlr__t3_submit_output",
+  "mcp__butlr__butlr_submit_output",
 ];
 
 // The name this adapter registers Butlr's MCP server under, and so the one Claude gives for it.

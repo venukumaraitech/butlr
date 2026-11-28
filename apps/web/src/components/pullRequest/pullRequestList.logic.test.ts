@@ -108,7 +108,12 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", host: "github.com", repository: "venukumaraitech/butlr", number: 2 },
+      {
+        projectId: "project-1",
+        host: "github.com",
+        repository: "venukumaraitech/butlr",
+        number: 2,
+      },
     ]);
   });
 
@@ -148,7 +153,7 @@ describe("visible pull request line-count targets", () => {
       withDiffStat(
         own,
         mergePullRequestDiffStats(stats, [
-          { ...stat, repository: "PingDotGG/Butlr", additions: 7 },
+          { ...stat, repository: "Venukumaraitech/Butlr", additions: 7 },
         ]),
       ),
     ).toMatchObject({ additions: 7, deletions: 2 });

@@ -5173,7 +5173,7 @@ describe("OrchestratorMcpService provider resolution", () => {
   it.effect("a task may pick the agent's own mode only from a full-access parent", () =>
     Effect.gen(function* () {
       const agentId = ProviderInstanceId.make("acp-agent");
-      const mode = [{ id: "_t3/session-mode", value: "yolo" }] as const;
+      const mode = [{ id: "_butlr/session-mode", value: "yolo" }] as const;
       const delegateFrom = (
         runtimeMode: "approval-required" | "full-access",
         held: ReadonlyArray<{ readonly id: string; readonly value: unknown }> | undefined,
@@ -5232,7 +5232,7 @@ describe("OrchestratorMcpService provider resolution", () => {
                   capabilities: {
                     optionDescriptors: [
                       {
-                        id: "_t3/session-mode",
+                        id: "_butlr/session-mode",
                         label: "Mode",
                         type: "select",
                         role: "mode",

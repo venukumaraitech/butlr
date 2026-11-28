@@ -327,7 +327,7 @@ describe("ssh tunnel scripts", () => {
           "#!/bin/sh\necho 'download attempt' >&2\necho 'curl: (6) Could not resolve host: github.com' >&2\nexit 6\n",
           { mode: 0o755 },
         );
-        const runner = NodePath.join(root, "run-t3.sh");
+        const runner = NodePath.join(root, "run-butlr.sh");
         NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
         const result = NodeChildProcess.spawnSync("sh", [runner, "--version"], {
           encoding: "utf8",
@@ -338,7 +338,10 @@ describe("ssh tunnel scripts", () => {
           assert.include(result.stderr, "download attempt");
           // A bare curl error does not tell the user that butlr itself could not be downloaded.
           assert.include(result.stderr, ARCHIVE.archiveVersion);
-          assert.include(result.stderr, "https://github.com/venukumaraitech/butlr/releases/download");
+          assert.include(
+            result.stderr,
+            "https://github.com/venukumaraitech/butlr/releases/download",
+          );
         } else {
           assert.notInclude(result.stderr, "download attempt");
           assert.include(result.stderr, "has no butlr release archive.");
@@ -372,7 +375,7 @@ describe("ssh tunnel scripts", () => {
           `#!/bin/sh\ncase "$1" in --version) echo "butlr v${installed}"; exit ${status} ;; *) echo "host butlr $*" ;; esac\n`,
           { mode: 0o755 },
         );
-        const runner = NodePath.join(root, "run-t3.sh");
+        const runner = NodePath.join(root, "run-butlr.sh");
         NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
         const result = NodeChildProcess.spawnSync("sh", [runner, "serve"], {
           encoding: "utf8",
@@ -442,7 +445,7 @@ describe("ssh tunnel scripts", () => {
         `#!/bin/sh\nfor last; do :; done\nfor a; do case "$a" in http*) src="${release}/\${a##*/}" ;; esac; done\nexec cat "$src" > "$last"\n`,
         { mode: 0o755 },
       );
-      const runner = NodePath.join(root, "run-t3.sh");
+      const runner = NodePath.join(root, "run-butlr.sh");
       NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
       const result = NodeChildProcess.spawnSync(NodePath.join(bin, "sh"), [runner, "--version"], {
         encoding: "utf8",
@@ -481,7 +484,7 @@ describe("ssh tunnel scripts", () => {
         '#!/bin/sh\necho "download attempt" >&2\nexit 1\n',
         { mode: 0o755 },
       );
-      const runner = NodePath.join(root, "run-t3.sh");
+      const runner = NodePath.join(root, "run-butlr.sh");
       NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
       const result = NodeChildProcess.spawnSync(NodePath.join(bin, "sh"), [runner, "--version"], {
         encoding: "utf8",
@@ -1307,7 +1310,7 @@ describe("ssh tunnel scripts", () => {
             Effect.ignore,
           ),
         );
-        const serverScript = path.join(home, "fake-t3.cjs");
+        const serverScript = path.join(home, "fake-butlr.cjs");
         yield* fs.writeFileString(serverScript, fakeT3Serve(publishDelayMs));
         const wrapperScript = path.join(home, "wrapper.cjs");
         yield* fs.writeFileString(
@@ -1408,7 +1411,7 @@ server.listen(Number(flag("--port") ?? 0), "127.0.0.1", () => {
       const realSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "butlr-stale-pid-" });
       const home = `${root}/home`;
-      const fakeServer = `${root}/fake-t3.cjs`;
+      const fakeServer = `${root}/fake-butlr.cjs`;
       yield* fs.makeDirectory(home, { recursive: true });
       yield* fs.writeFileString(fakeServer, FAKE_SERVER);
       // Runs the remote command locally under the temp HOME. setsid keeps a launched server alive
@@ -1535,7 +1538,7 @@ server.listen(Number(flag("--port") ?? 0), "127.0.0.1", () => {
     Effect.gen(function* () {
       const { fs, home, fakeServer, sshAsLocalShell, stateDir } =
         yield* prepare("an unrelated process");
-      const updatedServer = `${home}/fake-t3-next.cjs`;
+      const updatedServer = `${home}/fake-butlr-next.cjs`;
       yield* fs.writeFileString(updatedServer, FAKE_SERVER);
       const renamed = { ...target, alias: "devbox-renamed" };
       const launch = (
@@ -1815,7 +1818,7 @@ const canBind = (port) =>
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "butlr-archive-launch-" });
       const home = `${root}/home`;
       const stateDir = `${home}/.butlr/ssh-launch/test-state`;
-      const fakeT3 = `${root}/fake-t3.cjs`;
+      const fakeT3 = `${root}/fake-butlr.cjs`;
       yield* fs.makeDirectory(stateDir, { recursive: true });
       yield* fs.writeFileString(`${stateDir}/port`, `${yield* freeLoopbackPort}\n`);
       yield* fs.writeFileString(fakeT3, FAKE_BUTLR);

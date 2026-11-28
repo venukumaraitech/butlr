@@ -20,7 +20,9 @@ test(
         return null;
       });
 
-    const project = await butlr.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
+    const project = await butlr.project("demo", {
+      [FILE]: "static void Main() {}\nProgram body\n",
+    });
     const thread = await butlr.thread({ project, title: "Mention", messages: ["Show me around"] });
     await butlr.open(thread);
 

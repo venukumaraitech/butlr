@@ -18,18 +18,18 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
     "@butlr/contracts": "workspace:*",
     "@butlr/provider-core": "workspace:*",
     "@butlr/shared": "workspace:*",
     "@butlr/source-control-core": "workspace:*",
+    "@effect/platform-node": "catalog:",
     "effect": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
+    "@butlr/source-control-testing": "workspace:*",
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
-    "@butlr/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

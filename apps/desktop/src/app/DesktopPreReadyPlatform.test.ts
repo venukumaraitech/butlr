@@ -36,7 +36,7 @@ vi.mock("electron", () => ({
     setDesktopName: setDesktopNameMock,
     getVersion: () => "0.0.37",
     isPackaged: true,
-    getAppPath: () => "/tmp/.mount_T3/resources/app.asar",
+    getAppPath: () => "/tmp/.mount_Butlr/resources/app.asar",
     commandLine: {
       appendSwitch: appendSwitchMock,
       getSwitchValue: getSwitchValueMock,
@@ -133,7 +133,7 @@ describe("DesktopPreReadyPlatform", () => {
     let desktopName = "butlr.desktop";
     let desktopEntry = previousEntry;
     let iconInstalled = false;
-    const iconSource = "/tmp/.mount_T3/resources/app.asar/apps/desktop/prod-resources/icon.png";
+    const iconSource = "/tmp/.mount_Butlr/resources/app.asar/apps/desktop/prod-resources/icon.png";
     const iconPath = "/xdg/icons/com.butlr.Butlr.desktop.png";
     const iconBytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
     readFileSyncMock.mockImplementation((path: string) => {
@@ -171,10 +171,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
         assert.include(identity.desktopEntry ?? "", "Name=Butlr (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/butlr;");
-        assert.include(
-          identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/com.butlr.Butlr.desktop.png",
-        );
+        assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/com.butlr.Butlr.desktop.png");
         assert.equal(
           copyFileSyncMock.mock.calls.length,
           0,

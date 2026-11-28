@@ -124,7 +124,9 @@ export const feedbackCommand = Command.make("feedback", {
     Flag.withDescription("What went wrong."),
   ),
   subject: Flag.String("subject").pipe(
-    Flag.withDescription("The Butlr tool name, butlr command such as `butlr thread send`, or `general`."),
+    Flag.withDescription(
+      "The Butlr tool name, butlr command such as `butlr thread send`, or `general`.",
+    ),
   ),
   expected: Flag.String("expected").pipe(Flag.withDescription("What you expected.")),
   actual: Flag.String("actual").pipe(Flag.withDescription("What happened instead.")),

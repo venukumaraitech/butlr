@@ -28,15 +28,23 @@ describe("connectAuth", () => {
   });
 
   it("rejects authorize requests missing state, challenge, or port", () => {
-    expect(readConnectAuthorizeRequest(new URL("https://app.butlr.example.com/connect"))).toBeNull();
     expect(
-      readConnectAuthorizeRequest(new URL("https://app.butlr.example.com/connect#state=abc&port=34338")),
+      readConnectAuthorizeRequest(new URL("https://app.butlr.example.com/connect")),
     ).toBeNull();
     expect(
-      readConnectAuthorizeRequest(new URL("https://app.butlr.example.com/connect#challenge=abc&port=34338")),
+      readConnectAuthorizeRequest(
+        new URL("https://app.butlr.example.com/connect#state=abc&port=34338"),
+      ),
     ).toBeNull();
     expect(
-      readConnectAuthorizeRequest(new URL("https://app.butlr.example.com/connect#state=abc&challenge=abc")),
+      readConnectAuthorizeRequest(
+        new URL("https://app.butlr.example.com/connect#challenge=abc&port=34338"),
+      ),
+    ).toBeNull();
+    expect(
+      readConnectAuthorizeRequest(
+        new URL("https://app.butlr.example.com/connect#state=abc&challenge=abc"),
+      ),
     ).toBeNull();
   });
 

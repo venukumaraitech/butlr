@@ -1958,7 +1958,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             ? {
                 mcpServers: {
                   // Muse's required default fails runs if Butlr are unreachable; make them optional.
-                  "butlr": {
+                  butlr: {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,

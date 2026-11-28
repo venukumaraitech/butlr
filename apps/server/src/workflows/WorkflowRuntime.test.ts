@@ -376,7 +376,7 @@ it.effect("a file given up on registers nothing into the file that loads after i
     const { at, fileSystem } = yield* setup();
     yield* fileSystem.writeFileString(
       at("slow.ts"),
-      'await new Promise((resolve) => { globalThis.t3TestResume = resolve; });\nT3.workflow("slow", { version: 1, payload: Schema.Struct({}) }, () => Effect.void);\n',
+      'await new Promise((resolve) => { globalThis.t3TestResume = resolve; });\nButlr.workflow("slow", { version: 1, payload: Schema.Struct({}) }, () => Effect.void);\n',
     );
     // The second file goes on loading until the first one's top level has run to its end.
     yield* fileSystem.writeFileString(

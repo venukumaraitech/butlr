@@ -13,12 +13,7 @@ import {
 } from "@butlr/client-runtime/environment";
 import { createModelSelection } from "@butlr/shared/model";
 import { DEFAULT_UNIFIED_SETTINGS } from "@butlr/contracts/settings";
-import {
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-} from "@butlr/contracts";
+import { EnvironmentId, ProjectId, ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

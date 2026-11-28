@@ -12,7 +12,9 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "Butlr tool name, `butlr` command, or `general`." }),
+  subject: Schema.String.annotate({
+    description: "Butlr tool name, `butlr` command, or `general`.",
+  }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -215,7 +217,7 @@ export const FEEDBACK_SUBJECT_MESSAGE =
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `butlr-direct` for Butlr it keeps out of Code Mode.
-const BUTLR_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|butlr[-_]?code(?:[-_]direct)?[.:/])/iu;
+const BUTLR_PREFIX = /^(?:mcp__butlr(?:[-_]direct)?__|butlr(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered Butlr tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

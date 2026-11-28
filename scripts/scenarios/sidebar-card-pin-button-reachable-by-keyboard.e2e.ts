@@ -7,7 +7,11 @@ test(
   WEB,
   async ({ butlr, app, screen, browser }) => {
     const project = await butlr.project("demo");
-    const open = await butlr.thread({ project, title: "Keep this thread open", messages: ["first"] });
+    const open = await butlr.thread({
+      project,
+      title: "Keep this thread open",
+      messages: ["first"],
+    });
     await butlr.thread({ project, title: "Pin with keyboard", messages: ["first"] });
     await butlr.thread({ project, title: "Other card", messages: ["first"] });
     await butlr.open(open);

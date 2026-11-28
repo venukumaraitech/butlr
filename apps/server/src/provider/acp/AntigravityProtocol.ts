@@ -479,7 +479,7 @@ function stripAntigravityToolSummary(value: unknown): unknown {
 /**
  * agy adds its own `toolSummary` to MCP call arguments. Butlr records its MCP results under the
  * arguments it received, so the summary is dropped before the shared adapter matches them.
- * Untitled updates cannot be identified and are stripped too; titled non-T3 calls keep it.
+ * Untitled updates cannot be identified and are stripped too; titled non-Butlr calls keep it.
  */
 function withoutT3McpToolSummary(
   update: Extract<
@@ -510,7 +510,7 @@ function withoutT3McpToolSummary(
 }
 
 /** Stands in for a content entry the size limits removed or cut, so its paths read as unknown. */
-const UNREAD_TOOL_CONTENT = { type: "_t3_unknown", originalType: "unread", raw: null } as const;
+const UNREAD_TOOL_CONTENT = { type: "_butlr_unknown", originalType: "unread", raw: null } as const;
 
 function namesSamePaths(
   sent: { readonly content: ReadonlyArray<unknown> },

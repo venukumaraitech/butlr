@@ -16,7 +16,7 @@ export const RELAY_HEALTH_RESPONSE_TYP = "butlr-env-health+jwt";
 export const RELAY_ACTIVITY_PUBLISH_TYP = "butlr-env-activity+jwt";
 export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "butlr-env-managed-tunnel-recovery+jwt";
 export const RELAY_HOOK_DELIVERY_TYP = "butlr-relay-hook-delivery+jwt";
-export const RELAY_HOOK_DELIVERY_HEADER = "x-t3-relay-delivery";
+export const RELAY_HOOK_DELIVERY_HEADER = "x-butlr-relay-delivery";
 
 export class RelayJwtError extends Schema.TaggedError<RelayJwtError>()("RelayJwtError", {
   operation: Schema.Literals(["sign", "verify", "decode"]),

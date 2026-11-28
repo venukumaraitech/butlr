@@ -1,7 +1,4 @@
-import type {
-  EnvironmentPresentation,
-  PreparedConnection,
-} from "@butlr/client-runtime/connection";
+import type { EnvironmentPresentation, PreparedConnection } from "@butlr/client-runtime/connection";
 import { connectionCatalogDisplayUrl } from "@butlr/client-runtime/connection";
 import type { EnvironmentId, ServerConfig } from "@butlr/contracts";
 import * as Option from "effect/Option";

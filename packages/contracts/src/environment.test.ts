@@ -28,7 +28,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "butlr-launcher", launcher: "/opt/bin/butlr ", baseDir: " /data/butlr " };
+    const spaced = {
+      kind: "butlr-launcher",
+      launcher: "/opt/bin/butlr ",
+      baseDir: " /data/butlr ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,

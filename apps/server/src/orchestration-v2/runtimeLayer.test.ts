@@ -3697,7 +3697,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       assert.instanceOf(staleWorkspaceUpdate, Orchestrator.OrchestratorDispatchError);
       const projectionAfterStaleWorkspaceUpdate = yield* orchestrator.getThreadProjection(threadId);
       assert.equal(projectionAfterStaleWorkspaceUpdate.thread.branch, "feature/v2");
-      assert.equal(projectionAfterStaleWorkspaceUpdate.thread.worktreePath, "/tmp/butlr-v2-worktree");
+      assert.equal(
+        projectionAfterStaleWorkspaceUpdate.thread.worktreePath,
+        "/tmp/butlr-v2-worktree",
+      );
       const pullRequestSnapshot = yield* orchestrator.getShellSnapshot();
       const pullRequest = {
         projectId,
@@ -4053,7 +4056,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`branch-pr-link-${index}`),
           threadId,
           host: "GitHub.com",
-          repository: "Pingdotgg/Butlr",
+          repository: "Venukumaraitech/Butlr",
           number,
           url: `https://github.com/venukumaraitech/butlr/pull/${number}`,
           source: "manual",
@@ -4179,7 +4182,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       );
       // A branch that moved on to a new pull request does not drag the old one along.
       assert.deepEqual(
-        yield* linkedNumbers("repository-pr-same", { repository: "venukumaraitech/butlr", number: 2 }),
+        yield* linkedNumbers("repository-pr-same", {
+          repository: "venukumaraitech/butlr",
+          number: 2,
+        }),
         ["venukumaraitech/butlr#2"],
       );
     }),
@@ -4204,7 +4210,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "GitHub.com", repository: "Pingdotgg/Butlr" };
+      const key = { host: "GitHub.com", repository: "Venukumaraitech/Butlr" };
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -4219,7 +4225,11 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const linked = yield* orchestrator.getThreadShell(threadId);
       assert.deepEqual(
         linked?.pullRequests?.map(({ host, repository, number }) => ({ host, repository, number })),
-        [1, 2].map((number) => ({ host: "github.com", repository: "venukumaraitech/butlr", number })),
+        [1, 2].map((number) => ({
+          host: "github.com",
+          repository: "venukumaraitech/butlr",
+          number,
+        })),
       );
       yield* orchestrator.dispatch({
         type: "thread.pull-request.unlink",
@@ -4299,7 +4309,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const key = {
         tracker: IssueTrackerKind.make("github"),
         host: "GitHub.com",
-        scope: "Pingdotgg/Butlr",
+        scope: "Venukumaraitech/Butlr",
         key: "42",
       };
       yield* orchestrator.dispatch({
@@ -4340,7 +4350,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         [
           {
             host: "github.com",
-            scope: "Pingdotgg/Butlr",
+            scope: "Venukumaraitech/Butlr",
             key: "42",
             source: "manual",
             title: "Issue links",
@@ -5134,7 +5144,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             repository: "venukumaraitech/butlr",
             number,
             watching: true,
-            link: { url: `https://github.com/venukumaraitech/butlr/pull/${number}`, source: "agent" },
+            link: {
+              url: `https://github.com/venukumaraitech/butlr/pull/${number}`,
+              source: "agent",
+            },
           });
         }
 
@@ -5856,7 +5869,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             repository: "venukumaraitech/butlr",
             number,
             watching: true,
-            link: { url: `https://github.com/venukumaraitech/butlr/pull/${number}`, source: "agent" },
+            link: {
+              url: `https://github.com/venukumaraitech/butlr/pull/${number}`,
+              source: "agent",
+            },
           });
         }
         if (busy) {
@@ -5983,7 +5999,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             repository: "venukumaraitech/butlr",
             number,
             watching: true,
-            link: { url: `https://github.com/venukumaraitech/butlr/pull/${number}`, source: "agent" },
+            link: {
+              url: `https://github.com/venukumaraitech/butlr/pull/${number}`,
+              source: "agent",
+            },
           });
         }
 

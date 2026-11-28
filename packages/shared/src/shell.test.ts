@@ -227,11 +227,9 @@ describe("readEnvironmentFromLoginShell", () => {
         options: { encoding: "utf8"; timeout: number },
       ) => string
     >(() =>
-      [
-        "__BUTLR_ENV_CUSTOM_VAR_START__",
-        "  first\nsecond  ",
-        "__BUTLR_ENV_CUSTOM_VAR_END__",
-      ].join("\n"),
+      ["__BUTLR_ENV_CUSTOM_VAR_START__", "  first\nsecond  ", "__BUTLR_ENV_CUSTOM_VAR_END__"].join(
+        "\n",
+      ),
     );
 
     expect(readEnvironmentFromLoginShell("/bin/zsh", ["CUSTOM_VAR"], execFile)).toEqual({
@@ -1885,7 +1883,11 @@ describe("pathSetupCommand", () => {
   });
 
   it("writes the startup file fish and zsh read, under XDG_CONFIG_HOME or ZDOTDIR", () => {
-    const setup = { directory: "/opt/butlr/bin", home: "/home/theo", shell: "/usr/bin/fish" } as const;
+    const setup = {
+      directory: "/opt/butlr/bin",
+      home: "/home/theo",
+      shell: "/usr/bin/fish",
+    } as const;
     expect(pathSetup({ ...setup, platform: "linux", configHome: "/home/theo/cfg" })?.file).toBe(
       "/home/theo/cfg/fish/config.fish",
     );

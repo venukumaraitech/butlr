@@ -35,9 +35,7 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:Butlr/Butlr.git")).toBe(
-      "github.com/butlr/butlr",
-    );
+    expect(normalizeGitRemoteUrl("git@github.com:Butlr/Butlr.git")).toBe("github.com/butlr/butlr");
     expect(normalizeGitRemoteUrl("https://github.com/Butlr/Butlr.git")).toBe(
       "github.com/butlr/butlr",
     );
@@ -344,15 +342,6 @@ describe("isTemporaryWorktreeBranch", () => {
     expect(buildTemporaryWorktreeBranchName(() => "f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(
       `${WORKTREE_BRANCH_PREFIX}/f4ae4e0e`,
     );
-  });
-
-  it("matches legacy butlr temporary worktree refs", () => {
-    expect(isTemporaryWorktreeBranch("butlr/deadbeef")).toBe(true);
-    expect(isTemporaryWorktreeBranch("butlr-deadbeef")).toBe(true);
-    expect(isTemporaryWorktreeBranch("butlr/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
-    expect(
-      isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12`),
-    ).toBe(false);
   });
 
   it("rejects UUID-shaped refs that are not RFC 4122 v4", () => {

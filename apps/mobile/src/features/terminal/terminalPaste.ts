@@ -1,8 +1,4 @@
-import {
-  chunkTerminalWrite,
-  terminalWritePhase,
-  type TerminalWriteInput,
-} from "@butlr/contracts";
+import { chunkTerminalWrite, terminalWritePhase, type TerminalWriteInput } from "@butlr/contracts";
 
 import { encodeTerminalPaste } from "./terminalInput";
 

@@ -70,7 +70,12 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
         }),
       ).toBe(`sudo env "PATH=$PATH" butlr browser setup --base-dir '/srv/butlr home'`);
       expect(
-        yield* rootCommand({ node: "/opt/butlr/butlr", entry: "/opt/butlr/butlr", executable: true, args }),
+        yield* rootCommand({
+          node: "/opt/butlr/butlr",
+          entry: "/opt/butlr/butlr",
+          executable: true,
+          args,
+        }),
       ).toBe("sudo /opt/butlr/butlr browser setup --base-dir '/srv/butlr home'");
     }),
   );
@@ -175,7 +180,10 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
         'butlr doctor "--base-dir" "C:\\Users\\Jane Doe\\.butlr"',
       );
       expect(
-        (yield* resolveHostCliCommand("doctor", ["--base-dir", "C:\\Butlr\\\u201CArchive\u201D"]).pipe(
+        (yield* resolveHostCliCommand("doctor", [
+          "--base-dir",
+          "C:\\Butlr\\\u201CArchive\u201D",
+        ]).pipe(
           Effect.provideService(HostProcess.Platform, "win32"),
           Effect.provideService(HostProcess.Environment, { PATH: "" }),
           Effect.provideService(HostProcess.ExecutablePath, "C:\\butlr.exe"),

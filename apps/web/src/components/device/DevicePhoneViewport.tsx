@@ -1,10 +1,7 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
 import type { PhoneViewer } from "@butlr/client-runtime/device/phone-viewer";
-import type {
-  DeviceAccessorySource,
-  DeviceModelSource,
-} from "@butlr/client-runtime/device/model";
+import type { DeviceAccessorySource, DeviceModelSource } from "@butlr/client-runtime/device/model";
 import type { DeviceShapeProfile } from "@butlr/client-runtime/device/shape-profile";
 import type { createPhoneInteraction } from "@butlr/client-runtime/device/phone-interaction";
 import type { DeviceScreenSize, DeviceStreamClient } from "@butlr/client-runtime/device/stream";

@@ -23,7 +23,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/Butlr/${path}/23897`;
+      const url = `https://git.cafe/Venukumaraitech/Butlr/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
         repository: "venukumaraitech/butlr",
@@ -209,7 +209,7 @@ describe("sourceControlClients.isSameChangeRequest", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/Butlr/pull/42/files",
+        "https://github.com/Venukumaraitech/Butlr/pull/42/files",
       ),
     ).toBe(true);
   });
@@ -318,10 +318,7 @@ describe("sourceControlClients repository keys", () => {
   it.each([
     ["git@github.com:Butlr/Butlr.git", "github.com/butlr/butlr"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
-    [
-      "git@ssh.dev.azure.com:v3/Butlr/Platform/Butlr",
-      "dev.azure.com/butlr/platform/_git/butlr",
-    ],
+    ["git@ssh.dev.azure.com:v3/Butlr/Platform/Butlr", "dev.azure.com/butlr/platform/_git/butlr"],
     [
       "Butlr@vs-ssh.visualstudio.com:v3/Butlr/Platform/Butlr",
       "butlr.visualstudio.com/platform/_git/butlr",

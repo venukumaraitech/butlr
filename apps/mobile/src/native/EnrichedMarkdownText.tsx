@@ -390,7 +390,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     return {
       linkTextByUrl,
       htmlAttributes: {
-        "data-t3-context-fragment": encodeURIComponent(props.contextClipboardFragment!),
+        "data-butlr-context-fragment": encodeURIComponent(props.contextClipboardFragment!),
       },
       mimeTypes: { "app.butlr.context-fragment": props.contextClipboardFragment! },
     };

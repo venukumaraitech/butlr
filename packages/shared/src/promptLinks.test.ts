@@ -129,9 +129,9 @@ describe("link round trips", () => {
     expect(promptLinkAppPath("https://app.butlr.example.com/threads/env-1/thread-1")).toBe(
       "/env-1/thread-1",
     );
-    expect(promptLinkAppPath("https://app.butlr.example.com/threads/env-1/thread-1?prompt=go")).toBe(
-      "/env-1/thread-1?prompt=go",
-    );
+    expect(
+      promptLinkAppPath("https://app.butlr.example.com/threads/env-1/thread-1?prompt=go"),
+    ).toBe("/env-1/thread-1?prompt=go");
     // The web app's own thread route, reloaded, is no link.
     expect(promptLinkAppPath("https://app.butlr.example.com/env-1/thread-1")).toBeNull();
     expect(promptLinkAppPath("https://app.butlr.example.com/threads/env-1")).toBeNull();
@@ -144,7 +144,9 @@ describe("link round trips", () => {
     const canParse = URL.canParse;
     Reflect.deleteProperty(URL, "canParse");
     try {
-      expect(promptLinkAppPath("https://app.butlr.example.com/new?prompt=hi")).toBe("/new?prompt=hi");
+      expect(promptLinkAppPath("https://app.butlr.example.com/new?prompt=hi")).toBe(
+        "/new?prompt=hi",
+      );
       expect(promptLinkAppPath("https://app.butlr.example.com/")).toBeNull();
       expect(promptLinkAppPath("not a url")).toBeNull();
     } finally {

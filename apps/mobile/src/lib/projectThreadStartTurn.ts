@@ -9,10 +9,7 @@ import {
   type ProviderInteractionMode,
   type RuntimeMode,
 } from "@butlr/contracts";
-import {
-  deriveThreadTitleSeed,
-  threadTitleTextFromPrompt,
-} from "@butlr/client-runtime/operations";
+import { deriveThreadTitleSeed, threadTitleTextFromPrompt } from "@butlr/client-runtime/operations";
 import { splitsSurrogatePair } from "@butlr/shared/assistantCitations";
 import { msg } from "gt-react-native";
 

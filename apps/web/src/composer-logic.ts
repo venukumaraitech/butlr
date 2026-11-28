@@ -1,9 +1,5 @@
 import type { ClientSettings } from "@butlr/contracts/settings";
-import type {
-  AssistantCitation,
-  EnvironmentId,
-  ResolvedKeybindingsConfig,
-} from "@butlr/contracts";
+import type { AssistantCitation, EnvironmentId, ResolvedKeybindingsConfig } from "@butlr/contracts";
 import type { ComposerPathSearchTarget } from "@butlr/client-runtime/state/threads";
 import {
   serializeAssistantCitation,

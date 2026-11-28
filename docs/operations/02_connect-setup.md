@@ -1,6 +1,6 @@
 # Butlr Connect setup
 
-Deployment and client configuration for Butlr Connect. See [Butlr Connect](../internals/06_t3-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
+Deployment and client configuration for Butlr Connect. See [Butlr Connect](../internals/06_butlr-connect.md) for trust boundaries and [infra/relay/README.md](../../infra/relay/README.md#deployment) for relay provisioning.
 
 ## Public application configuration
 
@@ -38,8 +38,8 @@ Enable Clerk's Native API, add `butlr-dev://app/` and `butlr://app/` to the SSO 
 
 In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
 
-| Variant     | Callback                                      |
-| ----------- | --------------------------------------------- |
+| Variant     | Callback                                   |
+| ----------- | ------------------------------------------ |
 | Development | `clerk://com.butlr.butlr.dev.callback`     |
 | Preview     | `clerk://com.butlr.butlr.preview.callback` |
 | Production  | `clerk://com.butlr.butlr.callback`         |

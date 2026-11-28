@@ -1,11 +1,6 @@
 import { scopeProjectRef } from "@butlr/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@butlr/contracts";
+import type { EnvironmentId, ModelSelection, ProjectId, ScopedProjectRef } from "@butlr/contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

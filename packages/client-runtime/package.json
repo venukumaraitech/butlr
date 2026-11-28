@@ -677,7 +677,6 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@pierre/diffs": "catalog:",
     "@butlr/contracts": "workspace:*",
     "@butlr/issue-tracker-linear": "workspace:*",
     "@butlr/provider-acp-registry": "workspace:*",
@@ -693,6 +692,7 @@
     "@butlr/shared": "workspace:*",
     "@butlr/source-control-core": "workspace:*",
     "@butlr/source-control-definitions": "workspace:*",
+    "@pierre/diffs": "catalog:",
     "@zip.js/zip.js": "2.25.0",
     "effect": "catalog:",
     "gt-i18n": "1.0.40",

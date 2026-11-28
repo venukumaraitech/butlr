@@ -1,7 +1,4 @@
-import type {
-  EnvironmentPresentation,
-  PreparedConnection,
-} from "@butlr/client-runtime/connection";
+import type { EnvironmentPresentation, PreparedConnection } from "@butlr/client-runtime/connection";
 import { PrimaryConnectionTarget } from "@butlr/client-runtime/connection";
 import type { ServerConfig } from "@butlr/contracts";
 import { EnvironmentId } from "@butlr/contracts";

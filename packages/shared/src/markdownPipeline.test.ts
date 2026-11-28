@@ -1042,7 +1042,7 @@ it.each([
   "links complete absolute paths in prose and skips shortened ones (%s)",
   (_, plugins) => {
     const path =
-      "/tmp/claude-1000/-home-user--t3-worktrees-app-t3-abc123/session/scratchpad/notes.md";
+      "/tmp/claude-1000/-home-user--butlr-worktrees-app-butlr-abc123/session/scratchpad/notes.md";
     const processor = unified().use(remarkParse).use(plugins);
     const links = (markdown: string) => {
       const urls: string[] = [];

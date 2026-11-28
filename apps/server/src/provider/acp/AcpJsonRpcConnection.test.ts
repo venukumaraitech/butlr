@@ -1317,7 +1317,7 @@ describe("AcpSessionRuntime", () => {
         sessionLoadReplayIdleReadiness: true,
         // The mock speaks ACP v2, which has no current_mode_update; decode it as a v1 agent's.
         transformSessionUpdate: (notification) =>
-          notification.update.sessionUpdate === "_t3_unknown" &&
+          notification.update.sessionUpdate === "_butlr_unknown" &&
           notification.update.originalSessionUpdate === "current_mode_update"
             ? {
                 ...notification,
@@ -1680,7 +1680,10 @@ describe("AcpSessionRuntime", () => {
         let promptsStarted = 0;
         const runtime = yield* AcpSessionRuntime.make({
           ...mockRuntimeOptions,
-          spawn: { ...mockRuntimeOptions.spawn, env: { BUTLR_ACP_REQUEST_LOG_PATH: requestLogPath } },
+          spawn: {
+            ...mockRuntimeOptions.spawn,
+            env: { BUTLR_ACP_REQUEST_LOG_PATH: requestLogPath },
+          },
           interruptPromptOnCancel: false,
           // The cancel spends a test-clock second in its outgoing record, the window in which the
           // next prompt could overtake it.

@@ -3306,7 +3306,7 @@ describe("orchestration v2 provider switching", () => {
           holdFirstTurn: started,
           heldRunningToolCall: {
             id: toolCallId,
-            toolName: "mcp__butlr__t3_worktree_handoff",
+            toolName: "mcp__butlr__butlr_worktree_handoff",
           },
           backgroundTasksEndWithProcess: true,
         }),

@@ -148,7 +148,7 @@ describe("Antigravity Auto", () => {
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
       for (const t3Call of [
-        request("Run mcp_butlr_t3_thread_list?"),
+        request("Run mcp_butlr_butlr_thread_list?"),
         request("Run mcp_butlr_tool_search?"),
         request("Run mcp_butlr_tool_call?", { name: "preview_status", arguments: {} }),
         request("MCP Tool delegate_task", { ServerName: "butlr", ToolName: "delegate_task" }),

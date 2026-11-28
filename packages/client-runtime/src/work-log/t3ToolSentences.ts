@@ -242,7 +242,7 @@ const BUTLR_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string
     },
   ],
   [
-    "Create\nCreating\nCreated\nT3 threads",
+    "Create\nCreating\nCreated\nButlr threads",
     {
       detail: msg(
         "{status, select, inProgress {Creating Butlr threads} completed {Created Butlr threads} failed {Failed to create Butlr threads} declined {Declined to create Butlr threads} stopped {Stopped creating Butlr threads} other {Creating Butlr threads}}",
@@ -258,7 +258,7 @@ const BUTLR_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string
     },
   ],
   [
-    "List\nListing\nListed\nT3 threads",
+    "List\nListing\nListed\nButlr threads",
     {
       detail: msg(
         "{status, select, inProgress {Listing Butlr threads} completed {Listed Butlr threads} failed {Failed to list Butlr threads} declined {Declined to list Butlr threads} stopped {Stopped listing Butlr threads} other {Listing Butlr threads}}",
@@ -682,7 +682,7 @@ const BUTLR_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string
     },
   ],
   [
-    "Update\nUpdating\nUpdated\nT3 thread metadata",
+    "Update\nUpdating\nUpdated\nButlr thread metadata",
     {
       detail: msg(
         "{status, select, inProgress {Updating Butlr thread metadata} completed {Updated Butlr thread metadata} failed {Failed to update Butlr thread metadata} declined {Declined to update Butlr thread metadata} stopped {Stopped updating Butlr thread metadata} other {Updating Butlr thread metadata}}",

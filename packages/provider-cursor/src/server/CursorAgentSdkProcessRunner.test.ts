@@ -264,12 +264,12 @@ describe("scrubCursorWorkerEnvironment", () => {
   it("removes the AppImage runtime env the worker inherited before agent shells see it", () => {
     const env: NodeJS.ProcessEnv = {
       APPIMAGE: "/home/ada/Butlr.AppImage",
-      APPDIR: "/tmp/.mount_T3-test",
+      APPDIR: "/tmp/.mount_Butlr-test",
       ARGV0: "Butlr.AppImage",
       OWD: "/home/ada",
       ELECTRON_RUN_AS_NODE: "1",
-      LD_LIBRARY_PATH: "/tmp/.mount_T3-test/usr/lib",
-      PATH: "/tmp/.mount_T3-test/usr/bin:/usr/bin",
+      LD_LIBRARY_PATH: "/tmp/.mount_Butlr-test/usr/lib",
+      PATH: "/tmp/.mount_Butlr-test/usr/bin:/usr/bin",
       CURSOR_API_KEY: "key",
     };
     scrubCursorWorkerEnvironment(env);

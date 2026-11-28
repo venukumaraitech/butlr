@@ -107,13 +107,7 @@ function tool(
 }
 
 // Codex registers "butlr-direct" for Butlr kept out of Code Mode.
-const BUTLR_MCP_SERVER_ALIASES = new Set([
-  "butlr",
-  "butlr",
-  "butlr",
-  "butlr-direct",
-  "butlr_direct",
-]);
+const BUTLR_MCP_SERVER_ALIASES = new Set(["butlr", "butlr-direct", "butlr_direct"]);
 
 const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   link_pull_request: tool(
@@ -248,7 +242,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Hand off", "Handing off", "Handed off", "thread to a git worktree"],
     "worktree-handoff",
   ),
-  butlr_worktree_status: tool(["Get", "Getting", "Got", "thread worktree status"], "worktree-status"),
+  butlr_worktree_status: tool(
+    ["Get", "Getting", "Got", "thread worktree status"],
+    "worktree-status",
+  ),
   preview_status: tool(["Get", "Getting", "Got", "preview browser status"], "browser", "browser"),
   preview_open: tool(
     ["Open", "Opening", "Opened", "a page in the preview browser"],
@@ -368,7 +365,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Cancel", "Canceling", "Requested cancellation of", "a queued run"],
     "queue-cancel",
   ),
-  butlr_queue_reorder: tool(["Reorder", "Reordering", "Reordered", "a queued run"], "queue-reorder"),
+  butlr_queue_reorder: tool(
+    ["Reorder", "Reordering", "Reordered", "a queued run"],
+    "queue-reorder",
+  ),
   butlr_queue_promote_to_steer: tool(
     ["Steer with", "Steering with", "Requested steering with", "a queued message"],
     "queue-steer",
@@ -377,7 +377,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["List", "Listing", "Listed", "pending questions"],
     "question-list",
   ),
-  butlr_pending_request_read: tool(["Read", "Reading", "Read", "pending questions"], "question-read"),
+  butlr_pending_request_read: tool(
+    ["Read", "Reading", "Read", "pending questions"],
+    "question-read",
+  ),
   butlr_pending_request_respond: tool(
     ["Answer", "Answering", "Answered", "pending questions"],
     "question-respond",
@@ -386,7 +389,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Read", "Reading", "Read", "thread configuration"],
     "thread-configuration",
   ),
-  butlr_thread_configure: tool(["Use", "Using", "Used", "thread model settings"], "thread-configure"),
+  butlr_thread_configure: tool(
+    ["Use", "Using", "Used", "thread model settings"],
+    "thread-configure",
+  ),
   butlr_thread_transfer: tool(["Use", "Using", "Used", "thread transfers"], "thread-fork"),
   butlr_thread_fork: tool(["Fork", "Forking", "Requested a fork of", "this thread"], "thread-fork"),
   butlr_thread_merge_back: tool(
@@ -395,8 +401,14 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   butlr_thread_search: tool(["Search", "Searching", "Searched", "thread content"], "thread-search"),
   butlr_thread_transfers: tool(["Read", "Reading", "Read", "thread transfers"], "thread-transfers"),
-  butlr_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
-  butlr_thread_update: tool(["Update", "Updating", "Updated", "Butlr thread metadata"], "thread-update"),
+  butlr_thread_organize: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
+  butlr_thread_update: tool(
+    ["Update", "Updating", "Updated", "Butlr thread metadata"],
+    "thread-update",
+  ),
   butlr_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
   butlr_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
   butlr_preview_close: tool(["Close", "Closing", "Closed", "a preview tab"], "browser", "browser"),
@@ -422,10 +434,16 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   butlr_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   butlr_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
-  butlr_thread_launch: tool(["Launch", "Launching", "Launched", "a project thread"], "thread-create"),
+  butlr_thread_launch: tool(
+    ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
   butlr_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
   butlr_project_read: tool(["Read", "Reading", "Read", "a project"], "project-read"),
-  butlr_project_create: tool(["Register", "Registering", "Registered", "a project"], "project-create"),
+  butlr_project_create: tool(
+    ["Register", "Registering", "Registered", "a project"],
+    "project-create",
+  ),
   butlr_project_update: tool(["Update", "Updating", "Updated", "a project"], "project-update"),
   butlr_project_delete: tool(["Delete", "Deleting", "Deleted", "a project"], "project-delete"),
   butlr_project_clone: tool(["Clone", "Cloning", "Cloned", "a repository"], "project-clone"),
@@ -437,7 +455,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Discard", "Discarding", "Discarded", "a pending attachment"],
     "attachment-discard",
   ),
-  butlr_thread_send_attachments: tool(["Send", "Sending", "Sent", "attachments"], "attachment-send"),
+  butlr_thread_send_attachments: tool(
+    ["Send", "Sending", "Sent", "attachments"],
+    "attachment-send",
+  ),
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
@@ -478,15 +499,16 @@ function parseT3McpToolName(value: string): string | null {
       : null;
   }
 
-  const namespaceMatch =
-    /^(?<server>butlr[-_]code[-_]direct|butlr|butlr|butlr)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
-      label,
-    );
+  const namespaceMatch = /^(?<server>butlr[-_]direct|butlr)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
+    label,
+  );
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?butlr[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  // Tool names share the server's "butlr" prefix, so a whole known name wins over a prefix split.
+  if (Object.hasOwn(BUTLR_MCP_TOOLS, label)) return label;
+  const prefixed = /^(?:mcp[-_]{1,2})?butlr(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(BUTLR_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.
@@ -514,9 +536,11 @@ const ACTION_TOOLS: Readonly<Record<string, (action: string) => string | undefin
   butlr_queue: (action) => `butlr_queue_${action}`,
   butlr_pending_request: (action) => `butlr_pending_request_${action}`,
   butlr_thread_transfer: (action) =>
-    ({ fork: "butlr_thread_fork", merge_back: "butlr_thread_merge_back", status: "butlr_thread_transfers" })[
-      action
-    ],
+    ({
+      fork: "butlr_thread_fork",
+      merge_back: "butlr_thread_merge_back",
+      status: "butlr_thread_transfers",
+    })[action],
 };
 
 /** Pass the call's input so an action tool resolves to the labels and summary of its action. */

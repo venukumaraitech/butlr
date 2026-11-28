@@ -600,7 +600,7 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
                   capabilities: {
                     optionDescriptors: [
                       {
-                        id: "_t3/session-mode",
+                        id: "_butlr/session-mode",
                         label: "Mode",
                         type: "select",
                         options: [
@@ -633,7 +633,7 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
             modelSelection: {
               instanceId: agent,
               model: "default",
-              options: [{ id: "_t3/session-mode", value: "yolo" }],
+              options: [{ id: "_butlr/session-mode", value: "yolo" }],
             },
           })
           .pipe(
@@ -651,7 +651,7 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
 
     const fullAccess = yield* launchAs("full-access");
     expect(fullAccess.launched.map((launch) => launch.modelSelection.options)).toEqual([
-      [{ id: "_t3/session-mode", value: "yolo" }],
+      [{ id: "_butlr/session-mode", value: "yolo" }],
     ]);
   }),
 );
@@ -1329,7 +1329,10 @@ it.effect("an agent's clone is not cut off while git is still transferring", () 
     );
 
     const clone = yield* toolkit
-      .handle("butlr_project_clone", { remoteUrl: "https://example.test/repo.git", destinationPath })
+      .handle("butlr_project_clone", {
+        remoteUrl: "https://example.test/repo.git",
+        destinationPath,
+      })
       .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(repositories), Effect.forkChild);
     yield* Deferred.await(started);
     // A large repository over a slow link; agents' MCP calls get a far longer budget.

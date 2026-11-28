@@ -36,7 +36,7 @@ while [ "${bin_dir%/}" != "$bin_dir" ] && [ "$bin_dir" != / ]; do bin_dir="${bin
 case "$bin_dir" in /*) ;; *) bin_dir="$PWD/$bin_dir" ;; esac
 
 fail() {
-  printf '\nt3 install: %s\n' "$1" >&2
+  printf '\nbutlr install: %s\n' "$1" >&2
   exit 1
 }
 
@@ -281,7 +281,7 @@ launcher_script() {
   printf '%s%s%s' "$launcher_head" "${quoted%x}" "$launcher_tail"
 }
 # The executable an unedited launcher script at $1 runs; a user's own wrapper prints nothing.
-script_t3() {
+script_butlr() {
   [ -f "$1" ] && [ ! -L "$1" ] && [ "$(wc -c < "$1")" -le 4096 ] || return 0
   contents="$(cat "$1"; printf x)"
   contents="${contents%x}"
@@ -295,7 +295,7 @@ script_t3() {
 # Replace only this home's own butlr launchers: into its versions, or the desktop app's launcher.
 # Anything else (a user's script, a copied binary) belongs to someone else.
 # Exactly <versions>/<version>/butlr ($1 under $2), never another program inside a version.
-version_t3() {
+version_butlr() {
   case "$1" in "$2"/*) ;; *) return 1 ;; esac
   case "${1#"$2"/}" in */*/*) return 1 ;; */butlr) return 0 ;; *) return 1 ;; esac
 }
@@ -308,7 +308,7 @@ if [ -e "${bin_dir}/butlr" ] || [ -L "${bin_dir}/butlr" ]; then
     existing="$(readlink "${bin_dir}/butlr" 2>/dev/null || true)"
     case "$existing" in /*) ;; *) existing="${bin_dir}/${existing}" ;; esac
   else
-    existing="$(script_t3 "${bin_dir}/butlr")"
+    existing="$(script_butlr "${bin_dir}/butlr")"
   fi
   if [ -n "$existing" ]; then
     # Through a symlinked Butlr home the path names the alias; resolve its folder to compare.
@@ -317,17 +317,17 @@ if [ -e "${bin_dir}/butlr" ] || [ -L "${bin_dir}/butlr" ]; then
     case "$existing" in
       */./* | */../* | */. | */..) ;;
       *)
-        if version_t3 "$existing" "$versions_dir" || version_t3 "$existing" "$real_versions_dir" ||
+        if version_butlr "$existing" "$versions_dir" || version_butlr "$existing" "$real_versions_dir" ||
           [ "$existing" = "${butlr_home}/bin/butlr" ]; then owned=true; fi
         ;;
     esac
-    if [ -n "$existing_dir" ] && version_t3 "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
+    if [ -n "$existing_dir" ] && version_butlr "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
       owned=true
     fi
   fi
   "$owned" || fail "another butlr is already at ${bin_dir}/butlr. Remove it and run this again, or run ${target_dir}/butlr directly."
 fi
-launcher_tmp="$(mktemp "${bin_dir}/.t3.XXXXXX")"
+launcher_tmp="$(mktemp "${bin_dir}/.butlr.XXXXXX")"
 trap 'rm -f "$launcher_tmp"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
@@ -383,18 +383,18 @@ if [ -n "$path_rest" ]; then
 fi
 # A butlr earlier on PATH runs instead; the PATH command adds this folder last.
 # A PATH entry with a trailing slash gives `dir//butlr`.
-first_t3="$(command -v butlr 2>/dev/null | tr -s / || true)"
-case "$first_t3" in "" | "${bin_dir}/butlr") first_t3= ;; esac
-if [ -n "$first_t3" ]; then
-  printf '  Another butlr at %s runs first, so run %s%s/butlr%s to use this one.\n\n' "$first_t3" "$bold" "$bin_dir" "$reset"
+first_butlr="$(command -v butlr 2>/dev/null | tr -s / || true)"
+case "$first_butlr" in "" | "${bin_dir}/butlr") first_butlr= ;; esac
+if [ -n "$first_butlr" ]; then
+  printf '  Another butlr at %s runs first, so run %s%s/butlr%s to use this one.\n\n' "$first_butlr" "$bold" "$bin_dir" "$reset"
 else
   case ":${PATH}:" in
-    *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %st3%s to use Butlr here, or %st3 up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;
+    *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %sbutlr%s to use Butlr here, or %sbutlr up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;
     *)
       if [ -n "$path_command" ]; then
-        printf '  %s is not on your PATH yet. Add it with:\n\n    %s\n\n  Then open a new terminal and run %st3%s.\n\n' "$bin_dir" "$path_command" "$bold" "$reset"
+        printf '  %s is not on your PATH yet. Add it with:\n\n    %s\n\n  Then open a new terminal and run %sbutlr%s.\n\n' "$bin_dir" "$path_command" "$bold" "$reset"
       else
-        printf '  Add %s to your PATH, then run %st3%s.\n\n' "$bin_dir" "$bold" "$reset"
+        printf '  Add %s to your PATH, then run %sbutlr%s.\n\n' "$bin_dir" "$bold" "$reset"
       fi
       ;;
   esac

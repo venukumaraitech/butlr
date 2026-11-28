@@ -9,7 +9,11 @@ test(
   IOS,
   async ({ butlr, app, screen, device }) => {
     const project = await butlr.project("demo");
-    const { threadId } = await butlr.thread({ project, title: "Latched keys", messages: ["hello"] });
+    const { threadId } = await butlr.thread({
+      project,
+      title: "Latched keys",
+      messages: ["hello"],
+    });
     await butlr.open();
     await screen.getByText("Latched keys", { exact: false }).first().waitFor({ timeout: 120_000 });
 

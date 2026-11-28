@@ -16,7 +16,9 @@ test(
   "A pending send does not submit text typed while workspace defaults load",
   WEB,
   async ({ butlr, app, browser, screen }) => {
-    const project = await butlr.project("demo", { "butlr.json": '{"defaultThreadEnvMode":"local"}' });
+    const project = await butlr.project("demo", {
+      "butlr.json": '{"defaultThreadEnvMode":"local"}',
+    });
     await butlr.thread({ project, title: "Earlier work", messages: ["first"] });
 
     await browser.addInitScript(() => {

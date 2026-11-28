@@ -35,11 +35,11 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 Use **one** source per machine (having both a native policy and a policy file prevents Butlr from starting):
 
-| OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| OS          | Native policy                                                                  | Policy file (admin-writable only)                |
+| ----------- | ------------------------------------------------------------------------------ | ------------------------------------------------ |
 | **macOS**   | Device configuration profile for `com.butlr.butlr`                             | `/Library/Application Support/Butlr/policy.json` |
 | **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\Butlr\Butlr` | `C:\Program Files\Butlr\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/butlr/policy.json`                         |
+| **Linux**   | —                                                                              | `/etc/butlr/policy.json`                         |
 
 - **macOS profile**: Generate `macos/butlr.mobileconfig` with `butlr policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o com.butlr.butlr.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
 - **Windows GPO**: Generate `windows/butlr.admx` and `windows/en-US/butlr.adml` with `butlr policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Butlr**, set **Organization**, run `gpupdate /target:computer /force`, and restart Butlr.

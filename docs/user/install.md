@@ -22,9 +22,9 @@ irm https://butlr.example.com/install.ps1 | iex
 
 Set `BUTLR_CHANNEL=nightly` for nightly builds or `BUTLR_VERSION=<ver>` to pin a version. To try once without installing, run `npx butlr@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `butlr` (or `butlr ./my-project`)                                             |
+| Task                          | Command                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| Start server and open web app | `butlr` (or `butlr ./my-project`)                                          |
 | Start server without browser  | `butlr serve`                                                              |
 | Set up remote access          | `butlr up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `butlr service install` ([Background service](./background-service.md))    |
@@ -48,13 +48,13 @@ node apps/server/dist/bin.mjs
 
 Download from [GitHub Releases](https://github.com/venukumaraitech/butlr/releases) or install via a package manager:
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask butlr`                                    |
+| Platform                | Command                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| macOS                   | `brew install --cask butlr`                                  |
 | Windows                 | `winget install Butlr.Butlr` or `scoop install extras/butlr` |
-| Debian / Ubuntu         | `sudo apt install ./Butlr-*.deb`                               |
-| Arch Linux              | `yay -S butlr-bin` (or `yay -S butlr-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#butlr`     |
+| Debian / Ubuntu         | `sudo apt install ./Butlr-*.deb`                             |
+| Arch Linux              | `yay -S butlr-bin` (or `yay -S butlr-nightly-bin`)           |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#butlr`  |
 
 - **Linux AppImage**: `chmod +x ./Butlr-*.AppImage && ./Butlr-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.butlr` to `environment.systemPackages` or `home.packages` (`butlr-desktop` launches the app; `butlr` is included). Update via Nix rather than the in-app updater.
@@ -106,8 +106,8 @@ If a working CLI times out during Butlr's readiness check, increase its probe de
 BUTLR_CODEX_PROBE_TIMEOUT_MS=60000 BUTLR_CLAUDE_PROBE_TIMEOUT_MS=60000 butlr serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
+| Provider     | Environment variable                  |
+| ------------ | ------------------------------------- |
 | Codex        | `BUTLR_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `BUTLR_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Cursor       | `BUTLR_CURSOR_PROBE_TIMEOUT_MS`       |

@@ -95,7 +95,9 @@ function layer(input: {
     Layer.provide(
       ServerConfig.layerTest(
         process.cwd(),
-        input.fileSystem ? "/tmp/butlr-source-control-repos" : { prefix: "butlr-source-control-repos-" },
+        input.fileSystem
+          ? "/tmp/butlr-source-control-repos"
+          : { prefix: "butlr-source-control-repos-" },
       ),
     ),
   );

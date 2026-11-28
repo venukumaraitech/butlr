@@ -114,7 +114,9 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "butlr-pinned-progress-failed-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({
+        prefix: "butlr-pinned-progress-failed-",
+      });
       const checksums = yield* validChecksums;
       const progress: PinnedRuntimeProgress[] = [];
       let cancelled = false;
@@ -169,7 +171,9 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "butlr-pinned-archive-missing-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({
+        prefix: "butlr-pinned-archive-missing-",
+      });
       const checksums = yield* validChecksums;
       const failsWith = (status: number) =>
         ensurePinnedRuntimeInstalled({
@@ -604,7 +608,9 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
 
 it("isVersionExecutable accepts only <version>/butlr, never another drive or program", () => {
   const win32 = NodePath.win32 as unknown as Path.Path;
-  assert.isTrue(isVersionExecutable(win32, "C:\\butlr\\versions", "C:\\butlr\\versions\\1.0.0\\butlr.exe"));
+  assert.isTrue(
+    isVersionExecutable(win32, "C:\\butlr\\versions", "C:\\butlr\\versions\\1.0.0\\butlr.exe"),
+  );
   assert.isFalse(isVersionExecutable(win32, "C:\\butlr\\versions", "D:\\butlr.exe"));
   assert.isFalse(
     isVersionExecutable(win32, "C:\\butlr\\versions", "C:\\butlr\\versions\\1.0.0\\node.exe"),
@@ -679,8 +685,11 @@ it.layer(NodeServices.layer)("prunePinnedRuntimes", (it) => {
       yield* fs.makeDirectory(binDir);
       yield* fs.makeDirectory(customBinDir);
       // Chained: the launcher reaches its runtime through a second link.
-      yield* fs.symlink(path.join(versionsDir, "1.2.0", "butlr"), path.join(baseDir, "alias-t3"));
-      yield* fs.symlink(path.join(baseDir, "alias-t3"), path.join(binDir, "butlr"));
+      yield* fs.symlink(
+        path.join(versionsDir, "1.2.0", "butlr"),
+        path.join(baseDir, "alias-butlr"),
+      );
+      yield* fs.symlink(path.join(baseDir, "alias-butlr"), path.join(binDir, "butlr"));
       yield* fs.symlink(path.join(versionsDir, "1.2.5", "butlr"), path.join(customBinDir, "butlr"));
       yield* fs.writeFileString(
         path.join(baseDir, "runtime", "launchers"),

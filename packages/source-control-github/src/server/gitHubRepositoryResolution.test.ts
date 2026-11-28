@@ -187,7 +187,10 @@ describe("gitHubApiHostForRemote", () => {
           hostHint: undefined,
           defaultHost: "github.com",
         }),
-        { host: "github.com", locator: { host: "github.com", owner: "venukumaraitech", name: "butlr" } },
+        {
+          host: "github.com",
+          locator: { host: "github.com", owner: "venukumaraitech", name: "butlr" },
+        },
         url,
       );
     }

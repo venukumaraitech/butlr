@@ -1,7 +1,4 @@
-import {
-  RelayAgentActivityAggregateState,
-  RelayAgentAwarenessPhase,
-} from "@butlr/contracts/relay";
+import { RelayAgentActivityAggregateState, RelayAgentAwarenessPhase } from "@butlr/contracts/relay";
 import { stableStringify } from "@butlr/shared/relaySigning";
 import * as Mac from "effect/crypto/Mac";
 import * as DateTime from "effect/DateTime";

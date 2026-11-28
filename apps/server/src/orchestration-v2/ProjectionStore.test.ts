@@ -1811,7 +1811,7 @@ it.effect("SQL shells flag only an active turn blocked solely on Butlr thread wa
       id: TurnItemId.make("item:thread-wait:active"),
       runId: run.id,
       type: "dynamic_tool" as const,
-      toolName: "mcp__butlr__t3_thread_wait",
+      toolName: "mcp__butlr__butlr_thread_wait",
       input: { threadId: "child-thread" },
       status: "running" as const,
     };

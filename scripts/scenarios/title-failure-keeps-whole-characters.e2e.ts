@@ -25,7 +25,9 @@ test(
         return {
           fakeCodex: path.join(BUTLR_HOME, "bin/fake-codex"),
           settingsPath: path.join(BUTLR_HOME, "userdata/settings.json"),
-          originalSettings: yield* fs.readFileString(path.join(BUTLR_HOME, "userdata/settings.json")),
+          originalSettings: yield* fs.readFileString(
+            path.join(BUTLR_HOME, "userdata/settings.json"),
+          ),
         };
       }),
     );

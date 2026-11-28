@@ -76,7 +76,8 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
   const [tunnelLimit, setTunnelLimit] = useState<number | null>(null);
 
   const reportUpdateFailure = (cause: unknown, reason?: string) => {
-    const message = thrownErrorMessage(cause, m) ?? m(msg("Could not update Butlr Connect access."));
+    const message =
+      thrownErrorMessage(cause, m) ?? m(msg("Could not update Butlr Connect access."));
     const traceId = findErrorTraceId(cause);
     console.error("[butlr-connect] Could not update Butlr Connect", { message, traceId, cause });
     setOperationError(

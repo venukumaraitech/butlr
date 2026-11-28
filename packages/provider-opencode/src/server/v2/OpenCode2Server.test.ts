@@ -218,7 +218,7 @@ const server = createServer((request, response) => {
 });
 server.listen(0, "127.0.0.1", () => {
   process.stdout.write("server listening on http://127.0.0.1:" + server.address().port + "\\n");
-  process.stdout.write("server password not-the-t3-password\\n");
+  process.stdout.write("server password not-the-butlr-password\\n");
 });
 `;
 

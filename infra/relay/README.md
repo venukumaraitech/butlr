@@ -9,7 +9,7 @@ optional mobile notifications and Live Activities.
 
 The relay is intentionally not in the hot path for normal Butlr traffic. After a client connects,
 regular API and WebSocket traffic goes directly between that client and the selected environment.
-See the [Butlr Connect architecture note](../../docs/internals/06_t3-connect.md) for the larger system
+See the [Butlr Connect architecture note](../../docs/internals/06_butlr-connect.md) for the larger system
 design.
 
 ## Responsibilities
@@ -174,4 +174,4 @@ See:
 
 - [Butlr Connect setup](../../docs/operations/02_connect-setup.md) for Clerk keys, JWT templates, and sign-up restrictions.
 - [Relay Observability](../../docs/operations/05_relay-observability.md) for deployment tracing and diagnostics.
-- [Butlr Connect architecture](../../docs/internals/06_t3-connect.md) for environment linking and trust boundaries.
+- [Butlr Connect architecture](../../docs/internals/06_butlr-connect.md) for environment linking and trust boundaries.

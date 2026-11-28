@@ -46,9 +46,9 @@ describe("resolveT3McpToolDefinition", () => {
     expect(
       resolveT3McpToolDefinition("mcp__butlr__preview_act", { action: "type" })?.labels,
     ).toEqual(resolveT3McpToolDefinition("preview_type")?.labels);
-    expect(resolveT3McpToolDefinition("butlr_thread_transfer", { action: "fork" })?.displayName).toBe(
-      resolveT3McpToolDefinition("butlr_thread_fork")?.displayName,
-    );
+    expect(
+      resolveT3McpToolDefinition("butlr_thread_transfer", { action: "fork" })?.displayName,
+    ).toBe(resolveT3McpToolDefinition("butlr_thread_fork")?.displayName);
     expect(resolveT3McpToolDefinition("preview_act", { action: "unknown" })?.labels[2]).toBe(
       "Used",
     );
@@ -57,7 +57,7 @@ describe("resolveT3McpToolDefinition", () => {
 
 describe("resolveT3McpSummaryAction", () => {
   it("summarizes an action tool by the action each call ran", () => {
-    expect(resolveT3McpSummaryAction("mcp__butlr__t3_queue", { action: "list" })).toBe(
+    expect(resolveT3McpSummaryAction("mcp__butlr__butlr_queue", { action: "list" })).toBe(
       "queue-list",
     );
     expect(resolveT3McpSummaryAction("butlr_queue", { action: "edit" })).toBe("queue-edit");

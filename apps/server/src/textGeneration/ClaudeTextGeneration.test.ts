@@ -85,7 +85,8 @@ function withFakeClaudeEnv<A, E, R>(
       BUTLR_FAKE_CLAUDE_REJECTS_NO_SESSION_PERSISTENCE: input.rejectsNoSessionPersistence
         ? "1"
         : undefined,
-      BUTLR_FAKE_CLAUDE_EXIT_CODE: input.exitCode === undefined ? undefined : String(input.exitCode),
+      BUTLR_FAKE_CLAUDE_EXIT_CODE:
+        input.exitCode === undefined ? undefined : String(input.exitCode),
       BUTLR_FAKE_CLAUDE_STDERR: input.stderr,
       BUTLR_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
       BUTLR_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,

@@ -1,10 +1,6 @@
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import {
-  AuthOrchestrationOperateScope,
-  type EditorId,
-  type EnvironmentId,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, type EditorId, type EnvironmentId } from "@butlr/contracts";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 

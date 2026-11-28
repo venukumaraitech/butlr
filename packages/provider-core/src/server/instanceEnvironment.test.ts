@@ -86,7 +86,7 @@ describe("mergeProviderInstanceEnvironment", () => {
     }),
   );
 
-  const appDir = "/tmp/.mount_T3-CodXXXX";
+  const appDir = "/tmp/.mount_Butlr-CodXXXX";
   const systemLibraryPath = "/home/ada/lib:/home/ada/.local/lib";
   it.effect.each([
     {
@@ -110,8 +110,8 @@ describe("mergeProviderInstanceEnvironment", () => {
     {
       label: "when mount entries contain redundant separators or dot segments",
       environment: undefined,
-      libraryPath: `/tmp/./.mount_T3-CodXXXX//usr/./lib;/tmp/link/../.mount_T3-CodXXXX/lib;${appDir}/../../opt/lib`,
-      keptLibraryPath: `/tmp/link/../.mount_T3-CodXXXX/lib:${appDir}/../../opt/lib`,
+      libraryPath: `/tmp/./.mount_Butlr-CodXXXX//usr/./lib;/tmp/link/../.mount_Butlr-CodXXXX/lib;${appDir}/../../opt/lib`,
+      keptLibraryPath: `/tmp/link/../.mount_Butlr-CodXXXX/lib:${appDir}/../../opt/lib`,
     },
   ])(
     "drops the AppImage runtime from the inherited environment $label",

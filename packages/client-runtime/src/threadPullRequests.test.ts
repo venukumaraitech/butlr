@@ -402,7 +402,7 @@ describe("chain selection and badge state", () => {
 
   it("keeps branch matching case-sensitive while ignoring repository case", () => {
     const bottom = link(1, {
-      repository: "PingDotGG/Butlr",
+      repository: "Venukumaraitech/Butlr",
       snapshot: snapshot({ headBranch: "Base" }),
     });
     const top = link(2, { snapshot: snapshot({ headBranch: "top", baseBranch: "base" }) });
@@ -460,7 +460,7 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/Butlr",
+    repository: "Venukumaraitech/Butlr",
     number: 42,
     url: "https://github.com/venukumaraitech/butlr/pull/42",
   };
@@ -480,7 +480,10 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["venukumaraitech/butlr#42", "https://github.com/venukumaraitech/butlr/pull/42"],
+        references: [
+          "venukumaraitech/butlr#42",
+          "https://github.com/venukumaraitech/butlr/pull/42",
+        ],
       },
     ]);
   });

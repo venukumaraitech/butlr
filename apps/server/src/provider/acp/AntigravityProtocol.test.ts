@@ -901,7 +901,7 @@ describe("Antigravity served reads", () => {
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_send",
+            toolCallId: "call_butlr_send",
             title: "Run mcp_butlr_send_to_user",
             kind: "other",
             status: "in_progress",
@@ -918,7 +918,7 @@ describe("Antigravity served reads", () => {
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_proxy_send",
+            toolCallId: "call_butlr_proxy_send",
             title: "Run mcp_butlr_tool_call",
             kind: "other",
             status: "in_progress",
@@ -942,7 +942,7 @@ describe("Antigravity served reads", () => {
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_call_mcp_proxy_send",
+            toolCallId: "call_butlr_call_mcp_proxy_send",
             title: "MCP Tool tool_call",
             kind: "execute",
             status: "in_progress",

@@ -1,7 +1,4 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@butlr/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
 import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@butlr/contracts";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,12 +1,7 @@
 import { msg } from "gt-react";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type {
-  KeybindingCommand,
-  ProjectId,
-  ProjectScript,
-  EnvironmentId,
-} from "@butlr/contracts";
+import type { KeybindingCommand, ProjectId, ProjectScript, EnvironmentId } from "@butlr/contracts";
 import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@butlr/contracts";
 import type { UnifiedSettings } from "@butlr/contracts/settings";
 import {

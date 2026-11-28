@@ -629,7 +629,8 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterV2RuntimePolicy
 });
 const BUTLR_THREAD_ENV_KEY = "shell_environment_policy.set.BUTLR_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
-  Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, BUTLR_THREAD_ENV_KEY)
+  Predicate.hasProperty(params, "config") &&
+  Predicate.hasProperty(params.config, BUTLR_THREAD_ENV_KEY)
     ? params.config[BUTLR_THREAD_ENV_KEY]
     : undefined;
 
@@ -3323,7 +3324,7 @@ describe("CodexAdapterV2 post-settle continuation", () => {
         "mcp_servers.extra.command": "cat",
       };
       for (const recordedMcp of [
-        { mcp_servers: { "butlr": recordedServer } },
+        { mcp_servers: { butlr: recordedServer } },
         { "mcp_servers.butlr": recordedServer, "mcp_servers.extra.command": "echo" },
       ]) {
         const entries = codexReplayPreamble({
@@ -12661,9 +12662,9 @@ describe("CodexAdapterV2 post-settle continuation", () => {
   it.effect.each([
     {
       name: "to thread start keeps imported history",
-      nativeTurns: ["imported-turn", "first-t3-turn"],
+      nativeTurns: ["imported-turn", "first-butlr-turn"],
       target: "thread_start" as const,
-      turns: [{ id: "first-t3", ordinal: 1, nativeId: "first-t3-turn" }],
+      turns: [{ id: "first-butlr", ordinal: 1, nativeId: "first-butlr-turn" }],
       expected: ["imported-turn"],
     },
     {

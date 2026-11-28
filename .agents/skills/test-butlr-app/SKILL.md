@@ -1,6 +1,6 @@
 ---
-name: test-t3-app
-description: Test Butlr's web and desktop UI through its built-in Browser panel against isolated development state. Use for browser verification, browser pairing recovery, and test fixtures. Use test-t3-mobile for native mobile verification.
+name: test-butlr-app
+description: Test Butlr's web and desktop UI through its built-in Browser panel against isolated development state. Use for browser verification, browser pairing recovery, and test fixtures. Use test-butlr-mobile for native mobile verification.
 ---
 
 # Test Butlr web and desktop
@@ -8,7 +8,7 @@ description: Test Butlr's web and desktop UI through its built-in Browser panel 
 Use Butlr's built-in Browser panel for verification. Follow the recovery steps
 below before declaring it unavailable. Do not install or switch to another
 automation system. For native mobile testing, use
-[test-t3-mobile](../test-t3-mobile/SKILL.md).
+[test-butlr-mobile](../test-butlr-mobile/SKILL.md).
 
 ## Start the app
 

@@ -2,7 +2,7 @@
 import { BUTLR_ORCHESTRATION_INSTRUCTIONS } from "@butlr/provider-core/server/orchestrationInstructions";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
 
-export const PI_BUTLR_MCP_EXTENSION_FILENAME = "pi-t3-mcp-extension.ts";
+export const PI_BUTLR_MCP_EXTENSION_FILENAME = "pi-butlr-mcp-extension.ts";
 
 export const BUTLR_MCP_URL_ENV = "BUTLR_MCP_URL";
 export const BUTLR_MCP_BEARER_ENV = "BUTLR_MCP_BEARER_TOKEN";
@@ -430,7 +430,11 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
   // bridge as the credential owner: mcp.json overrides native registrations.
   const supportsExposure = "registerMcpServer" in pi && typeof pi.registerMcpServer === "function";
   const directTools = new Set(["orchestrator_capabilities", "delegate_task", "task_status"]);
+  const PUBLIC_PREFIX = "mcp__butlr__";
+  // Pi's own MCP name for the server; it differs from the public name only when the
+  // server name contains characters Pi rewrites (such as "-").
   const ALIAS_PREFIX = "mcp__butlr__";
+  const hasAlias = ALIAS_PREFIX !== PUBLIC_PREFIX;
   let deferOptionalTools = supportsExposure;
   const isDeferred = (name: string) => deferOptionalTools && !directTools.has(name);
   // An alias follows its public tool: gone when --exclude-tools removed it,
@@ -451,14 +455,14 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     // Preserve public names for saved loadouts and tool selectors. The alias,
     // Pi's own MCP name for Butlr, reserves it against Pi's configured MCP servers.
     // model-only keeps it out of codemode; it hides its own declaration.
-    const prefixes = supportsExposure ? ["mcp__butlr__", ALIAS_PREFIX] : ["mcp__butlr__"];
+    const prefixes = supportsExposure && hasAlias ? [PUBLIC_PREFIX, ALIAS_PREFIX] : [PUBLIC_PREFIX];
     readOnlyMcpTools.clear();
     for (const tool of catalog) {
       const name = tool.name;
       for (const prefix of prefixes) {
         const toolName = \`\${prefix}\${name}\`;
         if (tool.annotations?.readOnlyHint === true) readOnlyMcpTools.add(toolName);
-        const isAlias = prefix === ALIAS_PREFIX;
+        const isAlias = hasAlias && prefix === ALIAS_PREFIX;
         const exposure = isAlias ? "model-only" : isDeferred(name) ? "deferred" : "direct";
         pi.registerTool({
           name: toolName,
@@ -546,6 +550,7 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
     // re-declares it in the prompt head, so the next request misses the cache.
     const registered = new Set(pi.getAllTools().map((tool) => tool.name));
     const loaded = pi.getActiveTools();
+    if (!hasAlias) return;
     const aliases = catalog
       .filter((tool) => registered.has(ALIAS_PREFIX + tool.name) &&
         followsPublicTool(tool.name, registered, loaded) &&
@@ -560,7 +565,7 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
   // Pi runs a message's tool calls after message_end handlers replace it.
   pi.on("message_end", (event) => {
     const message = event.message;
-    if (!supportsExposure || message.role !== "assistant" || !Array.isArray(message.content)) return undefined;
+    if (!hasAlias || !supportsExposure || message.role !== "assistant" || !Array.isArray(message.content)) return undefined;
     const active = pi.getActiveTools();
     let renamed = false;
     const content = message.content.map((part) => {

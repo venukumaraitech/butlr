@@ -32,12 +32,12 @@ describe("findPromptLinkProjects", () => {
         repositoryIdentity: identity("github.com/venukumaraitech/butlr", "github.com/me/butlr"),
       },
       { id: "none", repositoryIdentity: null },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/Butlr") },
+      { id: "recent", repositoryIdentity: identity("github.com/Venukumaraitech/Butlr") },
       { id: "older", repositoryIdentity: identity("github.com/venukumaraitech/butlr") },
     ];
     const ids = (owner: string, name: string) =>
       findPromptLinkProjects(projects, { owner, name }).map((project) => project.id);
-    expect(ids("pingdotgg", "butlr")).toEqual(["recent", "older"]);
+    expect(ids("venukumaraitech", "butlr")).toEqual(["recent", "older"]);
     expect(ids("me", "butlr")).toEqual(["fork"]);
     expect(ids("gitlab", "x")).toEqual([]);
   });

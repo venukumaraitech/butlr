@@ -1092,9 +1092,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
 
         // Not offered: the config is unreadable, so the repository could be bare; and
         // the main checkout is reached through a symlink into Butlr's own state.
-        const configBaseDir = yield* fileSystem.realPath(
-          yield* makeTempDir("butlr-scanner-base-"),
-        );
+        const configBaseDir = yield* fileSystem.realPath(yield* makeTempDir("butlr-scanner-base-"));
         const links = yield* makeTempDir("butlr-workspace-links-");
         const unknown = yield* makeTempDir("butlr-workspace-unknown-");
         yield* fileSystem.makeDirectory(path.join(configBaseDir, "state-repo"));
@@ -1158,7 +1156,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           { path: plain, git: null, threadCount: 1 },
           {
             path: repo,
-            git: { remoteKey: "github.com/venukumaraitech/butlr", repository: "venukumaraitech/butlr" },
+            git: {
+              remoteKey: "github.com/venukumaraitech/butlr",
+              repository: "venukumaraitech/butlr",
+            },
             threadCount: 2,
           },
         ]);
@@ -1219,7 +1220,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
 
           const input = { claudeHomePath, codexHomePath, configBaseDir };
           const result = yield* runScan(input);
-          const git = { remoteKey: "github.com/venukumaraitech/butlr", repository: "venukumaraitech/butlr" };
+          const git = {
+            remoteKey: "github.com/venukumaraitech/butlr",
+            repository: "venukumaraitech/butlr",
+          };
           expect(
             result.candidates.map((candidate) => ({ path: candidate.path, git: candidate.git })),
           ).toEqual([
@@ -1302,26 +1306,28 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       }),
     );
 
-    it.effect("excludes sandboxes under the configured worktrees dir without .butlr in the path", () =>
-      Effect.gen(function* () {
-        const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("butlr-claude-home-");
-        const codexHomePath = yield* makeTempDir("butlr-codex-home-");
-        const configBaseDir = yield* makeTempDir("butlr-scanner-base-");
-        const fileSystem = yield* FileSystem.FileSystem;
+    it.effect(
+      "excludes sandboxes under the configured worktrees dir without .butlr in the path",
+      () =>
+        Effect.gen(function* () {
+          const path = yield* Path.Path;
+          const claudeHomePath = yield* makeTempDir("butlr-claude-home-");
+          const codexHomePath = yield* makeTempDir("butlr-codex-home-");
+          const configBaseDir = yield* makeTempDir("butlr-scanner-base-");
+          const fileSystem = yield* FileSystem.FileSystem;
 
-        const worktreeCwd = path.join(configBaseDir, "worktrees", "butlr", "wt-2");
-        yield* fileSystem.makeDirectory(worktreeCwd, { recursive: true });
-        yield* writeTranscript({
-          filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
-          contents: claudeSessionLine(worktreeCwd),
-          mtimeMs: Date.parse("2026-01-01T00:00:00.000Z"),
-        });
+          const worktreeCwd = path.join(configBaseDir, "worktrees", "butlr", "wt-2");
+          yield* fileSystem.makeDirectory(worktreeCwd, { recursive: true });
+          yield* writeTranscript({
+            filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
+            contents: claudeSessionLine(worktreeCwd),
+            mtimeMs: Date.parse("2026-01-01T00:00:00.000Z"),
+          });
 
-        const result = yield* runScan({ claudeHomePath, codexHomePath, configBaseDir });
+          const result = yield* runScan({ claudeHomePath, codexHomePath, configBaseDir });
 
-        expect(result.candidates).toEqual([]);
-      }),
+          expect(result.candidates).toEqual([]);
+        }),
     );
 
     it.effect("excludes sandboxes reached through a symlink into the worktrees dir", () =>
@@ -1380,9 +1386,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const fileSystem = yield* FileSystem.FileSystem;
         const claudeHomePath = yield* makeTempDir("butlr-claude-home-");
         const codexHomePath = yield* makeTempDir("butlr-codex-home-");
-        const projectDir = yield* fileSystem.realPath(
-          yield* makeTempDir("butlr-scanner-project-"),
-        );
+        const projectDir = yield* fileSystem.realPath(yield* makeTempDir("butlr-scanner-project-"));
         const realBaseDir = yield* fileSystem.realPath(yield* makeTempDir("butlr-scanner-base-"));
         const linkParent = yield* makeTempDir("butlr-scanner-links-");
         const configBaseDir = path.join(linkParent, "butlr-home");

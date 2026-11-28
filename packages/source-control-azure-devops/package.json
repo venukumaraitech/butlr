@@ -24,9 +24,9 @@
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@butlr/source-control-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@butlr/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

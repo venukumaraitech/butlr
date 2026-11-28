@@ -41,10 +41,7 @@ import * as NetService from "@butlr/shared/Net";
 import { AgentScope } from "@butlr/shared/AgentScope";
 import { imageMimeTypeFromBytes } from "@butlr/shared/image";
 import * as HostProcess from "@butlr/shared/HostProcess";
-import {
-  DEFAULT_VARIANT_CHOICE_ID,
-  getModelSelectionStringOptionValue,
-} from "@butlr/shared/model";
+import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@butlr/shared/model";
 import { parseSemver } from "@butlr/shared/semver";
 import { resolveSpawnCommand } from "@butlr/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));

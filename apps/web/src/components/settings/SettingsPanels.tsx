@@ -27,10 +27,7 @@ import {
   ScreenReaderAnnouncements,
   ToolCallVisibility,
 } from "@butlr/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@butlr/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@butlr/client-runtime/contract-labels";
 import { desktopUpdateChannelOf } from "@butlr/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@butlr/shared/model";
 import { resolvePastedPath } from "@butlr/shared/path";
