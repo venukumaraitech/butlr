@@ -1,8 +1,9 @@
 name: Desktop build
 
 # Builds unsigned Butlr desktop installers for Windows, macOS and Linux.
-# Run it from the Actions tab ("Run workflow"), or push a tag like v0.1.0
-# to also publish the installers as a GitHub Release.
+# Run it from the Actions tab ("Run workflow"); tick "Publish a GitHub Release"
+# to also create the v<version> tag and a Release with the installers.
+# Pushing a tag like v0.1.0 publishes a Release too.
 
 on:
   workflow_dispatch:
@@ -11,6 +12,10 @@ on:
         description: "Version to stamp into the app (for example 0.1.0)"
         required: true
         default: "0.1.0"
+      publish_release:
+        description: "Publish a GitHub Release (creates the v<version> tag)"
+        type: boolean
+        default: false
   push:
     tags: ["v*"]
 
@@ -116,7 +121,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_release
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -128,6 +133,9 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', inputs.version) }}
+          name: Butlr ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', inputs.version) }}
+          target_commitish: ${{ github.sha }}
           files: dist/*
           generate_release_notes: true
           body: |
