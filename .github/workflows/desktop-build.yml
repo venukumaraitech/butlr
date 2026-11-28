@@ -27,11 +27,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Like upstream, the Windows installer is cross-built on Linux.
           - name: Windows x64
-            runner: windows-latest
+            runner: ubuntu-latest
             platform: win
             target: nsis
             arch: x64
+            rust_target: x86_64-pc-windows-msvc
           - name: macOS arm64
             runner: macos-latest
             platform: mac
@@ -66,9 +68,21 @@ jobs:
           cache: pnpm
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target || '' }}
+
+      - name: Install cargo-xwin
+        if: matrix.platform == 'win'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-xwin@0.23.1
+
+      - name: Cross-build the Windows resource monitor
+        if: matrix.platform == 'win'
+        run: cargo xwin build --locked --release --manifest-path native/resource-monitor/Cargo.toml --target ${{ matrix.rust_target }}
 
       - name: Install Linux build libraries
-        if: matrix.platform == 'linux'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libsecret-1-dev pkg-config imagemagick build-essential libgtk-3-0t64 libnss3 libasound2t64 libgbm1
@@ -77,6 +91,8 @@ jobs:
 
       - name: Build installer
         shell: bash
+        env:
+          BUTLR_DESKTOP_REUSE_RESOURCE_MONITOR: ${{ matrix.platform == 'win' }}
         run: >-
           pnpm exec node scripts/build-desktop-artifact.ts
           --platform ${{ matrix.platform }}
