@@ -29,7 +29,7 @@ jobs:
         include:
           # Like upstream, the Windows installer is cross-built on Linux.
           - name: Windows x64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             platform: win
             target: nsis
             arch: x64
@@ -40,7 +40,7 @@ jobs:
             target: dmg
             arch: arm64
           - name: Linux x64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             platform: linux
             target: AppImage
             arch: x64
