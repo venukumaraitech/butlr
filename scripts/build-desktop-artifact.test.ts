@@ -1827,6 +1827,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
+  it.effect("builds the guided, branded Windows installer", () =>
+    Effect.gen(function* () {
+      const config = yield* createBuildConfig(
+        "win",
+        "nsis",
+        "1.2.3",
+        false,
+        false,
+        undefined,
+        undefined,
+      );
+      const nsis = config.nsis as Record<string, unknown>;
+      assert.equal(nsis.oneClick, false);
+      assert.equal(nsis.allowToChangeInstallationDirectory, true);
+      assert.equal(nsis.createDesktopShortcut, true);
+      assert.equal(nsis.installerSidebar, "apps/desktop/resources/installer-sidebar.bmp");
+    }),
+  );
+
   it("parses Windows bsdtar member listings with CRLF line endings", () => {
     assert.deepStrictEqual(
       parseWslRuntimeArchiveMembers(

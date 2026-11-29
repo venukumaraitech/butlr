@@ -67,10 +67,9 @@ export function NvidiaSetup({
     environmentId,
     input: { instanceId: instance ? NVIDIA_INSTANCE_ID : OPENCODE_INSTANCE_ID },
   };
-  const installation = useEnvironmentQuery(
-    serverEnvironment.providerInstallState(installTarget),
-    useMessages(),
-  ).data;
+  const installation =
+    useEnvironmentQuery(serverEnvironment.providerInstallState(installTarget), useMessages())
+      .data ?? null;
   const persist = usePersistEnvironmentProviderInstanceMutation(environmentId);
   const options = { reportFailure: false, reportDefect: false };
   const startInstall = useAtomCommand(serverEnvironment.startProviderInstall, options);

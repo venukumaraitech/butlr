@@ -48,6 +48,7 @@ import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { NvidiaSetup } from "../../butlr/NvidiaSetup";
+import { WelcomeHeading, WelcomePersonal } from "../../butlr/WelcomePersonal";
 import { useCloudLinkState } from "../../cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "../../cloud/publicConfig";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
@@ -287,9 +288,7 @@ export function WelcomePage({
         {isElectron ? <WorkspacePageHeader electron /> : null}
         <div className="min-h-0 flex-1 overflow-y-auto scrollbar-gutter-both">
           <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-6 pt-12 pb-8 sm:pt-20">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-              <T>Welcome to Butlr</T>
-            </h1>
+            <WelcomeHeading environmentId={environmentId} />
             <p className="mt-1.5 text-sm text-muted-foreground">
               <T>
                 Setting up{" "}
@@ -299,6 +298,7 @@ export function WelcomePage({
                 .
               </T>
             </p>
+            <WelcomePersonal environmentId={environmentId} />
             <div className="mt-10 border-t border-border/60">
               <AgentsSection
                 environmentId={environmentId}

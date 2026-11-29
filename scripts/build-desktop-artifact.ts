@@ -3015,6 +3015,15 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     buildConfig.nsis = {
       differentialPackage: true,
       include: "apps/desktop/resources/installer.nsh",
+      // Butlr's guided installer: branded welcome and finish pages, a choice of folder and a
+      // desktop shortcut. Updates still install silently.
+      oneClick: false,
+      perMachine: false,
+      allowToChangeInstallationDirectory: true,
+      createDesktopShortcut: true,
+      runAfterFinish: true,
+      installerSidebar: "apps/desktop/resources/installer-sidebar.bmp",
+      uninstallerSidebar: "apps/desktop/resources/installer-sidebar.bmp",
     };
     const winConfig: Record<string, unknown> = {
       target: [target],
