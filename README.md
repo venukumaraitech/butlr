@@ -1,26 +1,57 @@
+<p align="center">
+  <img src="./assets/prod/logo.svg" width="88" height="88" alt="Butlr bow-tie logo" />
+</p>
+
 <h1 align="center">Butlr</h1>
 
-<p align="center">An IDE-style control plane for coding agents.</p>
+<p align="center"><strong>Your coding agents, at your service.</strong><br />
+One calm, fast desktop app for Claude Code, Codex, Cursor, OpenCode and more.</p>
 
-> **Unofficial fork.** Butlr is an independent project based on the
-> [T3 Code](https://github.com/pingdotgg/t3code) source code, used under the MIT License.
-> It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
-> See [NOTICE.md](./NOTICE.md).
+<p align="center">
+  <a href="https://github.com/venukumaraitech/butlr/releases/latest"><strong>Download</strong></a> ·
+  <a href="./docs/README.md">Docs</a> ·
+  <a href="https://github.com/venukumaraitech/butlr/discussions">Discussions</a>
+</p>
 
-Butlr runs the coding agents on your machine and gives them one fast interface. It works with
-Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any
-[ACP](./docs/user/providers-acp.md) agent.
+> **Unofficial fork.** Butlr builds on the MIT-licensed [T3 Code](https://github.com/pingdotgg/t3code) source and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. See [NOTICE.md](./NOTICE.md).
 
-## Features
+## What Butlr does
 
-- **Every agent in one place.** Switch models mid-thread, or hand a task from one agent to another.
-- **Your own subscriptions.** Butlr drives the agents you are already signed in to.
-- **Desktop, web, and phone clients** sharing one server.
-- **Git built in.** Each thread can work in its own worktree, with diff review, commit, push, and pull requests.
+Butlr runs the coding agents already installed on your machine and gives them one interface:
+
+- **Every agent in one place.** Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. Switch models mid-thread, or hand a task from one agent to another.
+- **Your own subscriptions.** Butlr drives the agents you are signed in to; it does not resell tokens.
+- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push and open a pull request.
+- **Desktop, web and phone** clients that share one local server.
+
+## The look: Tuxedo
+
+Butlr's default theme is built for long coding sessions:
+
+- **Graphite and warm paper** backgrounds instead of pure black and white, easier on the eyes.
+- **One restrained champagne-gold accent** for the brand, focus and primary actions. Status colors keep their usual meaning: green for added lines, red for deleted ones, amber for warnings.
+- **Geist and Geist Mono**, bundled so the app looks the same on every machine.
+- **Contrast checked against WCAG** for text and controls in both light and dark.
+
+The other built-in themes stay available under Settings → Appearance.
+
+## Install
+
+Download the installer for your system from the [latest release](https://github.com/venukumaraitech/butlr/releases/latest):
+
+| System                | File                                                   |
+| --------------------- | ------------------------------------------------------ |
+| Windows               | `Butlr-<version>-x64.exe`                              |
+| macOS (Apple Silicon) | `Butlr-<version>-arm64.dmg`                            |
+| Linux                 | `Butlr-x86_64.AppImage` or `Butlr-<version>-amd64.deb` |
+
+Builds are not code-signed yet. On Windows, choose **More info → Run anyway**. On macOS, right-click the app and choose **Open** the first time.
+
+Butlr needs at least one coding agent installed and signed in, for example [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). Keep them up to date (`claude update`); Butlr flags versions it was not tested with.
 
 ## Run from source
 
-Requirements: Node.js 26.13.1 and pnpm 12.
+Requirements: Node.js 26.13.1, pnpm 12 and a Rust toolchain.
 
 ```bash
 pnpm install
@@ -36,27 +67,31 @@ pnpm test
 pnpm lint
 ```
 
-See the [development runbook](./docs/operations/00_development.md) and the
-[architecture overview](./docs/internals/01_architecture.md).
+See the [development runbook](./docs/operations/00_development.md) and the [architecture overview](./docs/internals/01_architecture.md).
 
-## Status of the rebrand
+## Releasing
 
-Hosted services that upstream ran at `t3.codes` (sign-in, the remote relay, telemetry ingest,
-install scripts and the update feed) point to the placeholder domain `butlr.example.com`.
-Replace it with your own domain once those services exist: search the code for `butlr.example.com`.
-The app icons in `assets/` are placeholders.
+Actions → **Desktop build** → Run workflow. Enter a version and tick **Publish a GitHub Release** to build Windows, macOS and Linux installers and publish them as a release. Pushing a `v*` tag does the same.
 
-## Pulling upstream updates
+## Staying current with T3 Code
 
-This repository started from upstream commit `f03c315a3e` (see [NOTICE.md](./NOTICE.md)).
-To bring in later upstream changes:
+Butlr keeps its design in Butlr-owned files, so upstream fixes and features keep flowing in:
 
-```bash
-git remote add upstream https://github.com/pingdotgg/t3code.git
-git fetch upstream
-git diff f03c315a3e upstream/main > upstream.patch   # review, rebrand, then apply
-```
+| Butlr-owned                         | What it holds                                        |
+| ----------------------------------- | ---------------------------------------------------- |
+| `packages/shared/src/butlrBrand.ts` | Bow-tie mark geometry and the Tuxedo palette         |
+| `apps/web/src/butlr/`               | Theme stylesheet, fonts and the time-of-day greeting |
+| `scripts/upstream/`                 | Rebrand rules, their tests, sync and i18n migration  |
+| `README.md`, `NOTICE.md`, `assets/` | Docs, attribution and app icons                      |
+
+The **Upstream sync** workflow runs weekly, rebrands the latest T3 Code snapshot and opens a pull request that merges only what changed upstream. See [Upstream sync](./docs/operations/06_upstream-sync.md).
+
+## Before a public launch
+
+- Hosted services (sign-in, the remote relay, update feed, install scripts) point to the placeholder `butlr.example.com`. Search the code for it once you have your own domain.
+- Telemetry is off unless you set `BUTLR_TELEMETRY_KEY` and `BUTLR_TELEMETRY_HOST` for your own analytics project.
+- The marketing site in `apps/marketing` still carries upstream's legal pages; replace them with your own.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE). The upstream copyright notice is kept as the license requires.
+MIT. See [LICENSE](./LICENSE); the upstream copyright notice is kept as the license requires.
