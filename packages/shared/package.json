@@ -43,6 +43,10 @@
       "types": "./src/butlrBrand.ts",
       "import": "./src/butlrBrand.ts"
     },
+    "./butlrNvidia": {
+      "types": "./src/butlrNvidia.ts",
+      "import": "./src/butlrNvidia.ts"
+    },
     "./themeCss": {
       "types": "./src/themeCss.ts",
       "import": "./src/themeCss.ts"

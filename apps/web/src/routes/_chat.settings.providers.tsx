@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EnvironmentId, ProviderInstanceId } from "@butlr/contracts";
 import { useGT } from "gt-react";
 
+import { NvidiaSetup } from "../butlr/NvidiaSetup";
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
 
@@ -20,6 +21,7 @@ function SettingsProvidersRoute() {
   }
   return (
     <ProviderSettingsPanel
+      header={target.instanceId ? null : <NvidiaSetup environmentId={environment.environmentId} />}
       environmentId={environment.environmentId}
       {...(target.instanceId ? { instanceId: target.instanceId } : {})}
       projectIds={

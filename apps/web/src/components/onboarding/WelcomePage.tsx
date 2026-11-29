@@ -47,6 +47,7 @@ import { MOBILE_APP_URL } from "../../branding";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
+import { NvidiaSetup } from "../../butlr/NvidiaSetup";
 import { useCloudLinkState } from "../../cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "../../cloud/publicConfig";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
@@ -635,6 +636,9 @@ function AgentsSection({
 
   return (
     <WelcomeSection title={gt("Agents")}>
+      <div className="mb-3">
+        <NvidiaSetup environmentId={environmentId} />
+      </div>
       {found.map((provider) => (
         <AgentRow
           key={provider.instanceId}

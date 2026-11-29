@@ -331,9 +331,13 @@ interface ProviderSettingsTarget {
   readonly projectIds?: readonly ProjectId[];
 }
 
-export function ProviderSettingsPanel(target: ProviderSettingsTarget) {
+export function ProviderSettingsPanel({
+  header,
+  ...target
+}: ProviderSettingsTarget & { readonly header?: ReactNode }) {
   return (
     <SettingsPageContainer className="@container/providers gap-8">
+      {header}
       <ProviderSettingsPanelContent
         key={`${target.environmentId ?? ""}:${target.instanceId ?? ""}`}
         {...target}

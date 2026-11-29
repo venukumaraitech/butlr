@@ -17,6 +17,7 @@ import * as Stream from "effect/Stream";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as CodexInstallation from "./CodexInstallation.ts";
+import * as OpenCodeInstallation from "./OpenCodeInstallation.ts";
 import * as AntigravityInstallation from "./AntigravityInstallation.ts";
 import { ProviderDriverError } from "@butlr/provider-core/server/errors";
 import type { ProviderInstance } from "@butlr/provider-core/server/driver";
@@ -113,6 +114,14 @@ const makeHarness = Effect.fn("providerInstallation.test.makeHarness")(function*
           protectedPaths = paths ?? [];
           calls.push("codex-remove");
         }),
+    }),
+    Layer.mock(OpenCodeInstallation.OpenCodeInstallation)({
+      start: Effect.die("unused OpenCode install"),
+      cancel: () => Effect.die("unused OpenCode cancel"),
+      state: Effect.succeed({ ...state, driver: ProviderDriverKind.make("opencode") }),
+      changes: Stream.empty,
+      checkForUpdate: Effect.void,
+      remove: () => Effect.void,
     }),
     Layer.mock(AntigravityInstallation.AntigravityInstallation)({
       managedDirectory: "/unused-managed-runtime",
