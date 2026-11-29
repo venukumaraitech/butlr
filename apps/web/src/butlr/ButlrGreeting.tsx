@@ -27,7 +27,7 @@ export function ButlrGreeting() {
       data-butlr-greeting=""
       className="mb-3 inline-flex items-center gap-2 text-sm font-medium tracking-normal text-primary"
     >
-      <ButlrWordmark tone="gold" aria-hidden className="h-3 w-auto" />
+      <ButlrWordmark tone="brand" aria-hidden className="h-3 w-auto" />
       {text}
     </p>
   );

@@ -654,10 +654,10 @@ describe("context chip colors", () => {
   });
 
   it("reads at 5:1 on the standard surfaces as index.css paints them", () => {
-    // Butlr's Tuxedo surfaces (apps/web/src/butlr/tuxedo.css).
+    // Butlr's Glass surfaces as solid colors (apps/web/src/butlr/glass.css).
     const painted = {
-      light: ["#faf9f7", "#ffffff", "#f3f2ef", "#efece6"],
-      dark: ["#111214", "#16171a", "#18191c", "#1c1d21", "#1f2024"],
+      light: ["#f3f3f9", "#ffffff", "#ededf6", "#ece8ff"],
+      dark: ["#08080e", "#0d0d15", "#12121b", "#171722", "#1c1a2b"],
     } as const;
     const properties = new Map<string, string>();
     vi.stubGlobal("window", { localStorage: { getItem: () => null } });

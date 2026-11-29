@@ -2,7 +2,7 @@ import { converter } from "culori/fn";
 import { describe, expect, it } from "vite-plus/test";
 
 import "~/index.css";
-import "~/butlr/tuxedo.css";
+import "~/butlr/glass.css";
 import { getStandardPaintedThemeColors } from "./themePalette";
 
 const toRgb = converter("rgb");

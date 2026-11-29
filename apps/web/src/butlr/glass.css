@@ -1,0 +1,315 @@
+/*
+ * Butlr "Glass": the default look when no theme is chosen.
+ *
+ * Butlr-owned and imported after index.css. It restyles tokens index.css defines and hooks
+ * stable data attributes, so upstream (T3 Code) layout changes keep working without merge
+ * conflicts. Solid colors mirror BUTLR_GLASS_*_THEME_COLORS in packages/shared/src/butlrBrand.ts
+ * (used by mobile); here the large surfaces become frosted glass over a static aurora.
+ * Named themes set data-theme-id on <html> and are left alone.
+ */
+
+:root {
+  --font-sans:
+    "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 0.75rem;
+}
+
+/* ---------- Tokens ---------- */
+
+:root:not([data-theme-id]),
+:root[data-theme-id=""] {
+  --background: #f3f3f9;
+  --surface-raised: #fbfbfe;
+  --foreground: #14141f;
+  --card: #ffffff;
+  --card-foreground: #14141f;
+  --popover: #ffffff;
+  --popover-foreground: #14141f;
+  --primary: #6d4aff;
+  --primary-foreground: #ffffff;
+  --secondary: #eeeef6;
+  --secondary-foreground: #14141f;
+  --muted: #eeeef6;
+  --muted-foreground: #5a5a70;
+  --placeholder: #7c7c92;
+  --message-surface: #ece8ff;
+  --message-action: #6d4aff;
+  --message-action-foreground: #ffffff;
+  --message-action-hover: #5b3be6;
+  --accent: #ececf5;
+  --accent-foreground: #14141f;
+  --border: #e2e2ec;
+  --input: #d3d3e0;
+  --ring: #7c5cff;
+  --warning-foreground: #9a5806;
+  --update: #6d4aff;
+  --update-foreground: #5b3be6;
+  --code-background: #ffffff;
+  --terminal-cursor: #6d4aff;
+  --terminal-selection-background: rgb(124 92 255 / 22%);
+
+  --butlr-accent-mark: #6d4aff;
+  --butlr-gradient: linear-gradient(135deg, #6d4aff 0%, #0e7490 100%);
+  --butlr-gradient-foreground: #ffffff;
+  --butlr-aurora:
+    radial-gradient(62rem 42rem at -4% -8%, rgb(196 181 253 / 70%), transparent 60%),
+    radial-gradient(52rem 38rem at 104% 6%, rgb(165 243 252 / 60%), transparent 60%),
+    radial-gradient(40rem 26rem at 52% 62%, rgb(221 214 254 / 45%), transparent 70%),
+    radial-gradient(58rem 42rem at 72% 112%, rgb(251 207 232 / 55%), transparent 60%), #f3f3f9;
+  --butlr-glass: rgb(255 255 255 / 55%);
+  --butlr-glass-bar: rgb(243 243 249 / 45%);
+  --butlr-glass-strong: rgb(255 255 255 / 78%);
+  --butlr-glass-rim: rgb(255 255 255 / 75%);
+  --butlr-glass-edge: rgb(20 20 40 / 8%);
+  --butlr-glass-highlight: inset 0 1px 0 rgb(255 255 255 / 90%);
+  --butlr-glass-shadow: 0 18px 50px rgb(60 50 120 / 14%), 0 2px 8px rgb(60 50 120 / 8%);
+  --butlr-focus-glow: 0 0 0 3px rgb(124 92 255 / 22%), 0 0 28px rgb(124 92 255 / 18%);
+}
+
+:root.dark:not([data-theme-id]),
+:root.dark[data-theme-id=""] {
+  --background: #08080e;
+  --surface-raised: #171722;
+  --foreground: #f2f2f7;
+  --card: #12121b;
+  --card-foreground: #f2f2f7;
+  --popover: #181824;
+  --popover-foreground: #f2f2f7;
+  --primary: #a78bfa;
+  --primary-foreground: #0d0b1a;
+  --secondary: #12121b;
+  --secondary-foreground: #f2f2f7;
+  --muted: #12121b;
+  --muted-foreground: #9c9cb2;
+  --placeholder: #71718a;
+  --message-surface: #1c1a2b;
+  --message-action: #a78bfa;
+  --message-action-foreground: #0d0b1a;
+  --message-action-hover: #b9a2fc;
+  --accent: #1a1a26;
+  --accent-foreground: #f2f2f7;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #a78bfa;
+  --warning-foreground: #fcd34d;
+  --update: #a78bfa;
+  --update-foreground: #c4b5fd;
+  --code-background: #0b0b12;
+  --terminal-cursor: #a78bfa;
+  --terminal-selection-background: rgb(167 139 250 / 24%);
+
+  --butlr-accent-mark: #a78bfa;
+  --butlr-gradient: linear-gradient(135deg, #a78bfa 0%, #67e8f9 100%);
+  --butlr-gradient-foreground: #0d0b1a;
+  --butlr-aurora:
+    radial-gradient(62rem 44rem at -6% -12%, rgb(124 92 255 / 42%), transparent 62%),
+    radial-gradient(50rem 38rem at 106% -4%, rgb(34 211 238 / 22%), transparent 60%),
+    radial-gradient(40rem 26rem at 52% 62%, rgb(124 92 255 / 16%), transparent 70%),
+    radial-gradient(56rem 42rem at 78% 118%, rgb(232 121 249 / 17%), transparent 62%), #07070d;
+  --butlr-glass: rgb(30 28 48 / 46%);
+  --butlr-glass-bar: rgb(8 8 14 / 35%);
+  --butlr-glass-strong: rgb(24 24 36 / 78%);
+  --butlr-glass-rim: rgb(255 255 255 / 9%);
+  --butlr-glass-edge: rgb(0 0 0 / 35%);
+  --butlr-glass-highlight: inset 0 1px 0 rgb(255 255 255 / 7%);
+  --butlr-glass-shadow: 0 24px 60px rgb(0 0 0 / 50%), 0 2px 10px rgb(0 0 0 / 35%);
+  --butlr-focus-glow: 0 0 0 3px rgb(167 139 250 / 22%), 0 0 32px rgb(124 92 255 / 22%);
+}
+
+/* index.css gives the sidebar its own copy of the scale; restyle that copy too. */
+:root:not([data-theme-id]) [data-app-sidebar],
+:root[data-theme-id=""] [data-app-sidebar] {
+  --background: #f3f3f9;
+  --foreground: #14141f;
+  --card: #ffffff;
+  --card-foreground: #14141f;
+  --accent: rgb(20 20 50 / 6%);
+  --accent-foreground: #14141f;
+  --muted: rgb(20 20 50 / 4%);
+  --muted-foreground: #5a5a70;
+  --border: rgb(20 20 50 / 9%);
+  --input: #d3d3e0;
+  --sidebar: transparent;
+  --sidebar-foreground: #14141f;
+  --sidebar-muted-foreground: #5a5a70;
+  --sidebar-control-surface: rgb(255 255 255 / 60%);
+  --sidebar-row-hover: rgb(255 255 255 / 45%);
+  --sidebar-row-active: rgb(255 255 255 / 80%);
+  --sidebar-row-selected: rgb(255 255 255 / 72%);
+  --sidebar-border: rgb(20 20 50 / 9%);
+  --sidebar-stage-fade: transparent;
+}
+
+:root.dark:not([data-theme-id]) [data-app-sidebar],
+:root.dark[data-theme-id=""] [data-app-sidebar] {
+  --background: #08080e;
+  --foreground: #ececf3;
+  --card: #12121b;
+  --card-foreground: #ececf3;
+  --accent: rgb(255 255 255 / 7%);
+  --accent-foreground: #f4f4f8;
+  --muted: rgb(255 255 255 / 4%);
+  --muted-foreground: #9c9cb2;
+  --border: rgb(255 255 255 / 7%);
+  --input: rgb(255 255 255 / 14%);
+  --sidebar: transparent;
+  --sidebar-foreground: #ececf3;
+  --sidebar-muted-foreground: #9c9cb2;
+  --sidebar-control-surface: rgb(255 255 255 / 5%);
+  --sidebar-row-hover: rgb(255 255 255 / 5%);
+  --sidebar-row-active: rgb(255 255 255 / 9%);
+  --sidebar-row-selected: rgb(255 255 255 / 7%);
+  --sidebar-border: rgb(255 255 255 / 7%);
+  --sidebar-stage-fade: transparent;
+  --secondary-label: #9a9ab0;
+}
+
+/* ---------- Aurora and glass ---------- */
+
+/* A static aurora behind the whole app; it never animates, so it costs no GPU time. */
+:root:not([data-theme-id]) body {
+  background: var(--butlr-aurora);
+  background-attachment: fixed;
+}
+
+/* Let the aurora through the full-window layers and the title bar; panels stay legible on top. */
+:root:not([data-theme-id]) {
+  --app-chrome-background: transparent;
+  --toolbar-background: transparent;
+}
+:root:not([data-theme-id]) [data-slot="sidebar-inset"],
+:root:not([data-theme-id]) [data-slot="sidebar-inset"] > div,
+:root:not([data-theme-id]) [data-workspace-area] {
+  background-color: transparent;
+}
+
+/* The chat header frosts what scrolls beneath it; the strip under the composer lets the aurora through. */
+:root:not([data-theme-id]) [data-chat-header] {
+  background-color: var(--butlr-glass-bar);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+:root:not([data-theme-id]) [data-slot="composer-context-strip"] {
+  background-color: transparent;
+}
+
+/* Frosted surfaces. Their backdrop is the static aurora, so the blur stays cheap. */
+:root:not([data-theme-id]) [data-slot="sidebar-inner"],
+:root:not([data-theme-id]) [data-thread-details-card],
+:root:not([data-theme-id]) [data-chat-composer-main-surface],
+:root:not([data-theme-id])
+  :is(
+    [data-slot="menu-popup"],
+    [data-slot="popover-popup"],
+    [data-slot="select-popup"],
+    [data-slot="combobox-popup"],
+    [data-slot="autocomplete-popup"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="command-dialog-popup"],
+    [data-slot="sheet-popup"],
+    [data-slot="preview-card-popup"],
+    [data-slot="toast-popup"]
+  ) {
+  background-color: var(--butlr-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+:root:not([data-theme-id]) [data-slot="sidebar-inner"] {
+  box-shadow:
+    inset -1px 0 0 var(--butlr-glass-rim),
+    1px 0 0 var(--butlr-glass-edge);
+}
+
+:root:not([data-theme-id]) [data-thread-details-card],
+:root:not([data-theme-id]) [data-chat-composer-main-surface],
+:root:not([data-theme-id])
+  :is(
+    [data-slot="menu-popup"],
+    [data-slot="popover-popup"],
+    [data-slot="select-popup"],
+    [data-slot="combobox-popup"],
+    [data-slot="autocomplete-popup"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="command-dialog-popup"],
+    [data-slot="preview-card-popup"],
+    [data-slot="toast-popup"]
+  ) {
+  border-color: var(--butlr-glass-rim);
+  box-shadow:
+    var(--butlr-glass-highlight),
+    0 0 0 1px var(--butlr-glass-edge),
+    var(--butlr-glass-shadow);
+}
+
+/* Popups float over busy content, so they get a denser glass for legible text. */
+:root:not([data-theme-id])
+  :is(
+    [data-slot="menu-popup"],
+    [data-slot="select-popup"],
+    [data-slot="combobox-popup"],
+    [data-slot="autocomplete-popup"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="command-dialog-popup"],
+    [data-slot="toast-popup"]
+  ) {
+  background-color: var(--butlr-glass-strong);
+}
+
+/* The composer glows while focused. */
+:root:not([data-theme-id]) [data-chat-composer-main-surface] {
+  transition: box-shadow 150ms ease;
+}
+:root:not([data-theme-id]) [data-chat-composer-main-surface]:focus-within {
+  box-shadow:
+    var(--butlr-glass-highlight),
+    0 0 0 1px var(--butlr-glass-edge),
+    var(--butlr-glass-shadow),
+    var(--butlr-focus-glow);
+}
+
+/* The send button wears the iridescent brand gradient. */
+:root:not([data-theme-id]) [data-chat-composer-main-surface] button.bg-message-action:enabled {
+  background-image: var(--butlr-gradient);
+  color: var(--butlr-gradient-foreground);
+  box-shadow: 0 6px 18px rgb(124 92 255 / 35%);
+}
+
+/* The project in "What can I take care of in <project>?" and the greeting take the accent. */
+:root:not([data-theme-id]) [data-butlr-hero-project] button,
+:root:not([data-theme-id]) [data-butlr-greeting] {
+  color: var(--butlr-accent-mark);
+}
+
+/* A slim gradient marker on the open thread. */
+:root:not([data-theme-id]) [data-sidebar-row][aria-current]:not([aria-current="false"]) {
+  background-image: var(--butlr-gradient);
+  background-size: 2px 50%;
+  background-position: 4px center;
+  background-repeat: no-repeat;
+}
+
+/* The brand chip behind the sidebar bow tie. */
+[data-butlr-mark-chip] {
+  background-color: rgb(20 18 40 / 85%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+/* Systems that cannot blur, or people who asked for less transparency, get solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-theme-id]) {
+    --butlr-glass: var(--card);
+    --butlr-glass-strong: var(--popover);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-theme-id]) {
+    --butlr-glass: var(--card);
+    --butlr-glass-strong: var(--popover);
+  }
+}

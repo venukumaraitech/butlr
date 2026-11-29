@@ -6,7 +6,7 @@ Butlr is a fork of [T3 Code](https://github.com/pingdotgg/t3code). Upstream fixe
 
 - **`upstream-rebranded`** holds only upstream snapshots, each run through [`scripts/upstream/rebrand.py`](../../scripts/upstream/rebrand.py) and the formatter. Each commit records its source in an `Upstream-Commit:` trailer.
 - **`main`** descends from those snapshots by merges, so git knows the last synced snapshot and applies only what upstream changed since then.
-- **Butlr-owned files** carry the brand: [`packages/shared/src/butlrBrand.ts`](../../packages/shared/src/butlrBrand.ts) (bow tie, Tuxedo palette), [`apps/web/src/butlr/`](../../apps/web/src/butlr) (theme CSS, fonts, greeting), `NOTICE.md`, `README.md` and the icons. Upstream files only gain one-line hooks into them, which keeps conflicts rare.
+- **Butlr-owned files** carry the brand: [`packages/shared/src/butlrBrand.ts`](../../packages/shared/src/butlrBrand.ts) (bow tie, Glass palette), [`apps/web/src/butlr/`](../../apps/web/src/butlr) (theme CSS, fonts, greeting), `NOTICE.md`, `README.md` and the icons. Upstream files only gain one-line hooks into them, which keeps conflicts rare.
 - [`.gitattributes`](../../.gitattributes) keeps Butlr's side of `README.md`, the lockfile and the icon files when both sides change them.
 
 ## Running a sync

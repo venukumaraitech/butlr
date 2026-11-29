@@ -24,14 +24,14 @@ Butlr runs the coding agents already installed on your machine and gives them on
 - **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push and open a pull request.
 - **Desktop, web and phone** clients that share one local server.
 
-## The look: Tuxedo
+## The look: Glass
 
-Butlr's default theme is built for long coding sessions:
+Butlr's default theme is premium and calm, built for long coding sessions:
 
-- **Graphite and warm paper** backgrounds instead of pure black and white, easier on the eyes.
-- **One restrained champagne-gold accent** for the brand, focus and primary actions. Status colors keep their usual meaning: green for added lines, red for deleted ones, amber for warnings.
+- **Frosted glass** surfaces (sidebar, panels, composer, menus) over a soft, static aurora of violet, aqua and magenta. Nothing animates, so it costs no GPU time.
+- **An iridescent violet-to-aqua accent** for the brand, focus and primary actions. Status colors keep their usual meaning: green for added lines, red for deleted ones, amber for warnings.
 - **Geist and Geist Mono**, bundled so the app looks the same on every machine.
-- **Contrast checked against WCAG** for text and controls in both light and dark.
+- **Contrast checked against WCAG** for text and controls in both light and dark. Systems without blur, and anyone who turns on "reduce transparency", get solid surfaces.
 
 The other built-in themes stay available under Settings → Appearance.
 
@@ -91,7 +91,7 @@ Butlr keeps its design in Butlr-owned files, so upstream fixes and features keep
 
 | Butlr-owned                         | What it holds                                        |
 | ----------------------------------- | ---------------------------------------------------- |
-| `packages/shared/src/butlrBrand.ts` | Bow-tie mark geometry and the Tuxedo palette         |
+| `packages/shared/src/butlrBrand.ts` | Bow-tie mark geometry and the Glass palette          |
 | `apps/web/src/butlr/`               | Theme stylesheet, fonts and the time-of-day greeting |
 | `scripts/upstream/`                 | Rebrand rules, their tests, sync and i18n migration  |
 | `README.md`, `NOTICE.md`, `assets/` | Docs, attribution and app icons                      |

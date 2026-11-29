@@ -439,7 +439,7 @@ export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors
   return (standardLightThemeColors ??= decodeThemeColors(BUTLR_LIGHT_THEME_COLORS));
 }
 
-// butlr/tuxedo.css paints the default theme with the shared palette.
+// butlr/glass.css paints the default theme with the shared palette.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
   light: {},
   dark: {},

@@ -1,4 +1,4 @@
-import { TUXEDO_DARK_THEME_COLORS, TUXEDO_LIGHT_THEME_COLORS } from "./butlrBrand.ts";
+import { BUTLR_GLASS_DARK_THEME_COLORS, BUTLR_GLASS_LIGHT_THEME_COLORS } from "./butlrBrand.ts";
 
 export const BUILT_IN_THEME_IDS = ["t3-chat", "grove", "ocean", "ember", "iris"] as const;
 
@@ -109,9 +109,9 @@ export type ThemeDefinition = Readonly<{
   css?: string;
 }>;
 
-// Butlr's default ("Tuxedo") palette lives in butlrBrand.ts so upstream syncs never touch it.
-export const BUTLR_LIGHT_THEME_COLORS: ThemeColors = TUXEDO_LIGHT_THEME_COLORS;
-export const BUTLR_DARK_THEME_COLORS: ThemeColors = TUXEDO_DARK_THEME_COLORS;
+// Butlr's default ("Glass") palette lives in butlrBrand.ts so upstream syncs never touch it.
+export const BUTLR_LIGHT_THEME_COLORS: ThemeColors = BUTLR_GLASS_LIGHT_THEME_COLORS;
+export const BUTLR_DARK_THEME_COLORS: ThemeColors = BUTLR_GLASS_DARK_THEME_COLORS;
 
 export const T3_CHAT_THEME: ThemeDefinition = {
   id: "t3-chat",
