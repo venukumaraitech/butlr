@@ -479,6 +479,53 @@ describe("DesktopUpdates", () => {
     ).pipe(Effect.provide(Layer.merge(TestClock.layer(), harness.layer)));
   });
 
+  it.effect("sends unsigned macOS builds to the release page instead of downloading", () => {
+    const harness = makeHarness({
+      platform: "darwin",
+      packagedManifest: JSON.stringify({ name: "@butlr/desktop", butlrUpdateInstall: "manual" }),
+      appUpdateYml: "provider: github\nowner: venukumaraitech\nrepo: butlr\n",
+    });
+
+    return Effect.scoped(
+      Effect.gen(function* () {
+        const updates = yield* DesktopUpdates.DesktopUpdates;
+        yield* updates.configure;
+        harness.emit("update-available", { version: "1.2.4" });
+        yield* flushCallbacks;
+
+        const result = yield* updates.download;
+        assert.isTrue(result.accepted);
+        assert.isFalse(result.completed);
+        assert.equal(harness.downloadCount(), 0);
+        assert.deepEqual(harness.openedUrls, [
+          "https://github.com/venukumaraitech/butlr/releases/tag/v1.2.4",
+        ]);
+        assert.equal((yield* updates.getState).status, "available");
+      }),
+    ).pipe(Effect.provide(Layer.merge(TestClock.layer(), harness.layer)));
+  });
+
+  it.effect("downloads in the app on macOS builds that can install updates", () => {
+    const harness = makeHarness({
+      platform: "darwin",
+      packagedManifest: JSON.stringify({ name: "@butlr/desktop" }),
+      appUpdateYml: "provider: github\nowner: venukumaraitech\nrepo: butlr\n",
+    });
+
+    return Effect.scoped(
+      Effect.gen(function* () {
+        const updates = yield* DesktopUpdates.DesktopUpdates;
+        yield* updates.configure;
+        harness.emit("update-available", { version: "1.2.4" });
+        yield* flushCallbacks;
+
+        yield* updates.download;
+        assert.equal(harness.downloadCount(), 1);
+        assert.deepEqual(harness.openedUrls, []);
+      }),
+    ).pipe(Effect.provide(Layer.merge(TestClock.layer(), harness.layer)));
+  });
+
   it.effect("shows why a download failed, not only the channel", () => {
     const harness = makeHarness({
       downloadUpdate: Effect.fail(

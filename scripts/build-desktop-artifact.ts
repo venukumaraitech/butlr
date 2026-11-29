@@ -2855,6 +2855,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       ...(platform === "win" ? WINDOWS_SERVER_EXTRA_RESOURCES : []),
       ...(platform === "win" && wslRuntimeBundled ? WSL_RUNTIME_EXTRA_RESOURCES : []),
     ],
+    // Squirrel.Mac installs only Developer ID-signed updates; unsigned builds send people to the
+    // release page instead (apps/desktop/src/updates/DesktopUpdates.ts).
+    ...(platform === "mac" && !signed ? { extraMetadata: { butlrUpdateInstall: "manual" } } : {}),
   };
   const updateChannel = resolveDesktopUpdateChannel(version);
   // Missing publish config infers a GitHub feed from tokens; staging has no repository, so manifest generation would crash.

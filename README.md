@@ -47,6 +47,18 @@ Download the installer for your system from the [latest release](https://github.
 
 Builds are not code-signed yet. On Windows, choose **More info → Run anyway**. On macOS, right-click the app and choose **Open** the first time.
 
+### Updates
+
+Once installed, Butlr keeps itself up to date from this repository's releases, at no cost:
+
+| System                     | How updates arrive                                                 |
+| -------------------------- | ------------------------------------------------------------------ |
+| Windows                    | Downloads and installs in the app; restart when it asks            |
+| Linux (AppImage or `.deb`) | Downloads and installs in the app                                  |
+| macOS                      | The app shows the new version; **Download** opens its release page |
+
+macOS can only install updates by itself when the app is signed with a paid Apple Developer ID. Signing the macOS build later (a certificate plus the `--signed` build flag) turns on in-app installs there too, without changing the app.
+
 Butlr needs at least one coding agent installed and signed in, for example [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). Keep them up to date (`claude update`); Butlr flags versions it was not tested with.
 
 ## Run from source

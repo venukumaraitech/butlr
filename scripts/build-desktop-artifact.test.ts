@@ -600,6 +600,21 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     }),
   );
 
+  it.effect("marks only unsigned macOS builds to install updates from the release page", () =>
+    Effect.gen(function* () {
+      const metadata = (platform: "mac" | "linux" | "win", target: string, signed: boolean) =>
+        createBuildConfig(platform, target, "0.2.0", signed, false, undefined, undefined).pipe(
+          Effect.map((config) => config.extraMetadata),
+        );
+
+      // Squirrel.Mac rejects updates that lack a Developer ID signature.
+      assert.deepEqual(yield* metadata("mac", "dmg", false), { butlrUpdateInstall: "manual" });
+      assert.isUndefined(yield* metadata("mac", "dmg", true));
+      assert.isUndefined(yield* metadata("win", "nsis", false));
+      assert.isUndefined(yield* metadata("linux", "AppImage", false));
+    }),
+  );
+
   it.effect("names updatable AppImages without a version and apart per channel", () =>
     Effect.gen(function* () {
       const appImageName = (version: string) =>

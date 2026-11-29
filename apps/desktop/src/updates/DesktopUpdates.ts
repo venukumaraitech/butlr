@@ -33,6 +33,7 @@ import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopState from "../app/DesktopState.ts";
+import * as ElectronShell from "../electron/ElectronShell.ts";
 import * as ElectronUpdater from "../electron/ElectronUpdater.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
 import * as IpcChannels from "../ipc/channels.ts";
@@ -95,6 +96,9 @@ const decodeInstallRecord = Schema.decodeUnknownEffect(DesktopUpdateInstallRecor
 const encodeInstallRecord = Schema.encodeEffect(DesktopUpdateInstallRecord);
 
 const decodeAppUpdateYmlConfig = Schema.decodeUnknownEffect(AppUpdateYmlConfig);
+const decodePackagedManifest = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(Schema.Struct({ butlrUpdateInstall: Schema.optional(Schema.String) })),
+);
 const decodeUpdateInfo = Schema.decodeUnknownEffect(UpdateInfo);
 const decodeDownloadProgressInfo = Schema.decodeUnknownEffect(DownloadProgressInfo);
 
@@ -396,6 +400,7 @@ export const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const desktopSettings = yield* DesktopAppSettings.DesktopAppSettings;
   const policy = yield* DesktopUpdatePolicy.DesktopUpdatePolicy;
+  const electronShell = yield* ElectronShell.ElectronShell;
   // Any user can set the mock flag, so it never replaces an administrator's update source.
   const mockUpdates = config.mockUpdates && policy.message === null;
 
@@ -476,6 +481,30 @@ export const make = Effect.gen(function* () {
             Effect.orElseSucceed(() => false),
           )
       : false;
+
+  // Unsigned macOS builds cannot install updates (Squirrel.Mac requires a Developer ID signature),
+  // so the build marks them and a download opens the release page instead.
+  const installsFromReleasePage =
+    environment.platform === "darwin" && environment.isPackaged
+      ? yield* fileSystem
+          .readFileString(environment.path.join(environment.appPath, "package.json"))
+          .pipe(
+            Effect.flatMap(decodePackagedManifest),
+            Effect.map((manifest) => manifest.butlrUpdateInstall === "manual"),
+            Effect.orElseSucceed(() => false),
+          )
+      : false;
+
+  const openReleasePage = Effect.fn("desktop.updates.openReleasePage")(function* (
+    version: string | null,
+  ) {
+    const feed = Option.getOrUndefined(yield* Ref.get(appUpdateYmlConfigRef));
+    const releases =
+      feed?.owner && feed.repo ? `https://github.com/${feed.owner}/${feed.repo}/releases` : null;
+    if (releases === null) return;
+    yield* logUpdaterInfo("opening the release page to install manually", { version });
+    yield* electronShell.openExternal(version ? `${releases}/tag/v${version}` : releases);
+  });
 
   const hasUpdateFeedConfig = Ref.get(appUpdateYmlConfigRef).pipe(
     Effect.map(
@@ -707,6 +736,10 @@ export const make = Effect.gen(function* () {
       }
       state = yield* Ref.get(updateStateRef);
       if (state.status !== "available") {
+        return { accepted: true, completed: false };
+      }
+      if (installsFromReleasePage) {
+        yield* openReleasePage(state.availableVersion);
         return { accepted: true, completed: false };
       }
       yield* setState(reduceDesktopUpdateStateOnDownloadStart(state));

@@ -110,12 +110,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: butlr-${{ matrix.platform }}-${{ matrix.arch }}
+          # latest*.yml and *.blockmap are what installed apps read to update themselves.
           path: |
             release/*.exe
             release/*.dmg
             release/*.AppImage
             release/*.deb
             release/*.zip
+            release/latest*.yml
+            release/*.blockmap
           if-no-files-found: error
           compression-level: 0
 
@@ -139,5 +142,9 @@ jobs:
           files: dist/*
           generate_release_notes: true
           body: |
+            **Already have Butlr?** It updates itself: Windows and Linux (AppImage or .deb) download and
+            install the new version in the app. On macOS, Butlr tells you when a version is out and opens
+            this page so you can download it.
+
             Unsigned builds. On Windows, choose "More info" → "Run anyway" in SmartScreen.
             On macOS, right-click the app → Open the first time.
