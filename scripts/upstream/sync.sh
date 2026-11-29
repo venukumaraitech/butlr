@@ -29,12 +29,18 @@ finish() {
     (cd "$app" && pnpm run i18n:generate)
   done
   python3 scripts/upstream/migrate-i18n-keys.py --before "$BASE_BRANCH" apps/web apps/mobile apps/desktop
-  pnpm exec vp fmt
+  (cd apps/mobile && pnpm run generate)
+  "$ROOT/node_modules/.bin/vp" fmt >/dev/null
   git add -A
   if git diff --cached --quiet; then
     echo "==> Lockfile and catalogs already up to date"
   else
     git commit -q -m "Regenerate lockfile and translation catalogs after upstream sync"
+  fi
+  echo "==> Checking the agent context budget"
+  if ! (cd apps/server && pnpm exec vp test run src/provider/AgentContextBudget.test.ts >/dev/null 2>&1); then
+    echo "    agentContextBudget.json no longer matches the measured agent context."
+    echo "    Run its test (apps/server/src/provider/AgentContextBudget.test.ts) and review the change."
   fi
   echo "==> Done. Translate any keys listed above, run the checks, then open a pull request."
 }
@@ -69,7 +75,8 @@ trap 'git worktree remove --force "$SNAPSHOT" 2>/dev/null || true' EXIT
 echo "==> Rebranding the snapshot"
 python3 scripts/upstream/rebrand.py "$SNAPSHOT"
 ln -sfn "$ROOT/node_modules" "$SNAPSHOT/node_modules"
-(cd "$SNAPSHOT" && pnpm exec vp fmt >/dev/null)
+# The binary directly: `pnpm exec` would try to reinstall into the linked node_modules.
+(cd "$SNAPSHOT" && "$ROOT/node_modules/.bin/vp" fmt >/dev/null)
 rm "$SNAPSHOT/node_modules"
 git -C "$SNAPSHOT" add -A
 TREE="$(git -C "$SNAPSHOT" write-tree)"
@@ -84,9 +91,14 @@ echo "==> $VENDOR_BRANCH -> ${COMMIT:0:10}"
 SYNC_BRANCH="sync/upstream-${NEW:0:10}"
 git switch -c "$SYNC_BRANCH" "$BASE_BRANCH"
 if ! git merge --no-edit -m "Sync upstream T3 Code ${NEW:0:10}" "$VENDOR_BRANCH"; then
-  echo
-  echo "==> Merge conflicts on $SYNC_BRANCH. Resolve them, commit, then run:"
-  echo "    scripts/upstream/sync.sh --finish"
-  exit 2
+  echo "==> Resolving conflicts in generated files"
+  if python3 scripts/upstream/resolve-generated.py; then
+    git commit -q --no-edit
+  else
+    echo
+    echo "==> Merge conflicts on $SYNC_BRANCH. Resolve them, commit, then run:"
+    echo "    scripts/upstream/sync.sh --finish"
+    exit 2
+  fi
 fi
 finish

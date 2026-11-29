@@ -19,7 +19,7 @@ To sync by hand:
 scripts/upstream/sync.sh            # upstream main; or pass a branch or commit
 ```
 
-On conflicts it stops with them in place. Resolve, `git commit`, then:
+Conflicts in generated files (translation catalogs, `agentContextBudget.json`) resolve themselves: [`resolve-generated.py`](../../scripts/upstream/resolve-generated.py) merges them key by key, and the finish step regenerates the catalogs. On any other conflict the script stops with it in place. Resolve, `git commit`, then:
 
 ```bash
 scripts/upstream/sync.sh --finish   # lockfile, translation catalogs, formatting
