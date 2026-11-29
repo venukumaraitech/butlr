@@ -189,7 +189,7 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2 text-base font-semibold tracking-tight">
       <span data-butlr-mark-chip="" className="grid size-6 shrink-0 place-items-center rounded-md">
-        <ButlrWordmark aria-hidden className="h-3.5 w-auto" />
+        <ButlrWordmark aria-hidden className="h-2.5 w-auto" />
       </span>
       <span className={cn("truncate", onBackdrop ? "text-white" : "text-foreground")}>
         {"Butlr"}

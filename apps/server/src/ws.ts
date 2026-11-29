@@ -1914,6 +1914,9 @@ export const layerWsRpc = (
           auth,
           cwd: config.cwd,
           hostname: yield* HostProcess.Hostname,
+          ...(yield* HostProcess.Username.pipe(
+            Effect.map((accountName) => (accountName ? { accountName } : {})),
+          )),
           keybindingsConfigPath: config.keybindingsConfigPath,
           keybindings: keybindingsConfig.keybindings,
           issues: keybindingsConfig.issues,
