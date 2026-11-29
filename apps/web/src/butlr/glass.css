@@ -283,11 +283,11 @@
   box-shadow: inset 2px 0 0 var(--foreground);
 }
 
-/* The brand chip behind the sidebar bow tie inverts the page: ink in light, white in dark. */
+/* The brand chip is the app icon in small: a black tie on pure white, in both themes. */
 [data-butlr-mark-chip] {
-  background-color: var(--foreground);
-  color: var(--background);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 12%);
 }
 
 /* Systems that cannot blur, or people who asked for less transparency, get solid surfaces. */
