@@ -8,3 +8,15 @@ packages/source-control-github/schema/** linguist-generated
 packages/issue-tracker-linear/schema/** linguist-generated
 apps/server/schema/** linguist-generated
 **/*.graphql.ts linguist-generated
+
+# Upstream sync (scripts/upstream/sync.sh): Butlr owns these outright, so merges keep our side.
+# The sync enables the driver with `git config merge.ours.driver true`; the lockfile is
+# regenerated after every merge.
+README.md merge=ours
+pnpm-lock.yaml merge=ours
+assets/** merge=ours
+apps/web/public/*.png merge=ours
+apps/web/public/*.ico merge=ours
+apps/marketing/public/*.png merge=ours
+apps/marketing/public/*.ico merge=ours
+apps/mobile/assets/android-*.png merge=ours

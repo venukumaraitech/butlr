@@ -1,0 +1,86 @@
+name: Upstream sync
+
+# Merges new T3 Code (upstream) changes into a `sync/upstream-<sha>` branch and opens a pull
+# request for review. See docs/operations/04_upstream-sync.md.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Upstream branch or commit to sync"
+        default: "main"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Sync
+        id: sync
+        shell: bash
+        run: |
+          set +e
+          scripts/upstream/sync.sh "${{ inputs.ref || 'main' }}" 2>&1 | tee sync.log
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "branch=$(git branch --show-current)" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Push and open a pull request
+        if: steps.sync.outputs.branch != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.sync.outputs.branch }}
+          STATUS: ${{ steps.sync.outputs.status }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$STATUS" == "2" ]]; then
+            # Conflicts: keep them visible in a draft PR rather than failing silently.
+            git add -A
+            git commit -q -m "Sync upstream (conflicts to resolve)" || true
+            draft="--draft"
+            note="**Merge conflicts.** Check out this branch, resolve the conflict markers, commit, then run \`scripts/upstream/sync.sh --finish\`."
+          elif [[ "$STATUS" != "0" ]]; then
+            echo "Sync failed with status $STATUS"; exit 1
+          else
+            draft=""
+            note="Merged cleanly. Review the changes, run the checks, and translate any keys the log lists."
+          fi
+          git push origin upstream-rebranded
+          git push -u origin "$BRANCH"
+          {
+            echo "Brings in upstream T3 Code changes, rebranded by \`scripts/upstream/rebrand.py\`."
+            echo
+            echo "$note"
+            echo
+            echo '<details><summary>Sync log</summary>'
+            echo
+            echo '```'
+            tail -n 80 sync.log
+            echo '```'
+            echo '</details>'
+          } > body.md
+          gh pr create $draft --base main --head "$BRANCH" --title "Sync upstream T3 Code (${BRANCH#sync/upstream-})" --body-file body.md
