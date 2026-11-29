@@ -28,8 +28,9 @@ Butlr runs the coding agents already installed on your machine and gives them on
 
 Butlr's default theme is premium and calm, built for long coding sessions:
 
-- **Frosted glass** surfaces (sidebar, panels, composer, menus) over a soft, static aurora of violet, aqua and magenta. Nothing animates, so it costs no GPU time.
-- **An iridescent violet-to-aqua accent** for the brand, focus and primary actions. Status colors keep their usual meaning: green for added lines, red for deleted ones, amber for warnings.
+- **Black and white only.** Ink on light, white on black: the brand, focus and primary actions use no accent color. Color appears only where it carries meaning: green and red for added and deleted lines, red for errors, yellow for warnings.
+- **Frosted glass** surfaces (sidebar, panels, composer, menus) over soft, static light and shade. Nothing animates, so it costs no GPU time.
+- **A sharp bow-tie mark**: two wings and a diamond knot, white on black glass.
 - **Geist and Geist Mono**, bundled so the app looks the same on every machine.
 - **Contrast checked against WCAG** for text and controls in both light and dark. Systems without blur, and anyone who turns on "reduce transparency", get solid surfaces.
 

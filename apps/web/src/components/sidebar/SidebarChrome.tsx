@@ -192,7 +192,7 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
         data-butlr-mark-chip=""
         className="grid size-6 shrink-0 place-items-center rounded-md ring-1 ring-white/10"
       >
-        <ButlrWordmark tone="brand" aria-hidden className="h-3 w-auto" />
+        <ButlrWordmark aria-hidden className="h-3 w-auto" />
       </span>
       <span className={cn("truncate", onBackdrop ? "text-white" : "text-foreground")}>
         {"Butlr"}

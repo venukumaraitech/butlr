@@ -3,10 +3,7 @@
     android:width="24dp" android:height="24dp"
     android:viewportWidth="120" android:viewportHeight="120">
     <group android:translateX="-6.285" android:translateY="-6.285" android:scaleX="2.0714" android:scaleY="2.0714">
-        <group>
-            <clip-path android:pathData="M0 0H64V64H0ZM23.4 21.2V42.8H40.6V21.2Z" />
-            <path android:fillColor="#FFFFFFFF" android:pathData="M26 26 C20.5 21.6 13.6 16.6 9.2 15.1 C6.4 14.2 4.4 15.9 4.4 18.9 C6.7 27 6.7 37 4.4 45.1 C4.4 48.1 6.4 49.8 9.2 48.9 C13.6 47.4 20.5 42.4 26 38 Z M 38 26 C 43.5 21.6 50.4 16.6 54.8 15.1 C 57.6 14.2 59.6 15.9 59.6 18.9 C 57.3 27 57.3 37 59.6 45.1 C 59.6 48.1 57.6 49.8 54.8 48.9 C 50.4 47.4 43.5 42.4 38 38 Z" />
-        </group>
-        <path android:fillColor="#FFFFFFFF" android:pathData="M30 23.2H34A4.6 4.6 0 0 1 38.6 27.8V36.2A4.6 4.6 0 0 1 34 40.8H30A4.6 4.6 0 0 1 25.4 36.2V27.8A4.6 4.6 0 0 1 30 23.2Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M5 14L27.6 32L5 50Z M59 14L36.4 32L59 50Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M32 28.6L35.4 32L32 35.4L28.6 32Z" />
     </group>
 </vector>

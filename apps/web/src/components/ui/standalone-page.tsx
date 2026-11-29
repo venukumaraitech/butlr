@@ -24,7 +24,7 @@ export function StandalonePageHeader({
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
         <span className="flex items-center gap-2" role="img" aria-label="Butlr">
-          <ButlrWordmark tone="brand" className="h-3.5 w-auto shrink-0" aria-hidden />
+          <ButlrWordmark className="h-3.5 w-auto shrink-0 text-foreground" aria-hidden />
           <span className="text-lg font-semibold tracking-tight text-foreground">Butlr</span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
