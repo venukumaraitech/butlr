@@ -63,6 +63,7 @@ Butlr is an open-source control plane for coding agents. It gives the coding age
 - [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
 - [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
+- [Butlr's voice](./butlr-voice.md) — Short spoken lines when a thread needs you or finishes.
 - [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.
 
 ### Projects, automation & customization

@@ -20,6 +20,7 @@ import {
   ShieldQuestionIcon,
 } from "lucide-react";
 
+import { announceThreadMoment } from "../butlr/voice/announce";
 import { getClientSettings, subscribeClientSettings } from "../hooks/useSettings";
 import { isWindowsPlatform } from "../lib/utils";
 import { environmentSummaries } from "../state/presentation";
@@ -142,6 +143,7 @@ export function startThreadNotifications(
         .has(threadKey({ environmentId, threadId: thread.id }))
     )
       return;
+    announceThreadMoment({ registry, environmentId, kind, status, thread: state.raw });
     const { notificationMode: mode, inAppNotificationsEnabled } = getClientSettings();
     const active = activeThread();
     const title =
@@ -361,8 +363,12 @@ export function startThreadNotifications(
   };
 
   const syncEnvironments = () => {
-    const { notificationMode, inAppNotificationsEnabled } = getClientSettings();
-    const enabled = notificationMode !== "off" || inAppNotificationsEnabled;
+    const { notificationMode, inAppNotificationsEnabled, butlrVoice } = getClientSettings();
+    const enabled =
+      notificationMode !== "off" ||
+      inAppNotificationsEnabled ||
+      butlrVoice === "away" ||
+      butlrVoice === "always";
     if (!enabled) closeToasts(() => true);
     const environmentIds = enabled ? registry.get(environmentSummaries.environmentIdsAtom) : [];
     const activeIds = new Set(environmentIds);

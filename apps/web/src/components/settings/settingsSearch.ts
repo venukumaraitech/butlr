@@ -777,6 +777,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("notification toast popup completion input approval failure")],
   },
   {
+    id: "butlr-voice",
+    title: msg("Butlr's voice"),
+    to: "/settings/general",
+    searchTerms: [msg("voice speak speech talk read aloud announce sound")],
+  },
+  {
     id: "language",
     title: msg("Language"),
     to: "/settings/general",

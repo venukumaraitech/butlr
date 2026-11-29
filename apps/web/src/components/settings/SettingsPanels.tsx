@@ -1,4 +1,5 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
+import { VoiceModeControl } from "../../butlr/voice/VoiceSettings";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
@@ -535,6 +536,7 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.inAppNotificationsEnabled !== DEFAULT_UNIFIED_SETTINGS.inAppNotificationsEnabled
       ? [gt("In-app notifications")]
       : []),
+    ...(settings.butlrVoice !== DEFAULT_UNIFIED_SETTINGS.butlrVoice ? [gt("Butlr's voice")] : []),
     ...(settings.sidebarProjectGroupingMode !== DEFAULT_UNIFIED_SETTINGS.sidebarProjectGroupingMode
       ? [gt("Project Grouping")]
       : []),
@@ -716,6 +718,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       timestampFormat: DEFAULT_UNIFIED_SETTINGS.timestampFormat,
       notificationMode: DEFAULT_UNIFIED_SETTINGS.notificationMode,
       inAppNotificationsEnabled: DEFAULT_UNIFIED_SETTINGS.inAppNotificationsEnabled,
+      butlrVoice: DEFAULT_UNIFIED_SETTINGS.butlrVoice,
       wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap,
       persistComposerContextStrip: DEFAULT_UNIFIED_SETTINGS.persistComposerContextStrip,
       diffFilesCollapsed: DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed,
@@ -872,6 +875,16 @@ export function GeneralSettingsPanel() {
               aria-label={gt("In-app notifications")}
             />
           }
+        />
+        <SettingsRow
+          {...setting("butlr-voice")}
+          description={
+            <T>
+              Butlr says one short line when a thread asks you something, needs approval, fails or
+              finishes. Uses this device's built-in voice; nothing is downloaded.
+            </T>
+          }
+          control={<VoiceModeControl />}
         />
       </SettingsSection>
 

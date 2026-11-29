@@ -413,11 +413,17 @@ export const VoiceTranscriptionDestination = Schema.Union([
 ]);
 export type VoiceTranscriptionDestination = typeof VoiceTranscriptionDestination.Type;
 
+/** "away" speaks only while Butlr is in the background; "always" also while it has focus. */
+export const ButlrVoiceMode = Schema.Literals(["off", "away", "always"]);
+export type ButlrVoiceMode = typeof ButlrVoiceMode.Type;
+
 export const ClientSettingsSchema = Schema.Struct({
   notificationMode: NotificationMode.pipe(
     Schema.withDecodingDefault(Effect.succeed("off" as const)),
   ),
   inAppNotificationsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  /** Butlr speaks short lines when a thread needs the person or finishes, on this device. */
+  butlrVoice: ButlrVoiceMode.pipe(Schema.withDecodingDefault(Effect.succeed("off" as const))),
   diffColorScheme: DiffColorScheme.pipe(
     Schema.withDecodingDefault(Effect.succeed("red-green" as const)),
   ),
@@ -2126,6 +2132,7 @@ export function requiredScopesForProjectMutation(
 export const ClientSettingsPatch = Schema.Struct({
   notificationMode: Schema.optionalKey(NotificationMode),
   inAppNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
+  butlrVoice: Schema.optionalKey(ButlrVoiceMode),
   diffColorScheme: Schema.optionalKey(DiffColorScheme),
   chatWidth: Schema.optionalKey(ChatWidth),
   htmlPreviewWidth: Schema.optionalKey(HtmlPreviewWidth),

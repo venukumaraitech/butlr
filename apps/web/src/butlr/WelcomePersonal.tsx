@@ -13,6 +13,7 @@ import { serverEnvironment } from "~/state/server";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { useDayPart, useOwnerName } from "./personal";
+import { VoiceModeControl } from "./voice/VoiceSettings";
 import { greetingName } from "./greetingName";
 
 const OPENCODE_INSTANCE_ID = ProviderInstanceId.make("opencode");
@@ -269,6 +270,19 @@ export function WelcomePersonal({ environmentId }: { readonly environmentId: Env
       <div className="grid gap-3 sm:grid-cols-2">
         <NameCard environmentId={environmentId} />
         <LookCard />
+        <div className="sm:col-span-2">
+          <PersonalCard
+            title={<T>Want me to speak?</T>}
+            description={
+              <T>
+                A soft voice for the moments that matter: a question for you, an approval, or work
+                that's done. Never code or chatter.
+              </T>
+            }
+          >
+            <VoiceModeControl />
+          </PersonalCard>
+        </div>
         <div className="sm:col-span-2">
           <GettingReadyCard environmentId={environmentId} />
         </div>

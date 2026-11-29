@@ -23,7 +23,7 @@ Butlr is a desktop GUI for AI coding agents. It runs the agents on your own comp
 - **Bring your own subscription.** Already pay for Claude or ChatGPT? Butlr drives the agents you are signed in to. It never resells tokens or sits between you and your provider.
 - **Private by design.** No analytics, no account. Your code, prompts and keys stay on your computer.
 - **Git built in.** Each thread can work in its own worktree and branch. Review the diff, then commit, push and open a pull request without leaving the app.
-- **Feels personal.** Butlr greets you by name, keeps a calm black-and-white look, and stays out of your way.
+- **Feels personal.** Butlr greets you by name, keeps a calm pure white or deep black look, and can tell you out loud when an agent has a question or is done.
 - **Desktop, web and phone.** One local server; reach it from your browser or phone over your network, Tailscale or Butlr Connect.
 
 ## Download
