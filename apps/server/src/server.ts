@@ -134,6 +134,7 @@ import * as AntigravityInstallation from "./provider/AntigravityInstallation.ts"
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as CodexInstallation from "./provider/CodexInstallation.ts";
 import * as OpenCodeInstallation from "./provider/OpenCodeInstallation.ts";
+import * as NvidiaRuntime from "./provider/NvidiaRuntime.ts";
 import * as ProviderInstallationGate from "./provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
 import * as ProviderAdapterRegistry from "./orchestration-v2/ProviderAdapterRegistry.ts";
@@ -694,6 +695,7 @@ const layerProviderInstallationRefresh = Layer.effectDiscard(
   Effect.gen(function* () {
     const antigravity = yield* AntigravityInstallation.AntigravityInstallation;
     const codex = yield* CodexInstallation.CodexInstallation;
+    const openCode = yield* OpenCodeInstallation.OpenCodeInstallation;
     const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
     const providers = yield* ProviderRegistry.ProviderRegistry;
     yield* Stream.merge(
@@ -701,9 +703,15 @@ const layerProviderInstallationRefresh = Layer.effectDiscard(
         Stream.changesWith((a, b) => a.installedVersion === b.installedVersion),
         Stream.drop(1),
       ),
-      codex.changes.pipe(
-        Stream.changesWith((a, b) => a.installedVersion === b.installedVersion),
-        Stream.drop(1),
+      Stream.merge(
+        codex.changes.pipe(
+          Stream.changesWith((a, b) => a.installedVersion === b.installedVersion),
+          Stream.drop(1),
+        ),
+        openCode.changes.pipe(
+          Stream.changesWith((a, b) => a.installedVersion === b.installedVersion),
+          Stream.drop(1),
+        ),
       ),
     ).pipe(
       Stream.runForEach((state) =>
@@ -748,6 +756,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
     Layer.provide(layerServerRestart),
   ),
   layerThreadPullRequestWorker,
+  Layer.effectDiscard(NvidiaRuntime.keepNvidiaRuntime),
   KeepAwake.layer,
   DelegatedTaskAnalytics.layer,
   Layer.effectDiscard(

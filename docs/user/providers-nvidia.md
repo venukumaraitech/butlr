@@ -8,7 +8,7 @@ Use NVIDIA's free models (Nemotron, Kimi, GLM and more) in Butlr without a paid 
 2. In Butlr, find **Free AI with NVIDIA** on the Welcome page or at the top of **Settings → Providers**.
 3. Paste your key and click **Activate**.
 
-The first time, Butlr downloads the AI engine it runs these models with (about 130 MB, once). When the card says **Ready**, pick an NVIDIA model in the composer's model picker.
+Butlr fetches the AI engine it runs these models with (about 130 MB, once) in the background, usually while you are still on the Welcome page. If it ever goes missing, Butlr fetches it again by itself. When the card says **Ready**, pick an NVIDIA model in the composer's model picker.
 
 ## Good to know
 

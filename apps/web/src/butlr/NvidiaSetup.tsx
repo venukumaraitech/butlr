@@ -2,6 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
+  ProviderInstanceId,
   type ProviderInstallState,
 } from "@butlr/contracts";
 import { isAtomCommandInterrupted } from "@butlr/client-runtime/state/runtime";
@@ -13,16 +14,13 @@ import {
 } from "@butlr/shared/butlrNvidia";
 import { CheckIcon, ExternalLinkIcon, KeyRoundIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useState, type FormEvent } from "react";
 
 import { usePersistEnvironmentProviderInstanceMutation } from "~/hooks/useSettings";
-import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useEnvironmentQuery } from "~/state/query";
 import { serverEnvironment } from "~/state/server";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { waitForQuerySettled } from "~/state/waitForQuerySettled";
-import { settleProviderInstall } from "~/components/settings/CodexSetupSection.logic";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 
@@ -33,77 +31,66 @@ const RUNNING_PHASES = new Set<ProviderInstallState["phase"]>([
 ]);
 
 const megabytes = (bytes: number) => (bytes / 1_000_000).toFixed(0);
+const OPENCODE_INSTANCE_ID = ProviderInstanceId.make("opencode");
+
+const configuredBinaryPath = (config: unknown) =>
+  config !== null &&
+  typeof config === "object" &&
+  "binaryPath" in config &&
+  typeof config.binaryPath === "string" &&
+  config.binaryPath.trim()
+    ? config.binaryPath.trim()
+    : null;
 
 /**
  * "Free AI with NVIDIA": the person pastes their own free NVIDIA key, Butlr installs its managed
  * OpenCode and saves an OpenCode instance limited to NVIDIA's models. Shown on the Welcome page
  * and in Settings → Providers.
  */
-export function NvidiaSetup({ environmentId }: { readonly environmentId: EnvironmentId }) {
+export function NvidiaSetup({
+  environmentId,
+  prefetch = false,
+}: {
+  readonly environmentId: EnvironmentId;
+  /** Start the one-time engine download right away, before a key is pasted (onboarding). */
+  readonly prefetch?: boolean;
+}) {
   const gt = useGT();
   const canManage = useEnvironmentScope(environmentId, AuthProvidersManageScope);
   const serverConfig = useAtomValue(serverEnvironment.configValueAtom(environmentId));
   const providers = useAtomValue(serverEnvironment.providersValueAtom(environmentId));
   const instance = serverConfig?.settings.providerInstances[NVIDIA_INSTANCE_ID];
   const provider = providers?.find((entry) => entry.instanceId === NVIDIA_INSTANCE_ID);
-  const target = { environmentId, input: { instanceId: NVIDIA_INSTANCE_ID } };
-  const installQuery = useEnvironmentQuery(
-    instance ? serverEnvironment.providerInstallState(target) : null,
+  // Every OpenCode instance shares Butlr's one managed engine, so before the NVIDIA instance
+  // exists the default OpenCode instance reports (and starts) the same download.
+  const installTarget = {
+    environmentId,
+    input: { instanceId: instance ? NVIDIA_INSTANCE_ID : OPENCODE_INSTANCE_ID },
+  };
+  const installation = useEnvironmentQuery(
+    serverEnvironment.providerInstallState(installTarget),
     useMessages(),
-  );
-  const installation = installQuery.data;
+  ).data;
   const persist = usePersistEnvironmentProviderInstanceMutation(environmentId);
   const options = { reportFailure: false, reportDefect: false };
   const startInstall = useAtomCommand(serverEnvironment.startProviderInstall, options);
-  const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, options);
   const [apiKey, setApiKey] = useState("");
   const [editing, setEditing] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const configuredPath =
-    instance?.config !== null &&
-    typeof instance?.config === "object" &&
-    "binaryPath" in instance.config &&
-    typeof instance.config.binaryPath === "string"
-      ? instance.config.binaryPath
-      : null;
   const installing = installation !== null && RUNNING_PHASES.has(installation.phase);
-  const ready = instance !== undefined && provider?.installed === true && configuredPath !== null;
+  const engineReady = installation?.installedVersion != null;
+  const ready = instance !== undefined && provider?.installed === true;
+  const failed = installation?.phase === "failed";
 
-  // Points the instance at the managed runtime; the saved key stays on the server untouched.
-  const pointAtManagedRuntime = async (executablePath: string) => {
-    const current = serverConfig?.settings.providerInstances[NVIDIA_INSTANCE_ID];
-    if (current === undefined) return;
-    await persist({
-      operation: "upsert",
-      instanceId: NVIDIA_INSTANCE_ID,
-      instance: { ...current, config: { binaryPath: executablePath } },
-    });
-    await refreshProviders({ environmentId, input: { instanceId: NVIDIA_INSTANCE_ID } });
-  };
-
-  const install = async () => {
-    const started = await startInstall(target);
-    if (started._tag === "Failure") {
-      if (!isAtomCommandInterrupted(started)) {
-        setError(gt("Could not start the download. Try again."));
-      }
-      return;
-    }
-    const controller = new AbortController();
-    const ok = await waitForQuerySettled({
-      registry: appAtomRegistry,
-      atom: serverEnvironment.providerInstallState(target),
-      settle: (current) => settleProviderInstall(started.value, current),
-      signal: controller.signal,
-    });
-    const settled = appAtomRegistry.get(serverEnvironment.providerInstallState(target));
-    const path =
-      settled._tag === "Success" ? settled.value.executablePath : started.value.executablePath;
-    if (ok && path) await pointAtManagedRuntime(path);
-    else setError(gt("The download did not finish. Try again."));
-  };
+  const shouldPrefetch =
+    prefetch && canManage && installation !== null && !engineReady && !installing && !failed;
+  const startPrefetch = useEffectEvent(() => void startInstall(installTarget));
+  // oxlint-disable-next-line butlr/no-unreasoned-state-sync -- starts the server-side engine download once the install state is known, so it is ready before a key is pasted
+  useEffect(() => {
+    if (shouldPrefetch) startPrefetch();
+  }, [shouldPrefetch]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -114,20 +101,20 @@ export function NvidiaSetup({ environmentId }: { readonly environmentId: Environ
     }
     setPending(true);
     setError(null);
+    // The server installs the engine if needed and points this instance at it.
     const saved = await persist({
       operation: "upsert",
       instanceId: NVIDIA_INSTANCE_ID,
-      instance: nvidiaProviderInstance({ apiKey, binaryPath: configuredPath }),
+      instance: nvidiaProviderInstance({
+        apiKey,
+        binaryPath: configuredBinaryPath(instance?.config) ?? installation?.executablePath ?? null,
+      }),
     });
-    if (saved._tag === "Failure") {
-      setError(gt("Could not save the key. Try again."));
-      setPending(false);
-      return;
+    if (saved._tag === "Failure") setError(gt("Could not save the key. Try again."));
+    else {
+      setApiKey("");
+      setEditing(false);
     }
-    setApiKey("");
-    setEditing(false);
-    if (configuredPath === null) await install();
-    else await refreshProviders({ environmentId, input: { instanceId: NVIDIA_INSTANCE_ID } });
     setPending(false);
   };
 
@@ -137,29 +124,46 @@ export function NvidiaSetup({ environmentId }: { readonly environmentId: Environ
     setPending(false);
   };
 
+  const retry = async () => {
+    const started = await startInstall(installTarget);
+    if (started._tag === "Failure" && !isAtomCommandInterrupted(started)) {
+      setError(gt("Could not start the download. Try again."));
+    }
+  };
+
   const status = installing ? (
     <p className="text-xs text-muted-foreground" role="status">
       {installation.phase === "downloading" && installation.totalBytes !== null
-        ? gt("Getting the AI engine ready: {downloaded} of {total} MB. This happens once.", {
-            downloaded: megabytes(installation.downloadedBytes),
-            total: megabytes(installation.totalBytes),
-          })
-        : gt("Getting the AI engine ready…")}
+        ? gt(
+            "Getting your free AI engine ready in the background: {downloaded} of {total} MB. This happens once.",
+            {
+              downloaded: megabytes(installation.downloadedBytes),
+              total: megabytes(installation.totalBytes),
+            },
+          )
+        : gt("Getting your free AI engine ready…")}
     </p>
   ) : ready ? (
     <p className="inline-flex items-center gap-1.5 text-xs text-foreground" role="status">
       <CheckIcon className="size-3.5" aria-hidden />
       <T>Ready. Pick an NVIDIA model in the composer's model picker.</T>
     </p>
-  ) : instance !== undefined && !pending ? (
+  ) : failed ? (
     <div className="flex flex-wrap items-center gap-2">
-      <p className="text-xs text-muted-foreground">
-        <T>Your key is saved. Finish getting the AI engine ready.</T>
-      </p>
-      <Button size="xs" variant="outline" disabled={!canManage} onClick={() => void install()}>
-        <T>Finish setup</T>
+      <p className="text-xs text-muted-foreground">{installation.message}</p>
+      <Button size="xs" variant="outline" disabled={!canManage} onClick={() => void retry()}>
+        <T>Try again</T>
       </Button>
     </div>
+  ) : instance !== undefined ? (
+    <p className="text-xs text-muted-foreground" role="status">
+      <T>Setting up your free AI…</T>
+    </p>
+  ) : engineReady ? (
+    <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+      <CheckIcon className="size-3.5" aria-hidden />
+      <T>The free AI engine is ready. Paste your key to start.</T>
+    </p>
   ) : null;
 
   const showForm = instance === undefined || editing;

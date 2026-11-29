@@ -637,7 +637,7 @@ function AgentsSection({
   return (
     <WelcomeSection title={gt("Agents")}>
       <div className="mb-3">
-        <NvidiaSetup environmentId={environmentId} />
+        <NvidiaSetup environmentId={environmentId} prefetch />
       </div>
       {found.map((provider) => (
         <AgentRow
