@@ -26,8 +26,7 @@ export function ButlrWordmark(props: {
       : { colorClassName: props.colorClassName ?? "accent-foreground" };
   return (
     <Svg accessibilityLabel="Butlr" viewBox={BUTLR_BOWTIE.viewBox} {...size}>
-      <ThemedPath d={BUTLR_BOWTIE.wings} fill="currentColor" {...tint} />
-      <ThemedPath d={BUTLR_BOWTIE.knot} fill="currentColor" {...tint} />
+      <ThemedPath d={BUTLR_BOWTIE.path} fill="currentColor" fillRule="evenodd" {...tint} />
     </Svg>
   );
 }
