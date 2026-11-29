@@ -29,10 +29,10 @@ describe("generate mobile Uniwind themes", () => {
         ),
         name,
       ).toEqual({
-        "--color-clerk-page": isDark ? "#000000" : "#f5f5f7",
+        "--color-clerk-page": isDark ? "#000000" : "#ffffff",
         "--color-clerk-foreground": isDark ? "#f5f5f7" : "#1d1d1f",
-        "--color-clerk-foreground-muted": isDark ? "#98989d" : "#6b6b6f",
-        "--color-clerk-border": isDark ? "#232325" : "#e5e5ea",
+        "--color-clerk-foreground-muted": isDark ? "#98989d" : "#6e6e73",
+        "--color-clerk-border": isDark ? "#232325" : "#ebebed",
         "--color-clerk-danger": isDark ? "#ff6961" : "#b0000f",
       });
     }

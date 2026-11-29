@@ -12,7 +12,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (() => {
-        const LIGHT_BACKGROUND = "#f5f5f7";
+        const LIGHT_BACKGROUND = "#ffffff";
         const DARK_BACKGROUND = "#000000";
         const CUSTOM_THEMES_STORAGE_KEY = "butlr:themes:v1";
         const ENVIRONMENT_THEMES_STORAGE_KEY = "butlr:environment-themes:v1";
@@ -21,13 +21,13 @@
         const THEME_HALVES_STORAGE_KEY = "butlr:theme-halves:v1";
         const SPLASH_COLORS = {
           light: {
-            background: "#f5f5f7",
+            background: "#ffffff",
             foreground: "#1d1d1f",
             accent: "#000000",
           },
           dark: {
             background: "#000000",
-            foreground: "#f5f5f7",
+            foreground: "#ffffff",
             accent: "#ffffff",
           },
         };
@@ -402,7 +402,7 @@
       }
 
       body {
-        background: #f5f5f7;
+        background: #ffffff;
         color: #1d1d1f;
         font-family:
           "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -410,7 +410,7 @@
 
       html.dark body {
         background: #000000;
-        color: #f5f5f7;
+        color: #ffffff;
       }
 
       #boot-shell {
@@ -463,7 +463,7 @@
 
       #boot-error {
         --boot-error-fg: #1d1d1f;
-        --boot-error-bg: #f5f5f7;
+        --boot-error-bg: #ffffff;
         --boot-error-line: color-mix(in srgb, currentColor 12%, transparent);
         display: flex;
         flex-direction: column;
@@ -476,7 +476,7 @@
       }
 
       html.dark #boot-error {
-        --boot-error-fg: #f5f5f7;
+        --boot-error-fg: #ffffff;
         --boot-error-bg: #000000;
       }
 

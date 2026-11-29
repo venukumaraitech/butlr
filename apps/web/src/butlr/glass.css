@@ -21,8 +21,8 @@
 /* Black and white only: hierarchy comes from glass depth and weight. Red and yellow stay for errors and warnings. */
 :root:not([data-theme-id]),
 :root[data-theme-id=""] {
-  --background: #f5f5f7;
-  --surface-raised: #fbfbfd;
+  --background: #ffffff;
+  --surface-raised: #ffffff;
   --foreground: #1d1d1f;
   --card: #ffffff;
   --card-foreground: #1d1d1f;
@@ -30,12 +30,12 @@
   --popover-foreground: #1d1d1f;
   --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #efeff2;
+  --secondary: #f4f4f5;
   --secondary-foreground: #1d1d1f;
-  --muted: #efeff2;
+  --muted: #f4f4f5;
   --muted-foreground: #6e6e73;
   --placeholder: #8e8e93;
-  --message-surface: rgb(0 0 0 / 6%);
+  --message-surface: rgb(0 0 0 / 5%);
   --message-action: #000000;
   --message-action-foreground: #ffffff;
   --message-action-hover: #3a3a3c;
@@ -52,19 +52,15 @@
   --terminal-cursor: #000000;
   --terminal-selection-background: rgb(0 0 0 / 14%);
 
-  /* Soft white light and gray shade give the glass something to frost; it never animates. */
-  --butlr-backdrop:
-    radial-gradient(60rem 40rem at -6% -10%, rgb(255 255 255 / 100%), transparent 62%),
-    radial-gradient(48rem 36rem at 108% 4%, rgb(0 0 0 / 7%), transparent 60%),
-    radial-gradient(40rem 28rem at 50% 64%, rgb(255 255 255 / 80%), transparent 70%),
-    radial-gradient(56rem 40rem at 80% 116%, rgb(0 0 0 / 9%), transparent 62%), #eeeef1;
-  --butlr-glass: rgb(255 255 255 / 58%);
-  --butlr-glass-bar: rgb(245 245 247 / 55%);
-  --butlr-glass-strong: rgb(255 255 255 / 80%);
-  --butlr-glass-rim: rgb(255 255 255 / 85%);
-  --butlr-glass-edge: rgb(0 0 0 / 7%);
-  --butlr-glass-highlight: inset 0 1px 0 rgb(255 255 255 / 95%);
-  --butlr-glass-shadow: 0 18px 50px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 6%);
+  /* Pure white: depth comes from crisp hairlines and soft shadows, never a gray wash. */
+  --butlr-backdrop: #ffffff;
+  --butlr-glass: rgb(255 255 255 / 82%);
+  --butlr-glass-bar: rgb(255 255 255 / 78%);
+  --butlr-glass-strong: rgb(255 255 255 / 92%);
+  --butlr-glass-rim: rgb(0 0 0 / 8%);
+  --butlr-glass-edge: rgb(0 0 0 / 4%);
+  --butlr-glass-highlight: inset 0 1px 0 rgb(255 255 255 / 100%);
+  --butlr-glass-shadow: 0 12px 32px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 6%);
   --butlr-focus-glow: 0 0 0 3px rgb(0 0 0 / 8%), 0 10px 30px rgb(0 0 0 / 10%);
   --butlr-send-shadow: 0 6px 16px rgb(0 0 0 / 22%);
 }
@@ -121,7 +117,7 @@
 /* index.css gives the sidebar its own copy of the scale; restyle that copy too. */
 :root:not([data-theme-id]) [data-app-sidebar],
 :root[data-theme-id=""] [data-app-sidebar] {
-  --background: #f5f5f7;
+  --background: #ffffff;
   --foreground: #1d1d1f;
   --card: #ffffff;
   --card-foreground: #1d1d1f;
@@ -134,10 +130,10 @@
   --sidebar: transparent;
   --sidebar-foreground: #1d1d1f;
   --sidebar-muted-foreground: #6e6e73;
-  --sidebar-control-surface: rgb(255 255 255 / 60%);
-  --sidebar-row-hover: rgb(255 255 255 / 45%);
-  --sidebar-row-active: rgb(255 255 255 / 80%);
-  --sidebar-row-selected: rgb(255 255 255 / 72%);
+  --sidebar-control-surface: rgb(0 0 0 / 4%);
+  --sidebar-row-hover: rgb(0 0 0 / 4%);
+  --sidebar-row-active: rgb(0 0 0 / 7%);
+  --sidebar-row-selected: rgb(0 0 0 / 6%);
   --sidebar-border: rgb(0 0 0 / 8%);
   --sidebar-stage-fade: transparent;
 }
