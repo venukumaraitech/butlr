@@ -72,15 +72,24 @@ const PROVIDER_FAILURE_CATEGORIES: Partial<
 
 // macOS privacy protection (TCC) refuses a CLI the project folder with EPERM.
 const PERMISSION_DENIED_OUTPUT = /\bEPERM\b|Operation not permitted/u;
+// Claude Code on Windows refuses to start without Git Bash.
+const GIT_BASH_MISSING_OUTPUT = /requires git-bash|CLAUDE_CODE_GIT_BASH_PATH/iu;
 
 /**
  * What to do after a provider CLI exits on its own. Only recognises the
  * output; the output itself stays out of the message.
  */
 export function providerProcessExitGuidance(output: unknown): string {
-  return typeof output === "string" && PERMISSION_DENIED_OUTPUT.test(output)
-    ? "It was denied access to a file or folder (EPERM). On macOS, allow Butlr under System Settings > Privacy & Security > Files and Folders, or move the project out of Desktop, Documents, or Downloads, then retry the turn."
-    : "Check the server logs for the provider's output, then retry the turn.";
+  if (typeof output !== "string") {
+    return "Check the server logs for the provider's output, then retry the turn.";
+  }
+  if (PERMISSION_DENIED_OUTPUT.test(output)) {
+    return "It was denied access to a file or folder (EPERM). On macOS, allow Butlr under System Settings > Privacy & Security > Files and Folders, or move the project out of Desktop, Documents, or Downloads, then retry the turn.";
+  }
+  if (GIT_BASH_MISSING_OUTPUT.test(output)) {
+    return "On Windows it needs Git Bash. Install Git for Windows, or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe, then restart Butlr and retry the turn.";
+  }
+  return "Check the server logs for the provider's output, then retry the turn.";
 }
 
 // codex_protocol::protocol::validate_thread_goal_objective

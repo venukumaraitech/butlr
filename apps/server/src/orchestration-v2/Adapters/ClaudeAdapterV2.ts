@@ -1857,7 +1857,15 @@ export const layerQueryRunner: Layer.Layer<
             signal: spawnOptions.signal,
             windowsHide: true,
           });
-          child.stderr.setEncoding("utf8").on("data", (chunk: string) => options.stderr?.(chunk));
+          let stderrDone = () => {};
+          stderrClosed = new Promise((resolve) => (stderrDone = resolve));
+          child.stderr
+            .setEncoding("utf8")
+            .on("data", (chunk: string) => {
+              appendStderr(chunk);
+              options.stderr?.(chunk);
+            })
+            .once("close", stderrDone);
           return child;
         });
       let spawnedProcess: ClaudeSpawnedProcess | undefined;

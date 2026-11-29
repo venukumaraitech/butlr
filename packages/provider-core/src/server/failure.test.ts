@@ -19,11 +19,22 @@ import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   MAX_PROVIDER_FAILURE_MESSAGE_LENGTH,
+  providerProcessExitGuidance,
   ContextHandoffBudgetError,
   ContextHandoffBackgroundWorkError,
 } from "./failure.ts";
 import * as IdAllocator from "./IdAllocator.ts";
 import * as ProviderAdapter from "@butlr/provider-core/server/ProviderAdapter";
+
+it("tells Windows users Claude Code needs Git Bash when it exits for want of it", () => {
+  assert.include(
+    providerProcessExitGuidance(
+      "Claude Code on Windows requires git-bash (https://git-scm.com/downloads/win). If installed but not in PATH, set environment variable pointing to your bash.exe, similar to: CLAUDE_CODE_GIT_BASH_PATH=C:\\Program Files\\Git\\bin\\bash.exe",
+    ),
+    "Git Bash",
+  );
+  assert.include(providerProcessExitGuidance(""), "Check the server logs");
+});
 
 it("redacts credentials and URL secrets from provider failures", () => {
   const failure = makeProviderFailure({
