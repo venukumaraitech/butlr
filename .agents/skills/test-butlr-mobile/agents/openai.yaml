@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Butlr Mobile"
+  short_description: "Test iOS and Android in Butlr's Device panel"
+  default_prompt: "Use $test-butlr-mobile to verify the affected native mobile flow through Butlr's Device panel and AgentDevice."

@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.butlr.butlr",
+          "ARK85ZXQ4Z.com.butlr.butlr.preview",
+          "ARK85ZXQ4Z.com.butlr.butlr.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

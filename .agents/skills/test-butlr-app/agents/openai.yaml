@@ -1,0 +1,4 @@
+interface:
+  display_name: "Butlr App Testing"
+  short_description: "Test web and desktop in Butlr's Browser panel"
+  default_prompt: "Use $test-butlr-app to verify the affected web or desktop flow through Butlr's Browser panel."

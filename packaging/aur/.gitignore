@@ -1,0 +1,9 @@
+src/
+pkg/
+*.AppImage
+*.pkg.tar.zst
+.SRCINFO
+butlr-bin-*.png
+butlr-bin-*-LICENSE
+butlr-nightly-bin-*.png
+butlr-nightly-bin-*-LICENSE
