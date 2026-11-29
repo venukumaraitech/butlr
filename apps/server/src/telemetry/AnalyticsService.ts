@@ -68,9 +68,8 @@ function retryDelayMs(failures: number, random: number): number {
 }
 
 const TelemetryEnvConfig = Config.all({
-  ingestKey: Config.String("BUTLR_TELEMETRY_KEY").pipe(
-    Config.withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m"),
-  ),
+  // Butlr ships without an analytics project: telemetry stays off until one is configured.
+  ingestKey: Config.String("BUTLR_TELEMETRY_KEY").pipe(Config.withDefault("")),
   ingestHost: Config.String("BUTLR_TELEMETRY_HOST").pipe(
     Config.withDefault("https://ingest.butlr.example.com"),
   ),
@@ -152,14 +151,15 @@ export const make = Effect.gen(function* () {
   const telemetryConfig = yield* TelemetryEnvConfig;
   const hostEnvironment = yield* HostProcess.Environment;
   const awaitingShellConsent = hostEnvironment.BUTLR_DESKTOP_SHELL_DISCOVERY_PENDING === "1";
-  const enabledByDefault = !isCiEnvironment(hostEnvironment);
+  const hasIngestKey = telemetryConfig.ingestKey !== "";
+  const enabledByDefault = hasIngestKey && !isCiEnvironment(hostEnvironment);
   const enabledAtStartup = Option.getOrElse(telemetryConfig.enabled, () => enabledByDefault);
   // A managed policy can switch analytics off over the environment, never on.
   const policyAllows =
     ManagedPolicy.deniedBy(yield* ManagedPolicy.ManagedPolicy, "telemetry") === undefined;
   // A cached PATH does not establish consent from the current login shell.
   const telemetryEnabled = Effect.suspend(() => {
-    if (!enabledAtStartup || !policyAllows || isDoNotTrackSet(hostEnvironment))
+    if (!hasIngestKey || !enabledAtStartup || !policyAllows || isDoNotTrackSet(hostEnvironment))
       return Effect.succeed(false);
     if (!awaitingShellConsent) return Effect.succeed(true);
     if (hostEnvironment.BUTLR_DESKTOP_SHELL_DISCOVERY_PENDING === "1") return Effect.succeed(false);

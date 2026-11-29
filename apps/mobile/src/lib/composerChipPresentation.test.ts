@@ -129,7 +129,7 @@ describe("contextChipAccent", () => {
 
   it("keeps an accent that already reads everywhere", () => {
     const theme = getMobileThemeVariables("butlr", "dark");
-    expect(contextChipAccent("#009f6e", theme, theme["--color-md-body"])).toBe("#009f6e");
+    expect(contextChipAccent("#00a471", theme, theme["--color-md-body"])).toBe("#00a471");
   });
 });
 

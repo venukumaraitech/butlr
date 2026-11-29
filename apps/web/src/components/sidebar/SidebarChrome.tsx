@@ -187,16 +187,15 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
-      <ButlrWordmark aria-label="Butlr" className="h-[1cap] w-auto shrink-0" />
+    <span className="inline-flex min-w-0 items-center gap-2 text-base font-semibold tracking-tight">
       <span
-        className={cn(
-          "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
-          onBackdrop ? "text-white/70" : "text-muted-foreground",
-        )}
+        data-butlr-mark-chip=""
+        className="grid size-6 shrink-0 place-items-center rounded-md ring-1 ring-white/10"
       >
-        {/* oxlint-disable-next-line butlr/no-untranslated-copy -- product wordmark */}
-        {"Code"}
+        <ButlrWordmark tone="gold" aria-hidden className="h-3 w-auto" />
+      </span>
+      <span className={cn("truncate", onBackdrop ? "text-white" : "text-foreground")}>
+        {"Butlr"}
       </span>
     </span>
   );

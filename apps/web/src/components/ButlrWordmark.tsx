@@ -1,12 +1,41 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
-export function ButlrWordmark(props: SVGProps<SVGSVGElement>) {
+import { BUTLR_BOWTIE } from "@butlr/shared/butlrBrand";
+
+type ButlrWordmarkProps = SVGProps<SVGSVGElement> & {
+  /** `mono` follows `currentColor` for icon rows; `gold` is the brand mark. */
+  readonly tone?: "mono" | "gold";
+};
+
+/** Butlr's bow-tie mark. */
+export function ButlrWordmark({ tone = "mono", ...props }: ButlrWordmarkProps) {
+  const maskId = useId();
+  if (tone === "gold") {
+    return (
+      <svg {...props} viewBox={BUTLR_BOWTIE.viewBox} xmlns="http://www.w3.org/2000/svg">
+        <path d={BUTLR_BOWTIE.wings} fill={BUTLR_BOWTIE.gold.wing} />
+        <path d={BUTLR_BOWTIE.folds} fill={BUTLR_BOWTIE.gold.fold} />
+        <rect {...BUTLR_BOWTIE.knot} fill={BUTLR_BOWTIE.gold.knot} />
+        <path
+          d={BUTLR_BOWTIE.creases}
+          stroke={BUTLR_BOWTIE.gold.crease}
+          strokeWidth={1.4}
+          strokeLinecap="round"
+          fill="none"
+        />
+      </svg>
+    );
+  }
   return (
-    <svg {...props} viewBox="15.5309 37 94.3941 56.96" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M40 37H72C82 37 88 42.5 88 50.5C88 56 85.5 60 81 62C86.5 64 90 68.5 90 75.5C90 86.5 83 93 71 93H40ZM52 47V59H70C74 59 76 57 76 53C76 49 74 47 70 47ZM52 69V83H72C76 83 78 80 78 76C78 72 76 69 72 69Z"
-        fill="currentColor"
-      />
+    <svg {...props} viewBox={BUTLR_BOWTIE.viewBox} xmlns="http://www.w3.org/2000/svg">
+      <mask id={maskId}>
+        {/* oxlint-disable-next-line shadcn/no-raw-colors -- mask luminance: white keeps, black cuts */}
+        <rect x="0" y="0" width="64" height="64" fill="white" />
+        {/* oxlint-disable-next-line shadcn/no-raw-colors -- mask luminance: white keeps, black cuts */}
+        <rect {...BUTLR_BOWTIE.knotGap} fill="black" />
+      </mask>
+      <path d={BUTLR_BOWTIE.wings} fill="currentColor" mask={`url(#${maskId})`} />
+      <rect {...BUTLR_BOWTIE.knot} fill="currentColor" />
     </svg>
   );
 }

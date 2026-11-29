@@ -793,7 +793,7 @@ export function NewTaskDraftScreen(props: {
       <T>The shared content is no longer in the inbox. You can continue editing this task draft.</T>
     </Text>
   ) : null;
-  const headingParts = gt("What should we build in {project}?", {
+  const headingParts = gt("What can I take care of in {project}?", {
     project: HEADING_PROJECT_SLOT,
   }).split(HEADING_PROJECT_SLOT);
   const headingBefore = headingParts[0] ?? "";

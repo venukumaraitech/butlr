@@ -109,15 +109,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       <nav class="nav">
         <div class="nav-inner">
           <a href={homeHref} class="nav-brand" aria-label={t.homeLabel}>
-            <svg
-              class="nav-brand-mark"
-              viewBox="15.5309 37 94.3941 56.96"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M40 37H72C82 37 88 42.5 88 50.5C88 56 85.5 60 81 62C86.5 64 90 68.5 90 75.5C90 86.5 83 93 71 93H40ZM52 47V59H70C74 59 76 57 76 53C76 49 74 47 70 47ZM52 69V83H72C76 83 78 80 78 76C78 72 76 69 72 69Z" />
+            <svg class="nav-brand-mark" viewBox="4 12 56 40" aria-hidden="true">
+              <path d="M26 24.5C21 20.4 15.4 16.6 10.6 14.6 7.4 13.3 4.5 15.3 4.6 18.7 4.8 22.6 7 27.4 7 32s-2.2 9.4-2.4 13.3c-.1 3.4 2.8 5.4 6 4.1 4.8-2 10.4-5.8 15.4-9.9ZM38 24.5c5-4.1 10.6-7.9 15.4-9.9 3.2-1.3 6.1.7 6 4.1C59.2 22.6 57 27.4 57 32s2.2 9.4 2.4 13.3c.1 3.4-2.8 5.4-6 4.1-4.8-2-10.4-5.8-15.4-9.9Z" fill="#D4B26A" />
+              <path d="M26 24.5c-4.2 1.6-8.6 4.4-12.4 7.5 3.8 3.1 8.2 5.9 12.4 7.5ZM38 24.5c4.2 1.6 8.6 4.4 12.4 7.5-3.8 3.1-8.2 5.9-12.4 7.5Z" fill="#B8954E" />
+              <rect x="24.6" y="22.4" width="14.8" height="19.2" rx="5" fill="#EDD39A" />
+              <path d="M27.4 26.6c3 .9 6.2.9 9.2 0M27.4 37.4c3-.9 6.2-.9 9.2 0" stroke="#C9A65E" stroke-width="1.4" stroke-linecap="round" fill="none" />
             </svg>
-            <span class="nav-brand-name">Code</span>
+            <span class="nav-brand-name">Butlr</span>
           </a>
           <div class="nav-right">
             {localizedPath && (
@@ -449,7 +447,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   }
 
   .nav-brand-mark {
-    height: 1cap;
+    height: 1.1em;
     width: auto;
     flex: none;
   }
