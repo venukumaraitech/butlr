@@ -4,8 +4,8 @@
 
 <h1 align="center">Butlr: a free, open-source desktop app for AI coding agents</h1>
 
-<p align="center"><strong>Claude Code, Codex, Cursor, OpenCode and free NVIDIA models in one calm, fast app.</strong><br />
-Bring your own subscription, or start free with your own NVIDIA key. Windows, macOS and Linux.</p>
+<p align="center"><strong>Every coding agent. One app that talks back.</strong><br />
+Claude Code, Codex, Cursor, OpenCode and free NVIDIA models side by side, with project boards, token usage and a voice that tells you when work is done. Windows, macOS and Linux.</p>
 
 <p align="center">
   <a href="https://github.com/venukumaraitech/butlr/releases/latest"><strong>Download Butlr</strong></a> ·
@@ -14,7 +14,11 @@ Bring your own subscription, or start free with your own NVIDIA key. Windows, ma
   <a href="https://github.com/venukumaraitech/butlr/discussions">Discussions</a>
 </p>
 
-Butlr is a desktop GUI for AI coding agents. It runs the agents on your own computer (Claude Code, OpenAI Codex, Cursor, OpenCode, Grok Build and more) and gives them one place to chat, review diffs, manage Git worktrees and open pull requests. It is MIT licensed, collects no analytics, and updates itself for free.
+<p align="center">
+  <img src="./site/public/img/app-light.webp" alt="Butlr greeting its owner by name, ready for a new thread" width="900" />
+</p>
+
+Butlr is a desktop GUI for AI coding agents. It runs the agents on your own computer (Claude Code, OpenAI Codex, Cursor, OpenCode, Grok Build and more) and gives them one place to plan, chat, review diffs, manage Git worktrees and open pull requests. It is MIT licensed, collects no analytics, and updates itself for free.
 
 ## Why Butlr
 
@@ -22,9 +26,21 @@ Butlr is a desktop GUI for AI coding agents. It runs the agents on your own comp
 - **Free to start.** No subscription? Use [Free AI with NVIDIA](./docs/user/providers-nvidia.md): paste your own free NVIDIA key and chat with Nemotron, Kimi, GLM and more. Butlr fetches everything it needs on its own.
 - **Bring your own subscription.** Already pay for Claude or ChatGPT? Butlr drives the agents you are signed in to. It never resells tokens or sits between you and your provider.
 - **Private by design.** No analytics, no account. Your code, prompts and keys stay on your computer.
-- **Git built in.** Each thread can work in its own worktree and branch. Review the diff, then commit, push and open a pull request without leaving the app.
-- **Feels personal.** Butlr greets you by name, keeps a calm pure white or deep black look, and can tell you out loud when an agent has a question or is done.
+- **Project boards.** Every project has its own [Kanban board](./docs/user/board.md) for your to-dos and your agents'. Drag cards between Ideas, To do, Doing, Review and Done, start a thread from a card, and watch the card move on its own as the agent works. Agents add follow-up cards too.
+- **BUTLR.md house rules.** Put a `BUTLR.md` in your project and every agent reads it before it starts, whichever provider runs it. The board offers a starter template.
+- **A voice that tells you what it did.** When work is done or an agent needs you, [Butlr's voice](./docs/user/butlr-voice.md) says one short, personal line: what changed and the next step, like "Hey Venu, the login fix is in. Want me to open a pull request?" Pick any voice your computer has.
+- **Know where your tokens go.** The [usage dashboard](./docs/user/usage.md) shows cost, tokens and plan limits for every agent, model and project, by day, read from your own machine.
+- **Git built in.** Each thread can work in its own worktree and branch. Review the diff, then commit, push and open a pull request without leaving the app. GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo, plus Linear and Jira issues.
+- **Feels personal.** Butlr greets you by name, in a calm pure white or deep black look, in ten languages.
 - **Desktop and browser.** One local server; open it in the desktop app, or in a browser on another computer over your network or Tailscale.
+
+<p align="center">
+  <img src="./site/public/img/real-board.webp" alt="Butlr's project board with cards in Ideas, To do, Doing, Review and Done" width="900" />
+</p>
+
+### And everything else
+
+Scheduled tasks and workflows, a built-in terminal and browser preview, iOS and Android device previews, subagents and handoffs between agents, voice dictation, a command palette with custom keybindings, 1Password secrets, MCP tools that let agents use Butlr, the `butlr` command line, and remote access from any browser over your network or Tailscale. See the [docs](./docs/user/README.md) for all of it.
 
 ## Download
 
@@ -54,7 +70,7 @@ Butlr updates itself from this repository's releases:
 2. Pick your AI:
    - **Free:** paste a free key from [build.nvidia.com](https://build.nvidia.com/settings/api-keys) into **Free AI with NVIDIA**.
    - **Your subscription:** sign in to [Claude Code](https://claude.com/product/claude-code) or [Codex](https://developers.openai.com/codex/cli). Butlr detects them.
-3. Add a project folder and ask for what you need.
+3. Add a project folder, put a few cards on its board, and ask for what you need.
 
 ## An open-source alternative
 
@@ -67,6 +83,8 @@ Looking for an open-source alternative to Claude Desktop, the Codex app, Cursor 
 **Does Butlr see my code or prompts?** No. Butlr runs on your computer and talks to your agent directly. It sends no analytics.
 
 **Which AI models can I use?** Anything your agents support: Claude models through Claude Code, GPT models through Codex, Cursor's models, NVIDIA's free models (Nemotron, Kimi, GLM and others) and many more through OpenCode.
+
+**How does the usage dashboard know my tokens?** With your permission, Butlr reads each agent's own session history on your computer and adds up cost, tokens and limits. Nothing leaves your machine.
 
 **Do I need to install anything else?** For the free NVIDIA option, no: Butlr downloads what it needs in the background. For Claude or Codex, install and sign in to their CLI once.
 
