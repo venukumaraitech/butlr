@@ -424,6 +424,10 @@ export const ClientSettingsSchema = Schema.Struct({
   inAppNotificationsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   /** Butlr speaks short lines when a thread needs the person or finishes, on this device. */
   butlrVoice: ButlrVoiceMode.pipe(Schema.withDecodingDefault(Effect.succeed("off" as const))),
+  /** The device voice's `voiceURI`; null lets Butlr choose a friendly one. */
+  butlrVoiceName: Schema.NullOr(Schema.String.check(Schema.isMaxLength(500))).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
+  ),
   diffColorScheme: DiffColorScheme.pipe(
     Schema.withDecodingDefault(Effect.succeed("red-green" as const)),
   ),
@@ -2133,6 +2137,7 @@ export const ClientSettingsPatch = Schema.Struct({
   notificationMode: Schema.optionalKey(NotificationMode),
   inAppNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
   butlrVoice: Schema.optionalKey(ButlrVoiceMode),
+  butlrVoiceName: Schema.optionalKey(Schema.NullOr(Schema.String.check(Schema.isMaxLength(500)))),
   diffColorScheme: Schema.optionalKey(DiffColorScheme),
   chatWidth: Schema.optionalKey(ChatWidth),
   htmlPreviewWidth: Schema.optionalKey(HtmlPreviewWidth),

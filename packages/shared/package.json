@@ -43,6 +43,10 @@
       "types": "./src/butlrBrand.ts",
       "import": "./src/butlrBrand.ts"
     },
+    "./butlrBoard": {
+      "types": "./src/butlrBoard.ts",
+      "import": "./src/butlrBoard.ts"
+    },
     "./butlrFeatures": {
       "types": "./src/butlrFeatures.ts",
       "import": "./src/butlrFeatures.ts"

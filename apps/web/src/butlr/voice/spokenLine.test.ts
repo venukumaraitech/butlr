@@ -3,15 +3,22 @@ import { describe, expect, it } from "vite-plus/test";
 import { lastQuestion, speakableText, spokenLine, summarySentence } from "./spokenLine";
 
 const say = {
-  done: (summary: string) => `Done. ${summary}`,
-  doneTitle: (title: string) => `All done with ${title}.`,
-  question: (question: string, name: string | null) =>
-    name ? `${name}, quick question: ${question}` : `Quick question: ${question}`,
-  questionTitle: (title: string) => `${title} needs your answer.`,
-  approval: (title: string) => `I need your OK in ${title}.`,
-  failed: (title: string) => `Something went wrong in ${title}.`,
-  limited: () => "You've reached your usage limit.",
+  done: [
+    (summary: string, name: string | null) => `${name ? `Hey ${name}, ` : ""}done. ${summary}`,
+    (summary: string) => `All set. ${summary}`,
+  ],
+  doneAsk: [(summary: string, question: string) => `${summary} ${question}`],
+  doneTitle: [(title: string) => `All done with ${title}.`],
+  question: [
+    (question: string, name: string | null) =>
+      name ? `${name}, quick question: ${question}` : `Quick question: ${question}`,
+  ],
+  questionTitle: [(title: string) => `${title} needs your answer.`],
+  approval: [(title: string) => `I need your OK in ${title}.`],
+  failed: [(title: string) => `Something went wrong in ${title}.`],
+  limited: [() => "You've reached your usage limit."],
 };
+const first = () => 0;
 
 describe("speakableText", () => {
   it("drops code, links, paths and markup", () => {
@@ -53,17 +60,56 @@ describe("spokenLine", () => {
         { kind: "question", title: "Database", message: "Should I use Postgres or SQLite?" },
         "Venu",
         say,
+        first,
       ),
     ).toBe("Venu, quick question: Should I use Postgres or SQLite?");
   });
 
   it("summarizes finished work, or names the thread when there is no message", () => {
-    expect(
-      spokenLine({ kind: "done", title: "Login", message: "I fixed the login bug." }, null, say),
-    ).toBe("Done. I fixed the login bug.");
+    const done = { kind: "done", title: "Login", message: "I fixed the login bug." } as const;
+    expect(spokenLine(done, "Venu", say, first)).toBe("Hey Venu, done. I fixed the login bug.");
     expect(spokenLine({ kind: "done", title: "Login fix", message: null }, null, say)).toBe(
       "All done with Login fix.",
     );
+  });
+
+  it("varies its phrasing", () => {
+    const done = { kind: "done", title: "Login", message: "I fixed the login bug." } as const;
+    expect(spokenLine(done, null, say, () => 1)).toBe("All set. I fixed the login bug.");
+  });
+
+  it("asks the agent's follow-up after the summary", () => {
+    expect(
+      spokenLine(
+        { kind: "done", title: "Login", message: "I fixed the login bug. Want me to open a PR?" },
+        null,
+        say,
+        first,
+      ),
+    ).toBe("I fixed the login bug. Want me to open a PR?");
+  });
+
+  it("speaks the line the agent wrote for Butlr, cleaned of code", () => {
+    expect(
+      spokenLine(
+        {
+          kind: "done",
+          title: "Login",
+          message: "Long reply.",
+          say: "Hey {name}, the login fix in `src/a.ts` is in. Want me to merge it?",
+        },
+        "Venu",
+        say,
+        first,
+      ),
+    ).toBe("Hey Venu, the login fix in is in. Want me to merge it?");
+    expect(
+      spokenLine(
+        { kind: "done", title: "Login", message: null, say: "Hey {name}, done." },
+        null,
+        say,
+      ),
+    ).toBe("Hey, done.");
   });
 
   it("keeps approvals, failures and limits to one short line", () => {

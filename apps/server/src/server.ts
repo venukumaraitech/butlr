@@ -135,6 +135,7 @@ import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as CodexInstallation from "./provider/CodexInstallation.ts";
 import * as OpenCodeInstallation from "./provider/OpenCodeInstallation.ts";
 import * as NvidiaRuntime from "./provider/NvidiaRuntime.ts";
+import * as ButlrBoards from "./butlr/ButlrBoards.ts";
 import * as ProviderInstallationGate from "./provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
 import * as ProviderAdapterRegistry from "./orchestration-v2/ProviderAdapterRegistry.ts";
@@ -836,6 +837,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
       ),
       CodexInstallation.CodexInstallation.layer,
       OpenCodeInstallation.OpenCodeInstallation.layer,
+      ButlrBoards.ButlrBoards.layer,
     ),
   ),
 );

@@ -15,6 +15,16 @@ Link each PR you create, take over, or push to: link_pull_request, or link_pull_
 If available, call link_issue for each issue you take on or file, even via CLI; skip issues you only read.
 </pull_request_linking>`;
 
+/** Butlr's own conventions: the line its voice speaks, the project's BUTLR.md, and its board. */
+const BUTLR_INSTRUCTIONS = `<butlr>
+If the project root has a BUTLR.md, read it before you start and follow it.
+When you finish or need the user, end your reply with one hidden line Butlr speaks aloud: <!-- butlr-say: ... --> Write it like a warm personal assistant: start with {name}, say in plain words what you did or need, and ask the natural next step, such as "Hey {name}, the login fix is in and tests pass. Want me to open a pull request?" One or two short sentences, vary the wording, no code, paths or jargon.
+The project has a Kanban board the user watches (butlr_board_read, butlr_board_update). Add a card for follow-up work you find but are not doing now.
+</butlr>`;
+
+/** Session-invariant blocks for harnesses that append them to the system prompt once. */
+export const SESSION_INSTRUCTIONS = `${PULL_REQUEST_LINKING_INSTRUCTIONS}\n\n${BUTLR_INSTRUCTIONS}`;
+
 /** Omit model and effort when the harness manages them dynamically. */
 export function buildRuntimeInstructions(runtime: {
   readonly harness: string;
@@ -22,7 +32,7 @@ export function buildRuntimeInstructions(runtime: {
   readonly model?: string | undefined;
   readonly modelName?: string | undefined;
   readonly reasoningEffort?: string | undefined;
-  /** False when the session's system prompt already carries the linking instructions. */
+  /** False when the session's system prompt already carries SESSION_INSTRUCTIONS. */
   readonly pullRequestLinking?: boolean;
   /** Adds the folder list of a multi-folder thread. */
   readonly runtimePolicy?: Pick<ProviderAdapterV2RuntimePolicy, "cwd" | "workspace"> | undefined;
@@ -43,7 +53,7 @@ export function buildRuntimeInstructions(runtime: {
   const linked =
     runtime.pullRequestLinking === false
       ? runtimeInfo
-      : `${runtimeInfo}\n\n${PULL_REQUEST_LINKING_INSTRUCTIONS}`;
+      : `${runtimeInfo}\n\n${SESSION_INSTRUCTIONS}`;
   return [linked + feedback, ...(workspace === "" ? [] : [workspace])].join("\n\n");
 }
 

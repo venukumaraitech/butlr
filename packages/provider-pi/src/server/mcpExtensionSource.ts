@@ -1,6 +1,6 @@
 // No Butlr imports inside the string; resolve Pi and typebox from the user's Pi install.
 import { BUTLR_ORCHESTRATION_INSTRUCTIONS } from "@butlr/provider-core/server/orchestrationInstructions";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
+import { SESSION_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
 
 export const PI_BUTLR_MCP_EXTENSION_FILENAME = "pi-butlr-mcp-extension.ts";
 
@@ -25,7 +25,7 @@ const TOKEN_ENV = ${JSON.stringify(BUTLR_MCP_BEARER_ENV)};
 const RUNTIME_MODE_ENV = ${JSON.stringify(BUTLR_PI_RUNTIME_MODE_ENV)};
 const EXTENSION_PATH_ENV = ${JSON.stringify(BUTLR_PI_MCP_EXTENSION_PATH_ENV)};
 const ORCHESTRATION_INSTRUCTIONS = ${JSON.stringify(BUTLR_ORCHESTRATION_INSTRUCTIONS.trim())};
-const PULL_REQUEST_LINKING_INSTRUCTIONS = ${JSON.stringify(PULL_REQUEST_LINKING_INSTRUCTIONS)};
+const SESSION_INSTRUCTIONS = ${JSON.stringify(SESSION_INSTRUCTIONS)};
 const SERVICE_TIER_COMMAND = ${JSON.stringify(PI_BUTLR_SERVICE_TIER_COMMAND)};
 const PROTOCOL = "2025-06-18";
 const READ_ONLY_TOOLS = new Set(["read", "grep", "find", "ls"]);
@@ -594,7 +594,7 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
   // Keep guidance in the system prompt so leading slash commands still expand.
   pi.on("before_agent_start", (event, ctx) => {
     reconcileDiscovery(ctx);
-    const instructions = ORCHESTRATION_INSTRUCTIONS + "\\n\\n" + PULL_REQUEST_LINKING_INSTRUCTIONS;
+    const instructions = ORCHESTRATION_INSTRUCTIONS + "\\n\\n" + SESSION_INSTRUCTIONS;
     const sections = event.systemPromptOptions?.sections;
     if (sections && typeof sections === "object" && event.systemPromptOptions?.forceSystemPrompt === undefined) {
       // A full prompt override bypasses Pi's later section rendering.

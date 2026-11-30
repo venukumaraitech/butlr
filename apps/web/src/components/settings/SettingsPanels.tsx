@@ -537,7 +537,10 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.inAppNotificationsEnabled !== DEFAULT_UNIFIED_SETTINGS.inAppNotificationsEnabled
       ? [gt("In-app notifications")]
       : []),
-    ...(settings.butlrVoice !== DEFAULT_UNIFIED_SETTINGS.butlrVoice ? [gt("Butlr's voice")] : []),
+    ...(settings.butlrVoice !== DEFAULT_UNIFIED_SETTINGS.butlrVoice ||
+    settings.butlrVoiceName !== DEFAULT_UNIFIED_SETTINGS.butlrVoiceName
+      ? [gt("Butlr's voice")]
+      : []),
     ...(settings.sidebarProjectGroupingMode !== DEFAULT_UNIFIED_SETTINGS.sidebarProjectGroupingMode
       ? [gt("Project Grouping")]
       : []),
@@ -720,6 +723,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       notificationMode: DEFAULT_UNIFIED_SETTINGS.notificationMode,
       inAppNotificationsEnabled: DEFAULT_UNIFIED_SETTINGS.inAppNotificationsEnabled,
       butlrVoice: DEFAULT_UNIFIED_SETTINGS.butlrVoice,
+      butlrVoiceName: DEFAULT_UNIFIED_SETTINGS.butlrVoiceName,
       wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap,
       persistComposerContextStrip: DEFAULT_UNIFIED_SETTINGS.persistComposerContextStrip,
       diffFilesCollapsed: DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed,

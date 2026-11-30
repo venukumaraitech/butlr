@@ -2,22 +2,41 @@
  * What Butlr says out loud: one short line, only when the person is needed or work is done.
  * Never code, paths or tool chatter. Pure, so it can be tested without a speech engine.
  */
+/** `say` is the line the agent wrote to be spoken; it wins over anything derived from `message`. */
 export type SpokenMoment =
-  | { readonly kind: "done"; readonly title: string; readonly message: string | null }
-  | { readonly kind: "question"; readonly title: string; readonly message: string | null }
+  | {
+      readonly kind: "done";
+      readonly title: string;
+      readonly message: string | null;
+      readonly say?: string | null;
+    }
+  | {
+      readonly kind: "question";
+      readonly title: string;
+      readonly message: string | null;
+      readonly say?: string | null;
+    }
   | { readonly kind: "approval"; readonly title: string }
   | { readonly kind: "failed"; readonly title: string }
   | { readonly kind: "limited" };
 
+type Phrasings<Args extends ReadonlyArray<unknown>> = ReadonlyArray<(...args: Args) => string>;
+
+/** Several phrasings per moment, so Butlr does not sound the same every time. */
 export interface SpokenTemplates {
-  readonly done: (summary: string) => string;
-  readonly doneTitle: (title: string) => string;
-  readonly question: (question: string, name: string | null) => string;
-  readonly questionTitle: (title: string, name: string | null) => string;
-  readonly approval: (title: string, name: string | null) => string;
-  readonly failed: (title: string) => string;
-  readonly limited: () => string;
+  readonly done: Phrasings<[summary: string, name: string | null]>;
+  readonly doneAsk: Phrasings<[summary: string, question: string, name: string | null]>;
+  readonly doneTitle: Phrasings<[title: string, name: string | null]>;
+  readonly question: Phrasings<[question: string, name: string | null]>;
+  readonly questionTitle: Phrasings<[title: string, name: string | null]>;
+  readonly approval: Phrasings<[title: string, name: string | null]>;
+  readonly failed: Phrasings<[title: string, name: string | null]>;
+  readonly limited: Phrasings<[]>;
 }
+
+/** Picks one of `count` phrasings. */
+export type PickPhrasing = (count: number) => number;
+const randomPhrasing: PickPhrasing = (count) => Math.floor(Math.random() * count);
 
 const MAX_WORDS = 22;
 
@@ -61,27 +80,51 @@ export function summarySentence(message: string | null): string | null {
 
 const shortTitle = (title: string) => short(speakableText(title)) || "your thread";
 
+/** The agent's own spoken line, made safe to say: plain prose, one short breath. */
+function agentLine(say: string | null | undefined, name: string | null): string | null {
+  // Agents write {name} for the person; they rarely know it themselves.
+  const named = say ? say.replace(/\s*\{name\}/gu, name ? ` ${name}` : "").trim() : "";
+  const text = speakableText(named);
+  if (!/\p{L}{2}/u.test(text)) return null;
+  return sentences(text).slice(0, 3).map(short).join(" ");
+}
+
 export function spokenLine(
   moment: SpokenMoment,
   name: string | null,
-  say: SpokenTemplates,
+  templates: SpokenTemplates,
+  pick: PickPhrasing = randomPhrasing,
 ): string {
+  const say = <Args extends ReadonlyArray<unknown>>(phrasings: Phrasings<Args>, ...args: Args) => {
+    const index = Math.min(Math.max(pick(phrasings.length), 0), phrasings.length - 1);
+    return phrasings[index]!(...args);
+  };
   switch (moment.kind) {
     case "done": {
+      const own = agentLine(moment.say, name);
+      if (own) return own;
       const summary = summarySentence(moment.message);
-      return summary ? say.done(summary) : say.doneTitle(shortTitle(moment.title));
+      const question = lastQuestion(moment.message);
+      if (summary && question && question !== summary) {
+        return say(templates.doneAsk, summary, question, name);
+      }
+      return summary
+        ? say(templates.done, summary, name)
+        : say(templates.doneTitle, shortTitle(moment.title), name);
     }
     case "question": {
+      const own = agentLine(moment.say, name);
+      if (own) return own;
       const question = lastQuestion(moment.message);
       return question
-        ? say.question(question, name)
-        : say.questionTitle(shortTitle(moment.title), name);
+        ? say(templates.question, question, name)
+        : say(templates.questionTitle, shortTitle(moment.title), name);
     }
     case "approval":
-      return say.approval(shortTitle(moment.title), name);
+      return say(templates.approval, shortTitle(moment.title), name);
     case "failed":
-      return say.failed(shortTitle(moment.title));
+      return say(templates.failed, shortTitle(moment.title), name);
     case "limited":
-      return say.limited();
+      return say(templates.limited);
   }
 }

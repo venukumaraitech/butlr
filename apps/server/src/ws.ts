@@ -1,3 +1,5 @@
+import * as ButlrBoards from "./butlr/ButlrBoards.ts";
+import { getSpokenLine } from "./butlr/SpokenLine.ts";
 import { GitCommandError, OrchestrationDispatchCommandError } from "@butlr/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
@@ -62,6 +64,8 @@ import {
   OrchestrationSearchThreadsError,
   OrchestrationV2SearchThreadError,
   OrchestrationGetTurnDiffError,
+  BUTLR_WS_METHODS,
+  ButlrRequestError,
   ORCHESTRATION_V2_WS_METHODS,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   CLIENT_CAPABILITIES_QUERY_PARAM,
@@ -2040,7 +2044,27 @@ export const layerWsRpc = (
         return yield* mutateProjectWithClone(projectService, projectCloneTracker, mutation);
       });
 
+      // Optional, so hosts and tests that build their own service set need not provide boards.
+      const butlrBoards = Option.getOrUndefined(
+        yield* Effect.serviceOption(ButlrBoards.ButlrBoards),
+      );
+      const boardsUnavailable = new ButlrRequestError({
+        message: "Boards are not available here.",
+      });
       const handlers = ServerWsRpcGroup.of({
+        [BUTLR_WS_METHODS.spokenLine]: (input) =>
+          getSpokenLine(input.threadId).pipe(
+            Effect.provideService(
+              ThreadManagementService.ThreadManagementService,
+              threadManagement,
+            ),
+          ),
+        [BUTLR_WS_METHODS.boardSubscribe]: (input) =>
+          butlrBoards ? butlrBoards.subscribe(input.projectId) : Stream.fail(boardsUnavailable),
+        [BUTLR_WS_METHODS.boardUpdate]: (input) =>
+          butlrBoards
+            ? butlrBoards.update(input.projectId, input.mutation)
+            : Effect.fail(boardsUnavailable),
         [WS_METHODS.issuesList]: (input) => issues.list(input),
         [WS_METHODS.issuesDetail]: (input) => issues.detail(input),
         [WS_METHODS.issuesComments]: (input) => issues.comments(input),

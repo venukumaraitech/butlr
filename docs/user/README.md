@@ -64,6 +64,7 @@ Butlr is an open-source control plane for coding agents. It gives the coding age
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
 - [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
 - [Butlr's voice](./butlr-voice.md) — Short spoken lines when a thread needs you or finishes.
+- [Project board](./board.md) — A Kanban board per project, with BUTLR.md project instructions.
 - [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.
 
 ### Projects, automation & customization

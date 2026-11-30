@@ -143,7 +143,7 @@ export function startThreadNotifications(
         .has(threadKey({ environmentId, threadId: thread.id }))
     )
       return;
-    announceThreadMoment({ registry, environmentId, kind, status, thread: state.raw });
+    void announceThreadMoment({ registry, environmentId, kind, status, thread: state.raw });
     const { notificationMode: mode, inAppNotificationsEnabled } = getClientSettings();
     const active = activeThread();
     const title =
