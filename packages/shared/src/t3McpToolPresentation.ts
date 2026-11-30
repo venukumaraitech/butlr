@@ -422,6 +422,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Read", "Reading", "Read", "environment preferences"],
     "environment-read",
   ),
+  butlr_thread_handoff: tool(
+    ["Ask", "Asking", "Asked", "to move this thread to another environment"],
+    "thread-update",
+  ),
   butlr_environment_links: tool(
     ["List", "Listing", "Listed", "linked environments"],
     "environment-links",
@@ -442,6 +446,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   butlr_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   butlr_thread_launch: tool(
     ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
+  butlr_thread_import: tool(
+    ["Import", "Importing", "Imported", "a thread from another environment"],
     "thread-create",
   ),
   butlr_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),

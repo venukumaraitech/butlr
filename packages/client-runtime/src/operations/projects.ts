@@ -11,7 +11,7 @@ import type {
   SourceControlRepositoryInfo,
 } from "@butlr/contracts";
 import { SourceControlProviderKind } from "@butlr/contracts";
-import { cloneUrlRepositoryPath, isScpLikeCloneUrl } from "@butlr/shared/cloneUrl";
+import { cloneUrlRepositoryPath, isScpLikeCloneUrl, withoutScpQuery } from "@butlr/shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
@@ -245,7 +245,9 @@ export function getCloneDirectoryName(repositoryOrRemoteUrl: string | null | und
     !trimmed.includes("://") && (isHostPath(trimmed) || isExplicitRelativePath(trimmed));
   const withoutQuery = isLocalPath
     ? trimmed
-    : trimmed.split(isScpLikeCloneUrl(trimmed) ? "?" : /[?#]/, 1)[0]!;
+    : isScpLikeCloneUrl(trimmed)
+      ? withoutScpQuery(trimmed)
+      : trimmed.split(/[?#]/, 1)[0]!;
   const schemeIndex = withoutQuery.indexOf("://");
   const hasHost = schemeIndex >= 0 || /^[^/\\:]+@[^/\\:]+:/.test(withoutQuery);
   const pathPart = schemeIndex >= 0 ? withoutQuery.slice(schemeIndex + "://".length) : withoutQuery;
