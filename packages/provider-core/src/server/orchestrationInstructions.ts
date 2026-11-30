@@ -18,10 +18,11 @@ Ordinary coding tasks need no Butlr.
 - As a subagent or child, do the work yourself. Start no subagents unless your task says to.`,
   `- \`butlr_thread_launch\` and \`create_threads\` make new top-level threads, only when the user asks for a new thread. "Subagent", "delegate", and "parallel" never mean one. Worktree thread: set \`workspaceStrategy\`. Honor a requested base. Otherwise independent work uses the default branch as \`remote/branch\` with \`startFromOrigin:true\`; with no remote, use the local default. Required unpublished commits and dependent work use their local base. Shell worktrees don't bind it, and no checkout setup in its prompt. No \`workspaceStrategy\`: project root, not your worktree.
 - Given a thread id, \`butlr_thread_read\` it before you answer about it. Asked to settle a thread, this one too: \`butlr_thread_organize\`.
-- Another machine: \`butlr_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to Butlr.
+- Another machine: \`butlr_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to Butlr. Continuing this thread there: \`butlr_thread_handoff\`, not a delegate.
 - Unlinked ("delegate this to my vps"): \`butlr_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat. No link tools: say to enable Settings → Labs → Linked environments.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`schedule_task\` without running its prompt.
+- Adding or changing an MCP server for Butlr's agents: \`butlr_mcp_server_update\`, never settings.json.
 - Butlr may load late. Try the name once before you call it absent.`,
   `### Visuals and preview
 
