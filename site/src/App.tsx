@@ -1,16 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { BoardMock, PullRequestMock, UsageMock } from "./Mocks.tsx";
-
 const BowTie = lazy(() => import("./BowTie.tsx"));
 
 const REPO = "https://github.com/venukumaraitech/butlr";
 const BASE = import.meta.env.BASE_URL;
-const LINES = [
-  "Hey Venu, the login fix is in and every test passes. Want me to open a pull request?",
-  "Quick question: should I use Postgres or SQLite for this project?",
-  "I need your OK to run the database migration. It's waiting for you.",
-];
+const img = (name: string) => `${BASE}img/${name}.webp`;
+const logo = (name: string) => `${BASE}logos/${name}.svg`;
 
 type OS = "windows" | "mac" | "linux";
 const OS_NAMES: Record<OS, string> = { windows: "Windows", mac: "macOS", linux: "Linux" };
@@ -52,9 +47,8 @@ function useInView<T extends Element>(threshold = 0.15) {
   return [ref, inView] as const;
 }
 
-/** Reveals children with a soft rise the first time they scroll into view. */
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.15);
+  const [ref, inView] = useInView<HTMLDivElement>(0.12);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     if (inView) setShown(true);
@@ -66,23 +60,26 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
+const LINES = [
+  "Hey Venu, the login fix is in and every test passes. Want me to open a pull request?",
+  "Quick question: should I use Postgres or SQLite for this project?",
+  "I need your OK to run the database migration. It's waiting for you.",
+];
+
 function useSpeech() {
   const [speaking, setSpeaking] = useState(false);
   const [text, setText] = useState("");
   const index = useRef(0);
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   const speak = () => {
     const line = LINES[index.current % LINES.length]!;
     index.current += 1;
     setText(line);
-    if (!supported) return;
+    if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(line);
-    const voices = window.speechSynthesis
-      .getVoices()
-      .filter((voice) => voice.lang.startsWith("en"));
+    const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith("en"));
     utterance.voice =
-      voices.find((voice) => /Ava|Samantha|Aria|Jenny|Google US English/u.test(voice.name)) ??
+      voices.find((v) => /Ava|Samantha|Aria|Jenny|Google US English/u.test(v.name)) ??
       voices[0] ??
       null;
     utterance.pitch = 1.1;
@@ -95,475 +92,598 @@ function useSpeech() {
   return { speak, speaking, text };
 }
 
-const ICONS = {
-  speaker: "M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14",
-  download: "M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2",
-  github:
-    "M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
-  threads: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
-  chart: "M3 3v18h18M7 15l4-4 3 3 6-6",
-  board: "M4 3h4v14H4zM10 3h4v9h-4zM16 3h4v18h-4z",
-  voice: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3",
-  git: "M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9",
-  clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
-  globe:
-    "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
-  spark: "M13 2 3 14h9l-1 8 10-12h-9z",
-  file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5",
-  plug: "M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z",
-  lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
-  check: "M20 6 9 17l-5-5",
-} as const;
+/** A phrase set on the lime marker. */
+function Mark({ children }: { children: ReactNode }) {
+  return <span className="mark">{children}</span>;
+}
 
-function Icon({ name }: { name: keyof typeof ICONS }) {
+function SectionHead(props: { index: string; label: string; title: ReactNode; aside?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={ICONS[name]} />
-    </svg>
+    <Reveal className="section-head">
+      <div>
+        <p className="kicker">
+          {props.index} · {props.label}
+        </p>
+        <h2>{props.title}</h2>
+      </div>
+      {props.aside ? <p className="aside">{props.aside}</p> : null}
+    </Reveal>
   );
 }
 
 function Hero({ os }: { os: OS | null }) {
   return (
-    <header className="hero">
-      <div className="aurora" aria-hidden="true" />
-      <div className="wrap hero-inner">
-        <a className="pill" href="#board">
-          <b>New in 0.7</b> Project boards, BUTLR.md and a voice that tells you what it did →
+    <header className="hero wrap">
+      <a className="new-pill" href="#board">
+        <b>NEW</b> Project boards and a voice that tells you what it did
+      </a>
+      <h1>
+        Every coding agent.
+        <br />
+        One app that <Mark>talks back.</Mark>
+      </h1>
+      <p className="lede">
+        Butlr runs Claude Code, Codex, Cursor and free NVIDIA models side by side. Plan on a board,
+        track every token, review and ship, and hear a short spoken summary when work is done.
+      </p>
+      <div className="actions">
+        <a className="btn lime" href="#download">
+          {os ? `Download for ${OS_NAMES[os]}` : "Download Butlr"} →
         </a>
-        <p className="kicker">What if your IDE could talk?</p>
-        <h1>
-          Every AI coding agent.
-          <br />
-          <span className="gradient">One app that talks back.</span>
-        </h1>
-        <p className="lede">
-          Run Claude Code, Codex, Cursor and free NVIDIA models side by side. Plan on a board, track
-          every token, review and ship, and hear a short spoken summary the moment work is done.
-          Free and open source.
-        </p>
-        <div className="actions">
-          <a className="button primary" href="#download">
-            <Icon name="download" />
-            {os ? `Download for ${OS_NAMES[os]}` : "Download Butlr"}
-          </a>
-          <a className="button ghost" href={REPO}>
-            <Icon name="github" />
-            Star on GitHub
-          </a>
-        </div>
-        <p className="fine">Free forever · MIT licensed · Windows, macOS and Linux · No account</p>
-        <div className="hero-shot">
-          <div className="window dark">
-            <div className="window-bar">
-              <i />
-              <i />
-              <i />
-              <span>Butlr</span>
-            </div>
-            <img
-              src={`${BASE}img/app-dark.webp`}
-              srcSet={`${BASE}img/app-dark-1x.webp 1360w, ${BASE}img/app-dark.webp 2720w`}
-              sizes="(max-width: 1152px) 100vw, 1120px"
-              width={2720}
-              height={1640}
-              alt="Butlr greeting its owner by name above a new thread"
-            />
-          </div>
-          <div className="float float-voice">
-            <span className="dot violet" />
-            <div>
-              <strong>Butlr</strong>
-              <p>Hey Venu, the login fix is in. Want me to open a pull request?</p>
-            </div>
-          </div>
-          <div className="float float-usage">
-            <span className="float-label">Tokens this week</span>
-            <strong>12.4M</strong>
-            <span className="float-meter">
-              <i style={{ width: "46%", background: "var(--s1)" }} />
-              <i style={{ width: "28%", background: "var(--s2)" }} />
-              <i style={{ width: "16%", background: "var(--s3)" }} />
-              <i style={{ width: "10%", background: "var(--s4)" }} />
-            </span>
-          </div>
-        </div>
+        <a className="btn outline" href={REPO}>
+          Star on GitHub
+        </a>
       </div>
+      <Reveal className="hero-window">
+        <div className="window-head">
+          <span className="live" />
+          <strong>Butlr</strong>
+          <span className="mono muted">12 AGENTS · FREE AND OPEN SOURCE</span>
+        </div>
+        <img
+          src={img("app-light")}
+          srcSet={`${img("app-light-1x")} 1360w, ${img("app-light")} 2720w`}
+          sizes="(max-width: 1232px) 100vw, 1200px"
+          width={2720}
+          height={1640}
+          alt="Butlr greeting its owner by name, ready for a new thread"
+        />
+      </Reveal>
     </header>
   );
 }
 
 const AGENTS = [
-  { name: "Claude Code", by: "Anthropic", color: "#d97757" },
-  { name: "Codex", by: "OpenAI", color: "#10a37f" },
-  { name: "Cursor", by: "Anysphere", color: "#5b6cff" },
-  { name: "NVIDIA NIM", by: "Free models", color: "#76b900" },
-  { name: "OpenCode", by: "SST", color: "#f59e0b" },
-  { name: "Grok", by: "xAI", color: "#6b7280" },
-  { name: "Antigravity", by: "Google", color: "#4285f4" },
-  { name: "Kiro", by: "AWS", color: "#8b5cf6" },
-  { name: "Pi", by: "Coding agent", color: "#ec4899" },
-  { name: "Muse Code", by: "Coding agent", color: "#14b8a6" },
-  { name: "fx", by: "Coding agent", color: "#ef4444" },
-  { name: "Any ACP agent", by: "Agent Client Protocol", color: "#0ea5e9" },
+  {
+    logo: "claude",
+    name: "Claude Code",
+    by: "Anthropic",
+    tags: ["Opus", "Sonnet", "Skills"],
+    access: "Your Claude plan",
+  },
+  {
+    logo: "codex",
+    name: "Codex",
+    by: "OpenAI",
+    tags: ["GPT Codex", "Images", "Multi-account"],
+    access: "Your ChatGPT plan",
+  },
+  {
+    logo: "cursor",
+    name: "Cursor",
+    by: "Anysphere",
+    tags: ["Cursor SDK", "MCP", "Plugins"],
+    access: "Your Cursor plan",
+  },
+  {
+    logo: "opencode",
+    name: "Free AI with NVIDIA",
+    by: "Runs on OpenCode",
+    tags: ["Nemotron", "Kimi", "GLM", "Qwen"],
+    access: "A free NVIDIA key",
+  },
+  {
+    logo: "grok",
+    name: "Grok Build",
+    by: "xAI",
+    tags: ["Grok CLI", "Permissions"],
+    access: "Your xAI key",
+  },
+  {
+    logo: "antigravity",
+    name: "Antigravity",
+    by: "Google",
+    tags: ["Gemini", "Vertex", "Skills"],
+    access: "Google sign-in",
+  },
+  {
+    logo: "opencode",
+    name: "OpenCode",
+    by: "SST",
+    tags: ["Any model", "Local servers"],
+    access: "Your keys",
+  },
+  {
+    logo: "kiro",
+    name: "Kiro",
+    by: "AWS",
+    tags: ["Custom agents"],
+    access: "Your Kiro plan",
+  },
+  {
+    logo: "pi",
+    name: "Pi",
+    by: "Coding agent",
+    tags: ["Extensions", "Speed tiers"],
+    access: "Your keys",
+  },
+  { logo: "muse", name: "Muse Code", by: "Meta", tags: ["Muse CLI"], access: "Your Meta key" },
+  { logo: "fx", name: "fx", by: "Coding agent", tags: ["Backends", "Effort"], access: "Your keys" },
+  {
+    logo: "acp",
+    name: "Any ACP agent",
+    by: "Agent Client Protocol",
+    tags: ["Registry", "Local commands"],
+    access: "Bring your own",
+  },
 ] as const;
 
-const MODELS = [
-  "Claude Opus",
-  "Claude Sonnet",
-  "GPT Codex",
-  "Gemini",
-  "Grok",
-  "Kimi K2",
-  "GLM",
-  "Nemotron",
-  "Qwen Coder",
-  "DeepSeek",
-  "Llama",
-  "Mistral",
+const STRIP = [
+  "claude",
+  "codex",
+  "cursor",
+  "antigravity",
+  "grok",
+  "kiro",
+  "opencode",
+  "muse",
+  "pi",
+  "fx",
+  "acp",
 ];
+
+function Strip() {
+  return (
+    <section className="strip wrap">
+      <p className="mono muted">WORKS WITH THE AGENTS YOU ALREADY PAY FOR</p>
+      <div className="strip-logos">
+        {STRIP.map((name) => (
+          <img key={name} src={logo(name)} alt={name} width={34} height={34} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Agents() {
   return (
-    <section className="agents" id="agents">
-      <div className="wrap">
-        <Reveal className="center">
-          <p className="eyebrow">The whole ecosystem</p>
-          <h2>Every agent you already use. One app.</h2>
-          <p className="section-lede">
-            Bring the subscriptions you have, or start free with NVIDIA. Butlr runs each agent's own
-            CLI on your machine, so you keep their full power.
-          </p>
-        </Reveal>
-        <Reveal className="agent-grid">
-          {AGENTS.map((agent) => (
-            <div className="agent" key={agent.name}>
-              <span className="agent-mark" style={{ background: agent.color }}>
-                {agent.name.replace(/^Any /u, "").slice(0, 1)}
+    <section id="agents" className="wrap block">
+      <SectionHead
+        index="01"
+        label="THE AGENTS"
+        title={
+          <>
+            Twelve agents. <Mark>One</Mark> window.
+          </>
+        }
+        aside="Butlr runs each agent's own CLI on your machine, so you keep its full power, your subscription and your settings."
+      />
+      <div className="agent-grid">
+        {AGENTS.map((agent) => (
+          <Reveal key={agent.name} className="card agent">
+            <div className="agent-top">
+              <img src={logo(agent.logo)} alt="" width={44} height={44} />
+              <span className="status mono">
+                <i />
+                READY
               </span>
-              <div>
-                <strong>{agent.name}</strong>
-                <span>{agent.by}</span>
-              </div>
             </div>
-          ))}
-        </Reveal>
-        <Reveal className="models">
-          <span>Models you can pick</span>
-          {MODELS.map((model) => (
-            <em key={model}>{model}</em>
-          ))}
-          <span className="models-more">and whatever each agent supports next</span>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-const FEATURES = [
-  {
-    icon: "threads",
-    color: "violet",
-    title: "Threads for every agent",
-    body: "Run several agents at once, switch models mid-thread, fork, and hand work from one agent to another.",
-    wide: true,
-  },
-  {
-    icon: "chart",
-    color: "blue",
-    title: "Usage and tokens",
-    body: "Cost, tokens and plan limits for every agent and model, by day.",
-  },
-  {
-    icon: "board",
-    color: "orange",
-    title: "Project boards",
-    body: "A Kanban board per project. Cards move with their threads.",
-  },
-  {
-    icon: "voice",
-    color: "pink",
-    title: "A voice, briefly",
-    body: "One short spoken line when work is done or you are needed.",
-  },
-  {
-    icon: "git",
-    color: "green",
-    title: "Diffs, Git and pull requests",
-    body: "Review every change, commit, open and merge pull requests, and read CI without leaving the thread.",
-    wide: true,
-  },
-  {
-    icon: "clock",
-    color: "amber",
-    title: "Scheduled tasks",
-    body: "Nightly triage, weekly reports: agents run on a schedule.",
-  },
-  {
-    icon: "globe",
-    color: "teal",
-    title: "Built-in browser",
-    body: "Preview your app and let agents click through it.",
-  },
-  {
-    icon: "file",
-    color: "violet",
-    title: "BUTLR.md",
-    body: "House rules every agent reads first, whatever the provider.",
-  },
-  {
-    icon: "plug",
-    color: "blue",
-    title: "Agents can use Butlr",
-    body: "MCP tools let agents add cards to your board, start threads, schedule tasks and link pull requests.",
-    wide: true,
-  },
-] as const;
-
-function Features() {
-  return (
-    <section id="features" className="features">
-      <div className="wrap">
-        <Reveal className="center">
-          <p className="eyebrow">Everything included</p>
-          <h2>A complete studio for AI coding.</h2>
-          <p className="section-lede">
-            Not another chat window. Butlr is where you plan the work, run the agents, review the
-            result and ship it.
-          </p>
-        </Reveal>
-        <div className="bento">
-          {FEATURES.map((feature) => (
-            <Reveal
-              key={feature.title}
-              className={`tile ${"wide" in feature && feature.wide ? "wide" : ""}`}
-            >
-              <span className={`tile-icon ${feature.color}`}>
-                <Icon name={feature.icon} />
-              </span>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Deep(props: {
-  id: string;
-  eyebrow: string;
-  color: string;
-  title: string;
-  body: string;
-  points: ReadonlyArray<string>;
-  flip?: boolean;
-  tint?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <section id={props.id} className={`deep ${props.tint ? "tint" : ""}`}>
-      <div className={`wrap deep-row ${props.flip ? "flip" : ""}`}>
-        <Reveal className="deep-copy">
-          <p className={`eyebrow ${props.color}`}>{props.eyebrow}</p>
-          <h2>{props.title}</h2>
-          <p className="section-lede">{props.body}</p>
-          <ul className="points">
-            {props.points.map((point) => (
-              <li key={point}>
-                <Icon name="check" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal className="deep-visual">{props.children}</Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Voice() {
-  const reduced = usePrefersReducedMotion();
-  const [ref, inView] = useInView<HTMLDivElement>(0.05);
-  const { speak, speaking, text } = useSpeech();
-  return (
-    <section className="voice" id="voice">
-      <div className="aurora soft" aria-hidden="true" />
-      <div className="wrap voice-row" ref={ref}>
-        <div className="voice-copy">
-          <p className="eyebrow pink">It talks, briefly</p>
-          <h2>Look away. Butlr will tell you.</h2>
-          <p className="section-lede">
-            When an agent finishes or needs you, Butlr says one short, personal line: what was done,
-            and the natural next step. Never code, never chatter. Pick any voice your computer has.
-          </p>
-          <button type="button" className="button primary" onClick={speak}>
-            <Icon name="speaker" />
-            {speaking ? "Butlr is talking…" : "Hear Butlr"}
-          </button>
-          <div className={`speech ${text ? "visible" : ""}`} aria-live="polite">
-            {text || "Press Hear Butlr to hear a sample."}
-          </div>
-        </div>
-        <div className="voice-stage">
-          <Suspense fallback={<img className="stage-fallback" src={`${BASE}logo.svg`} alt="" />}>
-            <BowTie speaking={speaking} active={inView && !reduced} />
-          </Suspense>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FreeAi() {
-  return (
-    <section id="free-ai" className="deep">
-      <div className="wrap deep-row">
-        <Reveal className="deep-copy">
-          <p className="eyebrow green">Free to start</p>
-          <h2>No subscription? Code free with NVIDIA.</h2>
-          <p className="section-lede">
-            Paste your own free NVIDIA key and start with Nemotron, Kimi, GLM, Qwen and more. Butlr
-            downloads the engine in the background; there is nothing else to install.
-          </p>
-          <ul className="points">
-            <li>
-              <Icon name="check" />
-              Your key stays on your computer
-            </li>
-            <li>
-              <Icon name="check" />
-              Rate limited by NVIDIA per account, not billed
-            </li>
-            <li>
-              <Icon name="check" />
-              Switch to Claude or Codex any time, in the same thread
-            </li>
-          </ul>
-        </Reveal>
-        <Reveal className="deep-visual stack">
-          <img
-            className="shot"
-            src={`${BASE}img/feature-nvidia.webp`}
-            alt="The Free AI with NVIDIA card in Butlr"
-            loading="lazy"
-          />
-          <img
-            className="shot offset"
-            src={`${BASE}img/feature-picker.webp`}
-            alt="Butlr's model picker with models and effort levels"
-            loading="lazy"
-          />
-        </Reveal>
+            <h3>{agent.name}</h3>
+            <p className="muted">{agent.by}</p>
+            <div className="chips">
+              {agent.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <p className="foot mono">USES → {agent.access.toUpperCase()}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
 }
 
 const STEPS = [
-  ["Install", "Download Butlr for Windows, macOS or Linux. Updates arrive on their own."],
-  [
-    "Connect your agents",
-    "Sign in to the agents you already use, or paste a free NVIDIA key. Butlr finds them.",
-  ],
-  [
-    "Plan, run, ship",
-    "Put work on the board, start threads, review diffs and merge. Butlr tells you when it's done.",
-  ],
+  {
+    step: "STEP 1",
+    title: "Put it on the board",
+    body: "Write the task the way you'd message a teammate, or let an agent add it.",
+    image: "step-board",
+    alt: "Butlr's project board with cards in Ideas, Doing, Review and Done",
+  },
+  {
+    step: "STEP 2",
+    title: "Pick any agent",
+    body: "Claude, Codex, Cursor or free NVIDIA models, with the effort you want.",
+    image: "feature-picker",
+    alt: "Butlr's model picker with Claude models and effort levels",
+  },
+  {
+    step: "STEP 3",
+    title: "Review, ship, repeat",
+    body: "Butlr tells you when it's done and what it cost. Commit and open a pull request in one click.",
+    image: "step-usage",
+    alt: "Butlr's usage dashboard with real cost by model",
+  },
 ] as const;
 
 function Steps() {
   return (
-    <section className="steps-section">
-      <div className="wrap">
-        <Reveal className="center">
-          <p className="eyebrow">How it works</p>
-          <h2>Up and running in three minutes.</h2>
-        </Reveal>
-        <Reveal className="steps">
-          {STEPS.map(([title, body], index) => (
-            <div className="step" key={title}>
-              <span className="step-number">{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
+    <section id="how" className="wrap block">
+      <SectionHead
+        index="02"
+        label="HOW IT WORKS"
+        title={
+          <>
+            Drop a task. <Mark>Watch</Mark> it ship.
+          </>
+        }
+        aside="No prompt engineering, no new tools to learn. Butlr keeps every agent in one calm place."
+      />
+      <div className="steps">
+        {STEPS.map((item) => (
+          <Reveal key={item.step} className="card step">
+            <p className="mono muted">{item.step}</p>
+            <h3>{item.title}</h3>
+            <p className="muted">{item.body}</p>
+            <div className="step-shot">
+              <img src={img(item.image)} alt={item.alt} loading="lazy" />
             </div>
-          ))}
-        </Reveal>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
 }
 
-function Open() {
+function Stats() {
   return (
-    <section className="open">
-      <div className="aurora soft" aria-hidden="true" />
-      <Reveal className="wrap center">
-        <p className="eyebrow light">Open and private</p>
-        <h2>Your code never touches our servers.</h2>
-        <p className="section-lede">
-          There are no Butlr servers. No analytics, no account, no middleman: Butlr talks to the
-          agents on your machine, and they talk to the provider you chose.
-        </p>
-        <div className="stats">
-          <div>
-            <strong>12+</strong>
-            <span>agents and protocols</span>
-          </div>
-          <div>
-            <strong>0</strong>
-            <span>trackers or analytics</span>
-          </div>
-          <div>
-            <strong>MIT</strong>
-            <span>open source, free forever</span>
-          </div>
-          <div>
-            <strong>10</strong>
-            <span>languages</span>
-          </div>
+    <section className="wrap">
+      <Reveal className="stats">
+        <div>
+          <strong>12</strong>
+          <span>agents and protocols in one app</span>
+        </div>
+        <div>
+          <strong>$0</strong>
+          <span>for Butlr, forever. MIT licensed</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>trackers, accounts or Butlr servers</span>
         </div>
       </Reveal>
     </section>
   );
 }
 
-const DOWNLOADS = [
-  {
-    os: "windows",
-    name: "Windows",
-    detail: "Windows 10 and 11, 64-bit",
-    suffix: "-x64.exe",
-    cta: "Download .exe",
-  },
-  { os: "mac", name: "macOS", detail: "Apple Silicon", suffix: "-arm64.dmg", cta: "Download .dmg" },
-  {
-    os: "linux",
-    name: "Linux",
-    detail: "AppImage, any distribution",
-    suffix: ".AppImage",
-    cta: "Download",
-  },
-  {
-    os: null,
-    name: "Debian and Ubuntu",
-    detail: ".deb package",
-    suffix: "-amd64.deb",
-    cta: "Download .deb",
-  },
+function Feature(props: {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  chips: ReadonlyArray<string>;
+  image: string;
+  alt: string;
+  wide?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <Reveal className={`card feature ${props.wide ? "wide" : ""}`}>
+      <div className="feature-copy" id={props.id}>
+        <p className="mono muted">{props.label}</p>
+        <h3>{props.title}</h3>
+        <p className="muted">{props.body}</p>
+        <div className="chips">
+          {props.chips.map((chip) => (
+            <span key={chip}>{chip}</span>
+          ))}
+        </div>
+        {props.children}
+      </div>
+      <div className="feature-shot">
+        <img src={img(props.image)} alt={props.alt} loading="lazy" />
+      </div>
+    </Reveal>
+  );
+}
+
+const ALL = [
+  ["Threads", "Pin, snooze, settle, archive and side chats"],
+  ["Composer", "Queue or steer, attachments, /goal, stash and rewind"],
+  ["Permission modes", "Supervised, auto-accept edits, auto or full access"],
+  ["Diffs", "Turn diffs, branch comparisons and inline review comments"],
+  ["Pull requests", "Open, review, merge and watch checks without leaving"],
+  ["Issues", "GitHub, GitLab, Linear and Jira issues in the thread"],
+  ["Worktrees", "Parallel agents never step on each other"],
+  ["Multi-repo projects", "Several repositories, one project"],
+  ["Subagents", "Delegate work in parallel, across agents"],
+  ["Handoffs", "Switch agents mid-thread and keep the context"],
+  ["Scheduled tasks", "Agents run on a schedule or a webhook"],
+  ["Workflows", "Durable multi-stage TypeScript workflows"],
+  ["Terminal", "Built-in terminals with your own shell"],
+  ["Built-in browser", "Preview, pick elements and let agents click"],
+  ["Devices", "iOS Simulator and Android Emulator previews"],
+  ["SnapShots", "Capture any window, with its text, as context"],
+  ["Visual replies", "Inline charts, diagrams and MCP apps"],
+  ["Dictation", "Speak your prompt, on-device"],
+  ["Remote access", "Your network or Tailscale, from any browser"],
+  ["Secrets", "1Password references, never pasted in chat"],
+  ["MCP tools", "Agents add cards, start threads and link PRs"],
+  ["butlr CLI", "Script threads and run Butlr in the background"],
+  ["Auto-updates", "Free updates straight from GitHub"],
+  ["Managed policy", "Machine-wide settings for teams"],
 ] as const;
 
-function Downloads({ os }: { os: OS | null }) {
+function AllFeatures() {
+  return (
+    <Reveal className="card all">
+      <p className="mono muted">AND EVERYTHING ELSE</p>
+      <div className="all-grid">
+        {ALL.map(([title, body]) => (
+          <div key={title}>
+            <strong>{title}</strong>
+            <span>{body}</span>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
+function Features() {
+  const { speak, speaking, text } = useSpeech();
+  return (
+    <section id="features" className="wrap block">
+      <SectionHead
+        index="03"
+        label="FEATURES"
+        title={
+          <>
+            Everything an AI coding <Mark>studio</Mark> needs.
+          </>
+        }
+        aside="Every screen on this page is the real app, not a mockup."
+      />
+      <div className="features">
+        <Feature
+          id="usage"
+          label="USAGE"
+          title="Know exactly where your tokens go."
+          body="Cost, tokens and plan limits for every agent and model, by day and project. Read from your own machine, with your permission."
+          chips={["Cost", "Tokens", "Plan limits", "Custom pricing"]}
+          image="real-usage-tokens"
+          alt="Butlr's usage dashboard: tokens processed, daily chart and breakdown by model"
+          wide
+        />
+        <Feature
+          id="board"
+          label="PROJECT BOARDS"
+          title="A Kanban board for every project."
+          body="Drag and drop your to-dos and your agents'. Start a thread from a card, and the card moves on its own as the agent works."
+          chips={["Drag and drop", "Agents add cards", "BUTLR.md"]}
+          image="real-board"
+          alt="Butlr's project board with five columns"
+          wide
+        />
+        <Feature
+          id="voice"
+          label="VOICE"
+          title="Look away. Butlr will tell you."
+          body="When work is done or an agent needs you, Butlr says one short, personal line with the next step. Pick any voice your computer has."
+          chips={["Spoken summaries", "Any system voice", "Dictation"]}
+          image="feature-voice"
+          alt="Butlr's voice setting"
+        >
+          <button type="button" className="btn dark small" onClick={speak}>
+            {speaking ? "Butlr is talking…" : "▶ Hear Butlr"}
+          </button>
+          {text ? <p className="speech">“{text}”</p> : null}
+        </Feature>
+        <Feature
+          id="palette"
+          label="KEYBOARD FIRST"
+          title="Everything is one keystroke away."
+          body="The command palette finds any thread, project or action. Every shortcut is yours to change."
+          chips={["Command palette", "Custom keybindings", "Keyboard focus"]}
+          image="real-palette"
+          alt="Butlr's command palette"
+        />
+        <Feature
+          id="free-ai"
+          label="FREE AI"
+          title="No subscription? Start free."
+          body="Paste your own free NVIDIA key and code with Nemotron, Kimi, GLM and Qwen. Butlr downloads everything it needs in the background."
+          chips={["Free key", "Rate limited, not billed", "Switch any time"]}
+          image="feature-nvidia"
+          alt="The Free AI with NVIDIA card in Butlr"
+        />
+        <Feature
+          id="personal"
+          label="PERSONAL"
+          title="It knows your name."
+          body="Butlr greets you by name, in pure white or deep black, in ten languages, and remembers how you like to work."
+          chips={["Your name", "Themes", "10 languages"]}
+          image="feature-personal"
+          alt="Butlr's personal setup: name, look, voice and downloads"
+        />
+      </div>
+      <AllFeatures />
+    </section>
+  );
+}
+
+const INTEGRATIONS = [
+  ["github", "GitHub"],
+  ["gitlab", "GitLab"],
+  ["bitbucket", "Bitbucket"],
+  ["azure-devops", "Azure DevOps"],
+  ["forgejo", "Forgejo"],
+  ["linear", "Linear"],
+  ["jira", "Jira"],
+  ["onepassword", "1Password"],
+  ["vscode", "VS Code"],
+  ["zed", "Zed"],
+  ["git", "Git"],
+  ["acp", "ACP Registry"],
+] as const;
+
+function Integrations() {
+  return (
+    <section id="integrations" className="wrap block">
+      <SectionHead
+        index="04"
+        label="PLUGS IN"
+        title={
+          <>
+            Works where you <Mark>already</Mark> work.
+          </>
+        }
+        aside="Pull requests, issues, secrets and editors: Butlr reads and writes in the tools you open every morning."
+      />
+      <Reveal className="integrations">
+        {INTEGRATIONS.map(([file, name]) => (
+          <div className="card integration" key={name}>
+            <img src={logo(file)} alt="" width={36} height={36} />
+            <strong>{name}</strong>
+          </div>
+        ))}
+      </Reveal>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <section id="pricing" className="wrap block">
+      <SectionHead
+        index="05"
+        label="PRICING"
+        title={
+          <>
+            Cheaper than <Mark>one</Mark> coffee.
+          </>
+        }
+        aside="Butlr itself is free. You only pay the agents you already use, or nothing at all with NVIDIA."
+      />
+      <div className="pricing">
+        <Reveal className="card price">
+          <p className="mono muted">BUTLR</p>
+          <strong className="amount">
+            $0<span> / forever</span>
+          </strong>
+          <p className="muted">The whole app, every feature.</p>
+          <ul>
+            <li>Every agent and integration</li>
+            <li>Boards, usage, voice and diffs</li>
+            <li>Open source, MIT licensed</li>
+          </ul>
+          <a className="btn outline full" href="#download">
+            Download
+          </a>
+        </Reveal>
+        <Reveal className="card price dark">
+          <p className="mono">FREE AI</p>
+          <strong className="amount">
+            $0<span> / month</span>
+          </strong>
+          <p>No subscription at all.</p>
+          <ul>
+            <li>Your own free NVIDIA key</li>
+            <li>Nemotron, Kimi, GLM, Qwen and more</li>
+            <li>Rate limited by NVIDIA, never billed</li>
+          </ul>
+          <a className="btn lime full" href="#download">
+            Start free →
+          </a>
+        </Reveal>
+        <Reveal className="card price">
+          <p className="mono muted">YOUR AGENTS</p>
+          <strong className="amount">Yours</strong>
+          <p className="muted">Bring the plans you already have.</p>
+          <ul>
+            <li>Claude, ChatGPT, Cursor and more</li>
+            <li>Several accounts per agent</li>
+            <li>Usage and limits tracked for you</li>
+          </ul>
+          <a className="btn outline full" href="#agents">
+            See the agents
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const FAQ = [
+  [
+    "Is Butlr really free?",
+    "Yes. Butlr is free and MIT licensed. Paid agents such as Claude Code use your own subscription; Free AI with NVIDIA uses your own free NVIDIA key, which NVIDIA rate limits per account.",
+  ],
+  [
+    "Which agents does it support?",
+    "Claude Code, Codex, Cursor, Grok Build, Antigravity, OpenCode, Kiro, Pi, Muse Code, fx, any Agent Client Protocol agent, and free NVIDIA models.",
+  ],
+  [
+    "Does Butlr see my code or prompts?",
+    "No. There are no Butlr servers. Butlr runs on your computer and talks to your agents directly, and it collects no analytics.",
+  ],
+  [
+    "How does the usage dashboard know my tokens?",
+    "With your permission, Butlr reads each agent's own session history on your computer and adds up cost, tokens and limits. Nothing leaves your machine.",
+  ],
+  [
+    "Can I use it from another computer?",
+    "Yes. Open Butlr in a browser over your local network or Tailscale.",
+  ],
+  [
+    "Why does Windows or macOS warn me when I open it?",
+    "Builds are not code-signed yet. On Windows choose More info, then Run anyway. On macOS, right-click the app and choose Open.",
+  ],
+] as const;
+
+function Faq() {
+  return (
+    <section id="faq" className="wrap block">
+      <SectionHead
+        index="06"
+        label="QUESTIONS"
+        title={
+          <>
+            Good to <Mark>know.</Mark>
+          </>
+        }
+      />
+      <div className="faq">
+        {FAQ.map(([question, answer], index) => (
+          <details key={question} open={index === 0}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const DOWNLOADS = [
+  { os: "windows", name: "Windows", detail: "10 and 11, 64-bit", suffix: "-x64.exe" },
+  { os: "mac", name: "macOS", detail: "Apple Silicon", suffix: "-arm64.dmg" },
+  { os: "linux", name: "Linux", detail: "AppImage", suffix: ".AppImage" },
+  { os: null, name: "Debian / Ubuntu", detail: ".deb package", suffix: "-amd64.deb" },
+] as const;
+
+function useReleaseLinks() {
   const [links, setLinks] = useState<Record<string, string>>({});
   const [version, setVersion] = useState<string | null>(null);
   useEffect(() => {
@@ -590,120 +710,40 @@ function Downloads({ os }: { os: OS | null }) {
       )
       .catch(() => {});
   }, []);
+  return { links, version };
+}
+
+function Cta({ os }: { os: OS | null }) {
+  const reduced = usePrefersReducedMotion();
+  const [ref, inView] = useInView<HTMLDivElement>(0.05);
+  const { links, version } = useReleaseLinks();
   return (
-    <section id="download" className="download-section">
-      <div className="wrap">
-        <Reveal className="center">
-          <p className="eyebrow">Download</p>
-          <h2>Free for every desktop.</h2>
-          <p className="section-lede">
-            {version ? `Latest version ${version}. ` : ""}Releases come straight from GitHub, and
-            Butlr keeps itself up to date.
-          </p>
-        </Reveal>
-        <Reveal className="downloads">
+    <section id="download" className="wrap">
+      <div className="cta" ref={ref}>
+        <div className="cta-tie">
+          <span className="bubble">At your service.</span>
+          <Suspense fallback={<img src={`${BASE}logo.svg`} alt="" width={120} height={120} />}>
+            <BowTie speaking={false} active={inView && !reduced} />
+          </Suspense>
+        </div>
+        <h2>Put your agents to work.</h2>
+        <p>
+          Free for Windows, macOS and Linux{version ? `. Latest ${version}` : ""}. Butlr keeps
+          itself up to date.
+        </p>
+        <div className="downloads">
           {DOWNLOADS.map((item) => (
             <a
               key={item.suffix}
+              className={item.os === os ? "detected" : ""}
               href={links[item.suffix] ?? `${REPO}/releases/latest`}
-              className={item.os && item.os === os ? "detected" : ""}
             >
-              {item.os && item.os === os ? <span className="badge">Your system</span> : null}
               <strong>{item.name}</strong>
               <span>{item.detail}</span>
-              <em>{item.cta} →</em>
             </a>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-const FAQ = [
-  [
-    "Is Butlr really free?",
-    "Yes. Butlr is free and MIT licensed. Paid agents such as Claude Code use your own subscription; Free AI with NVIDIA uses your own free NVIDIA key, which NVIDIA rate limits per account.",
-  ],
-  [
-    "Which agents and models does it support?",
-    "Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, Kiro, Pi, Muse Code, fx, any Agent Client Protocol agent, and free NVIDIA models such as Nemotron, Kimi and GLM. You pick the model and effort per thread.",
-  ],
-  [
-    "How does the usage dashboard know my tokens?",
-    "With your permission, Butlr reads each agent's own session history on your computer and adds up cost, tokens and plan limits by day, model and project. Nothing leaves your machine.",
-  ],
-  [
-    "Does Butlr see my code or prompts?",
-    "No. Butlr runs on your computer and talks to your agent directly. It collects no analytics.",
-  ],
-  [
-    "Is it an alternative to Claude Desktop, the Codex app or Cursor?",
-    "Butlr is one app where you run all of those agents side by side, with the same threads, boards, diffs and Git tools.",
-  ],
-  [
-    "Why does Windows or macOS warn me when I open it?",
-    "Builds are not code-signed yet. On Windows choose More info, then Run anyway. On macOS, right-click the app and choose Open.",
-  ],
-] as const;
-
-function Faq() {
-  return (
-    <section id="faq" className="faq-section">
-      <div className="wrap faq-row">
-        <Reveal>
-          <p className="eyebrow">Questions</p>
-          <h2>Good to know.</h2>
-          <p className="section-lede">
-            Something else? Ask on{" "}
-            <a href={`${REPO}/discussions`} className="text-link">
-              GitHub Discussions
-            </a>
-            .
-          </p>
-        </Reveal>
-        <div className="faq">
-          {FAQ.map(([question, answer]) => (
-            <details key={question}>
-              <summary>{question}</summary>
-              <p>{answer}</p>
-            </details>
           ))}
         </div>
       </div>
-    </section>
-  );
-}
-
-function Maker() {
-  return (
-    <section className="maker">
-      <Reveal className="wrap">
-        <div className="maker-card">
-          <div className="maker-copy">
-            <p className="eyebrow">Made by</p>
-            <h2>Venukumar Mutyala</h2>
-            <p>
-              Butlr is designed and built by Venukumar Mutyala, on the open-source T3 Code
-              foundation. Follow along for what's next.
-            </p>
-          </div>
-          <div className="maker-links">
-            <a href="https://www.linkedin.com/in/venukumarmd" target="_blank" rel="noreferrer">
-              <strong>LinkedIn</strong>
-              <span>venukumarmd</span>
-            </a>
-            <a href="https://www.instagram.com/itsvenukumar" target="_blank" rel="noreferrer">
-              <strong>Instagram</strong>
-              <span>@itsvenukumar</span>
-            </a>
-            <a href={REPO} target="_blank" rel="noreferrer">
-              <strong>GitHub</strong>
-              <span>venukumaraitech/butlr</span>
-            </a>
-          </div>
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -713,19 +753,23 @@ export default function App() {
   return (
     <>
       <nav className="top">
-        <div className="wrap">
+        <div className="wrap nav-row">
           <a className="brand" href={BASE}>
-            <img src={`${BASE}logo.svg`} alt="" />
+            <img src={`${BASE}logo.svg`} alt="" width={28} height={28} />
             Butlr
           </a>
-          <div className="links">
+          <div className="nav-links">
             <a href="#agents">Agents</a>
             <a href="#features">Features</a>
-            <a href="#usage">Usage</a>
-            <a href="#board">Board</a>
+            <a href="#integrations">Integrations</a>
+            <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
-            <a href={REPO}>GitHub</a>
-            <a className="nav-cta" href="#download">
+          </div>
+          <div className="nav-actions">
+            <a className="btn outline small" href={REPO}>
+              GitHub
+            </a>
+            <a className="btn dark small" href="#download">
               Download
             </a>
           </div>
@@ -733,94 +777,33 @@ export default function App() {
       </nav>
       <main>
         <Hero os={os} />
+        <Strip />
         <Agents />
-        <Features />
-        <Deep
-          id="usage"
-          eyebrow="Usage dashboard"
-          color="blue"
-          title="Know exactly where your tokens go."
-          body="Cost, tokens and plan limits across every agent, model and project, by day. Spot the expensive thread before the bill does."
-          points={[
-            "Cost, tokens and limits in one place",
-            "Break down by agent, model and project",
-            "Read from your own machine, with your permission",
-          ]}
-          tint
-        >
-          <UsageMock />
-        </Deep>
-        <section id="board" className="board-section">
-          <div className="wrap">
-            <Reveal className="center">
-              <p className="eyebrow orange">Project boards</p>
-              <h2>Plan the work. Watch it move.</h2>
-              <p className="section-lede">
-                Every project gets its own Kanban board for your to-dos and your agents'. Start a
-                thread from a card, and the card moves on its own as the agent works.
-              </p>
-            </Reveal>
-            <Reveal className="board-stage">
-              <BoardMock />
-            </Reveal>
-            <Reveal className="board-points">
-              <div>
-                <strong>Drag and drop</strong>
-                <span>Ideas, To do, Doing, Review and Done, per project.</span>
-              </div>
-              <div>
-                <strong>Cards follow threads</strong>
-                <span>Working, needs you, settled: the board updates itself.</span>
-              </div>
-              <div>
-                <strong>Agents pitch in</strong>
-                <span>They add follow-up cards as they find them.</span>
-              </div>
-              <div>
-                <strong>BUTLR.md</strong>
-                <span>House rules every agent reads before it starts.</span>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-        <Deep
-          id="git"
-          eyebrow="Review and ship"
-          color="green"
-          title="From diff to merged, in one window."
-          body="Read every change an agent made, comment, commit and open a pull request. Butlr links pull requests to their threads and shows checks as they run."
-          points={[
-            "Side-by-side diffs with per-file review",
-            "Pull requests, checks and reviews at a glance",
-            "Worktrees keep parallel agents out of each other's way",
-          ]}
-          tint
-        >
-          <PullRequestMock />
-        </Deep>
-        <Voice />
-        <FreeAi />
         <Steps />
-        <Open />
-        <Downloads os={os} />
+        <Stats />
+        <Features />
+        <Integrations />
+        <Pricing />
         <Faq />
-        <Maker />
+        <Cta os={os} />
       </main>
-      <footer>
-        <div className="wrap footer-row">
-          <a className="brand" href={BASE}>
-            <img src={`${BASE}logo.svg`} alt="" />
-            Butlr
-          </a>
-          <div className="footer-links">
-            <a href={`${BASE}privacy/`}>Privacy</a>
-            <a href={`${BASE}terms/`}>Terms</a>
-            <a href={`${BASE}security/`}>Security</a>
-            <a href={`${REPO}/releases`}>Releases</a>
-            <a href={REPO}>GitHub</a>
-          </div>
-          <p>© 2026 Venukumar Mutyala · An unofficial fork of T3 Code (MIT)</p>
-        </div>
+      <footer className="wrap footer">
+        <span>© 2026 Venukumar Mutyala</span>
+        <span>
+          <a href={`${BASE}privacy/`}>Privacy</a> · <a href={`${BASE}terms/`}>Terms</a> ·{" "}
+          <a href={`${BASE}security/`}>Security</a> · <a href={`${REPO}/releases`}>Releases</a>
+        </span>
+        <span>
+          <a href="https://www.linkedin.com/in/venukumarmd" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>{" "}
+          ·{" "}
+          <a href="https://www.instagram.com/itsvenukumar" target="_blank" rel="noreferrer">
+            Instagram
+          </a>{" "}
+          · <a href={REPO}>GitHub</a>
+        </span>
+        <span>An unofficial fork of T3 Code (MIT)</span>
       </footer>
     </>
   );
