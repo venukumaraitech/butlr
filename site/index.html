@@ -18,11 +18,15 @@
       content="Free, open-source desktop app for Claude Code, Codex, Cursor, OpenCode and free NVIDIA models."
     />
     <meta property="og:url" content="https://venukumaraitech.github.io/butlr/" />
-    <meta property="og:image" content="https://venukumaraitech.github.io/butlr/icon-512x512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta
+      property="og:image"
+      content="https://venukumaraitech.github.io/butlr/img/app-light.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -34,6 +38,7 @@
         "description": "Free, open-source desktop app for AI coding agents: Claude Code, Codex, Cursor, OpenCode and free NVIDIA models.",
         "url": "https://venukumaraitech.github.io/butlr/",
         "downloadUrl": "https://github.com/venukumaraitech/butlr/releases/latest",
+        "image": "https://venukumaraitech.github.io/butlr/img/app-light.webp",
         "license": "https://opensource.org/licenses/MIT",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {
@@ -53,100 +58,213 @@
           <a href="#free-ai">Free AI</a>
           <a href="#faq">FAQ</a>
           <a href="https://github.com/venukumaraitech/butlr">GitHub</a>
+          <a class="nav-cta" href="#download">Download</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <div class="wrap hero">
-        <img class="logo" src="logo.svg" alt="Butlr bow-tie logo" width="112" height="112" />
-        <h1>Your coding agents, at your service.</h1>
-        <p class="lede">
-          Butlr is a free, open-source desktop app for AI coding agents. Run Claude Code, Codex,
-          Cursor, OpenCode and free NVIDIA models in one calm place.
-        </p>
-        <div class="actions">
-          <a
-            class="button"
-            id="download-primary"
-            href="https://github.com/venukumaraitech/butlr/releases/latest"
-            >Download Butlr</a
-          >
-          <a class="button secondary" href="https://github.com/venukumaraitech/butlr"
-            >View on GitHub</a
-          >
+      <div class="hero">
+        <div class="wrap">
+          <a class="pill" href="#free-ai">Free AI with NVIDIA, no subscription <b>New</b></a>
+          <img class="hero-logo" src="logo.svg" alt="Butlr bow-tie logo" width="92" height="92" />
+          <h1>
+            Your coding agents,
+            <span class="soft">at your service.</span>
+          </h1>
+          <p class="lede">
+            Butlr is a free, open-source desktop app for AI coding agents. Run Claude Code, Codex,
+            Cursor, OpenCode and free NVIDIA models in one calm place that knows your name.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              id="download-primary"
+              href="https://github.com/venukumaraitech/butlr/releases/latest"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" />
+              </svg>
+              <span id="download-label">Download Butlr</span>
+            </a>
+            <a class="button secondary" href="https://github.com/venukumaraitech/butlr"
+              >Star on GitHub</a
+            >
+          </div>
+          <p class="note">
+            <span>Free</span><span>Open source (MIT)</span><span>No analytics</span>
+          </p>
         </div>
-        <p class="note">Windows, macOS and Linux · MIT licensed · No analytics</p>
+
+        <div class="showcase">
+          <div class="theme-switch" role="group" aria-label="Preview theme">
+            <button type="button" data-theme="light" aria-pressed="true">Pure white</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Deep black</button>
+          </div>
+          <div class="window" id="window">
+            <div class="window-bar"><i></i><i></i><i></i><span class="title">Butlr</span></div>
+            <img
+              id="app-shot"
+              src="img/app-light.webp"
+              srcset="img/app-light-1x.webp 1360w, img/app-light.webp 2720w"
+              sizes="(max-width: 1152px) 100vw, 1120px"
+              width="2720"
+              height="1640"
+              alt="Butlr greeting its owner by name above a new thread, with Claude Opus selected"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="agents wrap">
+        <p>Runs the coding agents you already use</p>
+        <ul class="mono">
+          <li>Claude Code</li>
+          <li>Codex</li>
+          <li>Cursor</li>
+          <li>OpenCode</li>
+          <li>Grok Build</li>
+          <li>Kiro</li>
+          <li>Pi</li>
+          <li>NVIDIA</li>
+        </ul>
       </div>
 
       <section id="features">
         <div class="wrap">
-          <h2>Everything your agents need, nothing they don't.</h2>
-          <div class="grid">
-            <div class="card">
-              <h3>Every agent in one app</h3>
-              <p>
-                Claude Code, Codex, Cursor, OpenCode, Grok Build, Kiro, Pi and more. Switch models
-                mid-thread.
-              </p>
+          <p class="eyebrow">Made for you</p>
+          <h2>A butler for your code, not another dashboard.</h2>
+          <p class="section-lede">
+            Butlr keeps every agent in one calm place and only speaks up when you are needed.
+          </p>
+
+          <div class="bento">
+            <div class="tile span-4">
+              <div>
+                <h3>It knows your name.</h3>
+                <p>Butlr greets you on every device and keeps things personal, never noisy.</p>
+              </div>
+              <div class="mock">
+                <div class="greet"><img src="logo.svg" alt="" />Good evening, Venu.</div>
+                <div class="composer">What can I take care of in my-app?</div>
+              </div>
             </div>
-            <div class="card">
-              <h3>Free to start</h3>
-              <p>
-                No subscription? Paste your own free NVIDIA key and start coding with NVIDIA's
-                models.
-              </p>
+
+            <div class="tile span-2">
+              <div>
+                <h3>It speaks when it matters.</h3>
+                <p>A soft voice for a question, an approval, or work that is done. Never code.</p>
+              </div>
+              <div class="mock">
+                <div class="bubble">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+                  </svg>
+                  Venu, quick question: should I use Postgres or SQLite?
+                </div>
+                <div class="wave" aria-hidden="true">
+                  <i style="height: 30%"></i><i style="height: 60%"></i><i style="height: 90%"></i
+                  ><i style="height: 55%"></i><i style="height: 75%"></i><i style="height: 40%"></i
+                  ><i style="height: 85%"></i><i style="height: 50%"></i><i style="height: 65%"></i
+                  ><i style="height: 35%"></i><i style="height: 70%"></i><i style="height: 45%"></i>
+                </div>
+              </div>
             </div>
-            <div class="card">
-              <h3>Private by design</h3>
-              <p>No analytics, no account. Your code, prompts and keys stay on your computer.</p>
+
+            <div class="tile span-2" id="free-ai">
+              <div>
+                <h3>Free AI, no subscription.</h3>
+                <p>
+                  Paste your own free NVIDIA key. Butlr fetches everything else in the background.
+                </p>
+              </div>
+              <div class="mock">
+                <div class="field">
+                  <span class="mono">nvapi-••••••••</span><span class="ok">Ready ✓</span>
+                </div>
+                <div class="field">
+                  <span>Nemotron · Kimi · GLM</span><span class="ok">Free</span>
+                </div>
+              </div>
             </div>
-            <div class="card">
-              <h3>Git built in</h3>
-              <p>
-                Each thread can work in its own worktree. Review the diff, commit, push and open a
-                pull request.
-              </p>
+
+            <div class="tile span-2">
+              <div>
+                <h3>Every agent, one app.</h3>
+                <p>Switch models mid-thread or hand a task to another agent.</p>
+              </div>
+              <div class="mock chips">
+                <span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenCode</span
+                ><span>Grok Build</span><span>Kiro</span>
+              </div>
             </div>
-            <div class="card">
-              <h3>Made for you</h3>
-              <p>
-                Butlr greets you by name, keeps a calm black-and-white look and stays out of your
-                way.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Updates itself</h3>
-              <p>New versions arrive in the app, free, straight from GitHub releases.</p>
+
+            <div class="tile span-2">
+              <div>
+                <h3>Git, built in.</h3>
+                <p>Worktrees per thread. Review the diff, commit, push and open a pull request.</p>
+              </div>
+              <pre
+                class="mock diff mono"
+              ><span class="del">- if (user) login()</span><span class="add">+ if (user?.verified) login()</span><span class="add">+ trackSession(user)</span></pre>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="free-ai">
+      <section class="band">
         <div class="wrap">
-          <h2>Free AI with NVIDIA</h2>
-          <div class="grid">
-            <div class="card">
-              <h3>1. Get a free key</h3>
+          <p class="eyebrow" style="color: #a1a1aa">Private by design</p>
+          <h2>Your code stays yours.</h2>
+          <p class="section-lede">
+            No analytics, no account, no middleman. Butlr talks to the agents on your machine, and
+            they talk to the AI provider you chose.
+          </p>
+          <div class="stats">
+            <div><strong>0</strong><span>trackers or analytics</span></div>
+            <div><strong>MIT</strong><span>open source, free forever</span></div>
+            <div><strong>Auto</strong><span>free updates from GitHub</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Get started</p>
+          <h2>Ready in a minute.</h2>
+          <div class="steps">
+            <div class="step">
+              <span class="num">1</span>
+              <h3>Install Butlr</h3>
+              <p>Download for Windows, macOS or Linux. It updates itself from then on.</p>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <h3>Make it yours</h3>
               <p>
-                Sign up at
-                <a href="https://build.nvidia.com/settings/api-keys">build.nvidia.com</a>. Keys
-                start with <code>nvapi-</code>.
+                Tell Butlr your name, pick pure white or deep black, and choose if it should speak.
               </p>
             </div>
-            <div class="card">
-              <h3>2. Paste it in Butlr</h3>
-              <p>
-                Butlr fetches its AI engine in the background while you set up. Nothing else to
-                install.
-              </p>
-            </div>
-            <div class="card">
-              <h3>3. Pick a model</h3>
-              <p>
-                Nemotron, Kimi, GLM and more. Free keys are rate limited by NVIDIA, per account.
-              </p>
+            <div class="step">
+              <span class="num">3</span>
+              <h3>Pick your AI</h3>
+              <p>Use Claude Code or Codex from your subscription, or a free NVIDIA key.</p>
             </div>
           </div>
         </div>
@@ -154,25 +272,33 @@
 
       <section id="download">
         <div class="wrap">
-          <h2>Download</h2>
+          <p class="eyebrow">Download</p>
+          <h2>Free for every desktop.</h2>
           <div class="downloads">
-            <a href="https://github.com/venukumaraitech/butlr/releases/latest" data-asset="-x64.exe"
-              ><strong>Windows</strong><span>Windows 10 and 11, 64-bit</span></a
+            <a
+              href="https://github.com/venukumaraitech/butlr/releases/latest"
+              data-asset="-x64.exe"
+              data-os="windows"
+              ><strong>Windows</strong><span>Windows 10 and 11, 64-bit</span
+              ><em>Download .exe →</em></a
             >
             <a
               href="https://github.com/venukumaraitech/butlr/releases/latest"
               data-asset="-arm64.dmg"
-              ><strong>macOS</strong><span>Apple Silicon</span></a
+              data-os="mac"
+              ><strong>macOS</strong><span>Apple Silicon</span><em>Download .dmg →</em></a
             >
             <a
               href="https://github.com/venukumaraitech/butlr/releases/latest"
               data-asset=".AppImage"
-              ><strong>Linux</strong><span>AppImage</span></a
+              data-os="linux"
+              ><strong>Linux</strong><span>AppImage, any distribution</span><em>Download →</em></a
             >
             <a
               href="https://github.com/venukumaraitech/butlr/releases/latest"
               data-asset="-amd64.deb"
-              ><strong>Debian and Ubuntu</strong><span>.deb package</span></a
+              ><strong>Debian and Ubuntu</strong><span>.deb package</span
+              ><em>Download .deb →</em></a
             >
           </div>
           <p class="note" id="version-note">Downloads come from the project's GitHub releases.</p>
@@ -181,35 +307,58 @@
 
       <section id="faq">
         <div class="wrap">
-          <h2>Questions</h2>
-          <details>
-            <summary>Is Butlr really free?</summary>
-            <p>
-              Yes. Butlr is free and MIT licensed. Paid agents such as Claude Code use your own
-              subscription; Free AI with NVIDIA uses your own free NVIDIA key.
-            </p>
-          </details>
-          <details>
-            <summary>Does Butlr see my code or prompts?</summary>
-            <p>
-              No. Butlr runs on your computer and talks to your agent directly. It collects no
-              analytics.
-            </p>
-          </details>
-          <details>
-            <summary>Is it an alternative to Claude Desktop, the Codex app or Cursor?</summary>
-            <p>
-              Butlr is one app where you run all of those agents side by side, with the same
-              threads, diffs and Git tools.
-            </p>
-          </details>
-          <details>
-            <summary>Why does Windows or macOS warn me when I open it?</summary>
-            <p>
-              Builds are not code-signed yet. On Windows choose More info, then Run anyway. On
-              macOS, right-click the app and choose Open.
-            </p>
-          </details>
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know.</h2>
+          <div class="faq">
+            <details>
+              <summary>Is Butlr really free?</summary>
+              <p>
+                Yes. Butlr is free and MIT licensed. Paid agents such as Claude Code use your own
+                subscription; Free AI with NVIDIA uses your own free NVIDIA key, which NVIDIA rate
+                limits per account.
+              </p>
+            </details>
+            <details>
+              <summary>Does Butlr see my code or prompts?</summary>
+              <p>
+                No. Butlr runs on your computer and talks to your agent directly. It collects no
+                analytics.
+              </p>
+            </details>
+            <details>
+              <summary>Is it an alternative to Claude Desktop, the Codex app or Cursor?</summary>
+              <p>
+                Butlr is one app where you run all of those agents side by side, with the same
+                threads, diffs and Git tools.
+              </p>
+            </details>
+            <details>
+              <summary>Is there a phone app?</summary>
+              <p>
+                Not yet. Butlr is a desktop app, and you can open it in a browser on another
+                computer over your network or Tailscale.
+              </p>
+            </details>
+            <details>
+              <summary>Why does Windows or macOS warn me when I open it?</summary>
+              <p>
+                Builds are not code-signed yet. On Windows choose More info, then Run anyway. On
+                macOS, right-click the app and choose Open.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="wrap">
+          <h2>Let Butlr take care of it.</h2>
+          <div class="actions">
+            <a class="button" href="#download">Download Butlr</a>
+            <a class="button secondary" href="https://github.com/venukumaraitech/butlr"
+              >View on GitHub</a
+            >
+          </div>
         </div>
       </section>
     </main>
@@ -225,6 +374,40 @@
     </footer>
 
     <script>
+      // Preview switch: the same screen in both looks.
+      const shot = document.getElementById("app-shot");
+      const frame = document.getElementById("window");
+      for (const button of document.querySelectorAll("[data-theme]")) {
+        button.addEventListener("click", () => {
+          const theme = button.dataset.theme;
+          shot.src = `img/app-${theme}.webp`;
+          shot.srcset = `img/app-${theme}-1x.webp 1360w, img/app-${theme}.webp 2720w`;
+          frame.classList.toggle("dark", theme === "dark");
+          for (const other of document.querySelectorAll("[data-theme]")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+        });
+      }
+
+      // The visitor's system, so the main button downloads the right file.
+      const platform = (
+        navigator.userAgentData?.platform ||
+        navigator.platform ||
+        ""
+      ).toLowerCase();
+      const os = platform.includes("win")
+        ? "windows"
+        : platform.includes("mac")
+          ? "mac"
+          : platform.includes("linux")
+            ? "linux"
+            : null;
+      const names = { windows: "Windows", mac: "macOS", linux: "Linux" };
+      if (os) {
+        document.getElementById("download-label").textContent = `Download for ${names[os]}`;
+        document.querySelector(`[data-os="${os}"]`)?.classList.add("detected");
+      }
+
       // Point each download straight at its file in the latest release; the release page stays the fallback.
       fetch("https://api.github.com/repos/venukumaraitech/butlr/releases/latest")
         .then((response) => (response.ok ? response.json() : null))
@@ -234,10 +417,10 @@
             const asset = release.assets.find((item) => item.name.endsWith(link.dataset.asset));
             if (asset) link.href = asset.browser_download_url;
           }
+          const primary = os && document.querySelector(`[data-os="${os}"]`);
+          if (primary) document.getElementById("download-primary").href = primary.href;
           document.getElementById("version-note").textContent =
-            "Latest version: " +
-            release.tag_name +
-            ". Downloads come from the project's GitHub releases.";
+            `Latest version ${release.tag_name}. Downloads come from the project's GitHub releases.`;
         })
         .catch(() => {});
     </script>
