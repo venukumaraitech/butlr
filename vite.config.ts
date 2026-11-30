@@ -214,6 +214,8 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: [
+      // The marketing site is a standalone React app with its own toolchain (site/package.json).
+      "site/**",
       ".repos",
       ".repos/**",
       "infra/task-cache/vendor/**",
