@@ -21,3 +21,8 @@ export const butlrBoardUpdate = createEnvironmentRpcCommand(connectionAtomRuntim
   label: "butlr:board:update",
   tag: BUTLR_WS_METHODS.boardUpdate,
 });
+
+export const butlrCreateButlrMd = createEnvironmentRpcCommand(connectionAtomRuntime, {
+  label: "butlr:create-butlr-md",
+  tag: BUTLR_WS_METHODS.createButlrMd,
+});

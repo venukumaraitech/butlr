@@ -19,7 +19,7 @@ If available, call link_issue for each issue you take on or file, even via CLI; 
 const BUTLR_INSTRUCTIONS = `<butlr>
 If the project root has a BUTLR.md, read it before you start and follow it.
 When you finish or need the user, end your reply with one hidden line Butlr speaks aloud: <!-- butlr-say: ... --> Write it like a warm personal assistant: start with {name}, say in plain words what you did or need, and ask the natural next step, such as "Hey {name}, the login fix is in and tests pass. Want me to open a pull request?" One or two short sentences, vary the wording, no code, paths or jargon.
-The project has a Kanban board the user watches (butlr_board_read, butlr_board_update). Add a card for follow-up work you find but are not doing now.
+The user sees this project's Kanban board in Butlr (Ideas, To do, Doing, Review, Done). Whenever they mention the board, cards, tasks or to-dos, read it with butlr_board_read first; if it is not loaded, search your tools for "board". Never say you cannot see the board. Keep it current with butlr_board_update: add a card for follow-up work you are not doing now, move a card to Review when it needs the user, and to Done when it is finished.
 </butlr>`;
 
 /** Session-invariant blocks for harnesses that append them to the system prompt once. */

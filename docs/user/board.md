@@ -5,8 +5,8 @@ Every project has its own Kanban board for your to-dos and your agents'. Open it
 ## Using it
 
 - **Add a card** at the bottom of any column: Ideas, To do, Doing, Review, Done.
-- **Drag cards** between columns or within one to reorder. You can also use a card's menu: **Move to**, **Edit** (or double-click), **Remove**.
-- **Start a thread** from a card: Butlr opens a new thread in that project with the card's title and notes as the prompt, links the two and moves the card to Doing.
+- **Click a card** to open its thread. A card without one starts a new thread in that project, with the card's title and notes ready to send, and links the two.
+- **Drag cards** between columns or within one to reorder. A card's **…** menu also has **Move to**, **Edit** and **Remove**.
 
 ## Cards follow their threads
 
@@ -18,4 +18,6 @@ Agents can read the board and add cards for follow-up work they notice, marked *
 
 ## BUTLR.md
 
-Butlr tells every agent to read a `BUTLR.md` at the project's root before it starts, whichever provider runs it. Use it for how you like to work: how to run tests, what never to do without asking, how to talk to you. If the project has none, the board shows **Add BUTLR.md**, which creates a starting template you can edit.
+Butlr tells every agent to read a `BUTLR.md` at the project's root before it starts, whichever provider runs it. Use it for how you like to work: how to run tests, what never to do without asking, how to talk to you. To start from a template, choose **Add BUTLR.md to …** in the command palette, or **Add BUTLR.md** on the board. An existing `BUTLR.md` is never replaced.
+
+Ask an agent about "the board" and it reads the board first.

@@ -33,6 +33,7 @@ const RPC_AGGREGATES = {
   [BUTLR_WS_METHODS.spokenLine]: "butlr",
   [BUTLR_WS_METHODS.boardSubscribe]: "butlr",
   [BUTLR_WS_METHODS.boardUpdate]: "butlr",
+  [BUTLR_WS_METHODS.createButlrMd]: "butlr",
   [ORCHESTRATION_V2_WS_METHODS.getThreadTitles]: "orchestration",
   [ORCHESTRATION_V2_WS_METHODS.getThreadLinkMetadata]: "orchestration",
   [ORCHESTRATION_V2_WS_METHODS.getWorktreeThreadIds]: "orchestration",

@@ -87,6 +87,7 @@ import {
   UserPlusIcon,
   WorkflowIcon,
   SquareKanbanIcon,
+  FileTextIcon,
 } from "lucide-react";
 import { openThreadFind } from "./chat/threadFindStore";
 import { dispatchPreviewAction } from "./preview/previewActionBus";
@@ -302,6 +303,7 @@ import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
 import { threadRecentUse } from "@butlr/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
+import { useCreateButlrMd } from "../butlr/useCreateButlrMd";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
 const ADD_PROJECT_ENTRY_GROUP = "add-project";
@@ -839,6 +841,7 @@ function OpenCommandPaletteDialog(props: {
     currentProjectId,
   );
   const currentProjectCwd = currentProject?.workspaceRoot ?? null;
+  const createButlrMd = useCreateButlrMd();
   const currentThreadActionItems = useCommandPaletteThreadActions({
     threadRef: activeThread ? scopeThreadRef(activeThread.environmentId, activeThread.id) : null,
     projectCwd: currentProjectCwd,
@@ -1823,12 +1826,32 @@ function OpenCommandPaletteDialog(props: {
     kind: "action",
     value: "action:board",
     searchTerms: ["board", "kanban", "todo", "to-do", "tasks", "cards"],
-    title: gt("Open board"),
+    title: currentProject
+      ? gt("Open the {project} board", { project: currentProject.title })
+      : gt("Open board"),
     icon: <SquareKanbanIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
-      await navigate({ to: "/board", search: {} });
+      await navigate({
+        to: "/board",
+        search: currentProject
+          ? { env: currentProject.environmentId, project: currentProject.id }
+          : {},
+      });
     },
   });
+
+  if (currentProject) {
+    actionItems.push({
+      kind: "action",
+      value: "action:add-butlr-md",
+      searchTerms: ["butlr.md", "butlr md", "agents.md", "instructions", "rules", "house rules"],
+      title: gt("Add BUTLR.md to {project}", { project: currentProject.title }),
+      icon: <FileTextIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await createButlrMd(currentProject.environmentId, currentProject.workspaceRoot);
+      },
+    });
+  }
 
   actionItems.push({
     kind: "action",

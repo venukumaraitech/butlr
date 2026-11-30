@@ -7,7 +7,14 @@ import {
   type ProjectId,
 } from "@butlr/contracts";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { BotIcon, EllipsisIcon, FileTextIcon, PlayIcon, PlusIcon } from "lucide-react";
+import {
+  BotIcon,
+  EllipsisIcon,
+  FileTextIcon,
+  MessageSquareIcon,
+  PlayIcon,
+  PlusIcon,
+} from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type DragEvent } from "react";
 
@@ -47,7 +54,7 @@ import { butlrBoardLive, butlrBoardUpdate } from "../state";
 import type { BoardThreadState } from "@butlr/shared/butlrBoard";
 
 import { boardColumns, dropIndex, type BoardCardView } from "./board.logic";
-import { BUTLR_MD_TEMPLATE } from "./butlrMdTemplate";
+import { useCreateButlrMd } from "../useCreateButlrMd";
 
 export interface BoardSearch {
   readonly env?: string;
@@ -142,32 +149,20 @@ function ButlrMdButton(props: {
   readonly environmentId: EnvironmentId;
   readonly workspaceRoot: string;
 }) {
-  const gt = useGT();
   const target = {
     environmentId: props.environmentId,
     input: { cwd: props.workspaceRoot, relativePath: "BUTLR.md" },
   };
   const existing = useEnvironmentQuery(projectEnvironment.readFile(target), useMessages());
-  const writeFile = useAtomCommand(projectEnvironment.writeFile, "create BUTLR.md");
-  // Only offer it once the read has said the file is missing, so a slow read never overwrites one.
+  const createButlrMd = useCreateButlrMd();
+  // Offered once the read says the file is missing; the server never overwrites one anyway.
   if (existing.data !== null || existing.error === null) return null;
   return (
     <Button
       size="sm"
       variant="outline"
       onClick={async () => {
-        const result = await writeFile({
-          environmentId: props.environmentId,
-          input: { ...target.input, contents: BUTLR_MD_TEMPLATE },
-        });
-        if (result._tag === "Success") {
-          existing.refresh();
-          toastManager.add({
-            type: "success",
-            title: gt("Added BUTLR.md"),
-            description: gt("Your agents read it before every task. Make it yours."),
-          });
-        }
+        if (await createButlrMd(props.environmentId, props.workspaceRoot)) existing.refresh();
       }}
     >
       <FileTextIcon aria-hidden />
@@ -216,10 +211,8 @@ function ProjectBoard(props: {
       prompt,
     });
     if (created === null) return;
+    // The card moves to Doing on its own once the thread starts working.
     await change({ type: "link", cardId: card.id, threadId: created.threadId });
-    if (card.column === "ideas" || card.column === "todo") {
-      await change({ type: "move", cardId: card.id, column: "doing" });
-    }
   };
 
   const drop = (column: ButlrBoardColumn, beforeId: string | null) => (event: DragEvent) => {
@@ -306,8 +299,17 @@ function BoardCard(props: {
   readonly onStart: () => void;
 }) {
   const gt = useGT();
+  const navigate = useNavigate();
   const { card, thread } = props.view;
   const [editing, setEditing] = useState(false);
+  const open = () => {
+    if (card.threadId === null) props.onStart();
+    else
+      void navigate({
+        to: "/$environmentId/$threadId",
+        params: { environmentId: props.environmentId, threadId: card.threadId },
+      });
+  };
   const threadLabel = {
     working: gt("Working", { $context: "thread state on a board card" }),
     "needs-you": gt("Needs you", { $context: "thread state on a board card" }),
@@ -340,73 +342,96 @@ function BoardCard(props: {
         event.stopPropagation();
         props.onDrop(event);
       }}
-      onDoubleClick={() => setEditing(true)}
+      onClick={open}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={
+        card.threadId === null
+          ? gt("Start a thread for {title}", { title: card.title })
+          : gt("Open the thread for {title}", { title: card.title })
+      }
       className={cn(
-        "group cursor-grab rounded-xl border bg-card p-3 shadow-xs/5 active:cursor-grabbing",
+        "group cursor-pointer rounded-xl border bg-card p-3 shadow-xs/5 outline-none transition-colors hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:cursor-grabbing",
         props.dragging && "opacity-40",
       )}
     >
       <div className="flex items-start gap-2">
         <p className="min-w-0 flex-1 text-sm leading-snug">{card.title}</p>
-        <Menu>
-          <MenuTrigger
-            render={<Button size="icon-xs" variant="ghost-muted" aria-label={gt("Card actions")} />}
-          >
-            <EllipsisIcon aria-hidden />
-          </MenuTrigger>
-          <MenuPopup align="end">
-            {card.threadId === null ? (
-              <MenuItem onClick={props.onStart}>
-                <T>Start a thread</T>
-              </MenuItem>
-            ) : (
-              <MenuItem
-                render={
-                  <Link
-                    to="/$environmentId/$threadId"
-                    params={{ environmentId: props.environmentId, threadId: card.threadId }}
-                  />
-                }
-              >
-                <T>Open thread</T>
-              </MenuItem>
-            )}
-            <MenuSub>
-              <MenuSubTrigger>
-                <T>Move to</T>
-              </MenuSubTrigger>
-              <MenuSubPopup>
-                {BUTLR_BOARD_COLUMNS.filter((column) => column !== card.column).map((column) => (
-                  <MenuItem
-                    key={column}
-                    onClick={() => void props.onChange({ type: "move", cardId: card.id, column })}
-                  >
-                    {props.labels[column]}
-                  </MenuItem>
-                ))}
-              </MenuSubPopup>
-            </MenuSub>
-            <MenuItem onClick={() => setEditing(true)}>
-              <T>Edit</T>
-            </MenuItem>
-            {card.threadId !== null ? (
-              <MenuItem
-                onClick={() =>
-                  void props.onChange({ type: "link", cardId: card.id, threadId: null })
-                }
-              >
-                <T>Unlink thread</T>
-              </MenuItem>
-            ) : null}
-            <MenuSeparator />
-            <MenuItem
-              variant="destructive"
-              onClick={() => void props.onChange({ type: "remove", cardId: card.id })}
+        {/* The menu lives inside the card; its clicks must not open the thread too. */}
+        <span
+          className="contents"
+          onClick={(event) => event.stopPropagation()}
+          onKeyDown={(event) => event.stopPropagation()}
+        >
+          <Menu>
+            <MenuTrigger
+              render={
+                <Button size="icon-xs" variant="ghost-muted" aria-label={gt("Card actions")} />
+              }
             >
-              <T>Remove</T>
-            </MenuItem>
-          </MenuPopup>
-        </Menu>
+              <EllipsisIcon aria-hidden />
+            </MenuTrigger>
+            <MenuPopup align="end">
+              {card.threadId === null ? (
+                <MenuItem onClick={props.onStart}>
+                  <T>Start a thread</T>
+                </MenuItem>
+              ) : (
+                <MenuItem
+                  render={
+                    <Link
+                      to="/$environmentId/$threadId"
+                      params={{ environmentId: props.environmentId, threadId: card.threadId }}
+                    />
+                  }
+                >
+                  <T>Open thread</T>
+                </MenuItem>
+              )}
+              <MenuSub>
+                <MenuSubTrigger>
+                  <T>Move to</T>
+                </MenuSubTrigger>
+                <MenuSubPopup>
+                  {BUTLR_BOARD_COLUMNS.filter((column) => column !== card.column).map((column) => (
+                    <MenuItem
+                      key={column}
+                      onClick={() => void props.onChange({ type: "move", cardId: card.id, column })}
+                    >
+                      {props.labels[column]}
+                    </MenuItem>
+                  ))}
+                </MenuSubPopup>
+              </MenuSub>
+              <MenuItem onClick={() => setEditing(true)}>
+                <T>Edit</T>
+              </MenuItem>
+              {card.threadId !== null ? (
+                <MenuItem
+                  onClick={() =>
+                    void props.onChange({ type: "link", cardId: card.id, threadId: null })
+                  }
+                >
+                  <T>Unlink thread</T>
+                </MenuItem>
+              ) : null}
+              <MenuSeparator />
+              <MenuItem
+                variant="destructive"
+                onClick={() => void props.onChange({ type: "remove", cardId: card.id })}
+              >
+                <T>Remove</T>
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
+        </span>
       </div>
       {card.notes ? (
         <p className="mt-1 line-clamp-3 text-muted-foreground text-xs leading-relaxed">
@@ -428,17 +453,19 @@ function BoardCard(props: {
           ) : null}
         </div>
       ) : null}
-      {card.threadId === null && card.column !== "done" ? (
-        <Button
-          size="xs"
-          variant="ghost"
-          className="mt-2 -ms-1.5 hidden group-hover:inline-flex"
-          onClick={props.onStart}
-        >
-          <PlayIcon aria-hidden />
-          <T>Start a thread</T>
-        </Button>
-      ) : null}
+      <span className="mt-2 hidden items-center gap-1 text-muted-foreground text-xs group-hover:flex group-focus-visible:flex">
+        {card.threadId === null ? (
+          <>
+            <PlayIcon aria-hidden className="size-3" />
+            <T>Start a thread</T>
+          </>
+        ) : (
+          <>
+            <MessageSquareIcon aria-hidden className="size-3" />
+            <T>Open thread</T>
+          </>
+        )}
+      </span>
     </article>
   );
 }

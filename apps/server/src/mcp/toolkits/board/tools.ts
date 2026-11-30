@@ -32,7 +32,7 @@ export const BoardToolkit = Toolkit.make(
   Tool.make("butlr_board_read", {
     ...shared,
     description:
-      "Read the project's Kanban board: cards in ideas, todo, doing, review, done, each with its linked thread.",
+      "Read the project's Kanban board the user sees in Butlr: their tasks and to-dos as cards in ideas, todo, doing, review and done, each with its linked thread.",
     parameters: Schema.Struct({ projectId }),
   }).annotate(Tool.Readonly, true),
   Tool.make("butlr_board_update", {

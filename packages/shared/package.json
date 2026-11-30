@@ -47,6 +47,10 @@
       "types": "./src/butlrBoard.ts",
       "import": "./src/butlrBoard.ts"
     },
+    "./butlrMd": {
+      "types": "./src/butlrMd.ts",
+      "import": "./src/butlrMd.ts"
+    },
     "./butlrFeatures": {
       "types": "./src/butlrFeatures.ts",
       "import": "./src/butlrFeatures.ts"

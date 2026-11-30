@@ -13,6 +13,7 @@ export const BUTLR_WS_METHODS = {
   spokenLine: "butlr.spokenLine",
   boardSubscribe: "butlr.board.subscribe",
   boardUpdate: "butlr.board.update",
+  createButlrMd: "butlr.createButlrMd",
 } as const;
 
 export const ButlrSpokenLineInput = Schema.Struct({ threadId: ThreadId });
@@ -118,5 +119,18 @@ export const WsButlrBoardSubscribeRpc = Rpc.make(BUTLR_WS_METHODS.boardSubscribe
 export const WsButlrBoardUpdateRpc = Rpc.make(BUTLR_WS_METHODS.boardUpdate, {
   payload: ButlrBoardUpdateInput,
   success: ButlrBoard,
+  error: ButlrRpcError,
+});
+
+export const ButlrCreateButlrMdInput = Schema.Struct({ cwd: TrimmedNonEmptyString });
+export type ButlrCreateButlrMdInput = typeof ButlrCreateButlrMdInput.Type;
+
+/** `created` is false when the project already had a BUTLR.md, which is never overwritten. */
+export const ButlrCreateButlrMdResult = Schema.Struct({ created: Schema.Boolean });
+export type ButlrCreateButlrMdResult = typeof ButlrCreateButlrMdResult.Type;
+
+export const WsButlrCreateButlrMdRpc = Rpc.make(BUTLR_WS_METHODS.createButlrMd, {
+  payload: ButlrCreateButlrMdInput,
+  success: ButlrCreateButlrMdResult,
   error: ButlrRpcError,
 });

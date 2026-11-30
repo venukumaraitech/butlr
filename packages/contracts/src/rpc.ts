@@ -43,7 +43,12 @@ import {
 } from "./providerSetup.ts";
 import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";
-import { WsButlrBoardSubscribeRpc, WsButlrBoardUpdateRpc, WsButlrSpokenLineRpc } from "./butlr.ts";
+import {
+  WsButlrBoardSubscribeRpc,
+  WsButlrBoardUpdateRpc,
+  WsButlrCreateButlrMdRpc,
+  WsButlrSpokenLineRpc,
+} from "./butlr.ts";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
 import { IsoDateTime, NonNegativeInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
@@ -2509,6 +2514,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsButlrSpokenLineRpc,
   WsButlrBoardSubscribeRpc,
   WsButlrBoardUpdateRpc,
+  WsButlrCreateButlrMdRpc,
   WsIssuesListRpc,
   WsIssuesDetailRpc,
   WsIssuesCommentsRpc,

@@ -21,6 +21,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import { BUTLR_MD_TEMPLATE } from "@butlr/shared/butlrMd";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
@@ -2061,6 +2062,24 @@ export const layerWsRpc = (
           ),
         [BUTLR_WS_METHODS.boardSubscribe]: (input) =>
           butlrBoards ? butlrBoards.subscribe(input.projectId) : Stream.fail(boardsUnavailable),
+        [BUTLR_WS_METHODS.createButlrMd]: Effect.fn("Butlr.createButlrMd")(
+          function* (input) {
+            const path = yield* Path.Path;
+            const target = path.join(input.cwd, "BUTLR.md");
+            const [existing] = (yield* workspaceFileSystem.getMetadata({ paths: [target] }))
+              .entries;
+            if (existing) return { created: false };
+            yield* workspaceFileSystem.writeFile({
+              cwd: input.cwd,
+              relativePath: "BUTLR.md",
+              contents: BUTLR_MD_TEMPLATE,
+            });
+            return { created: true };
+          },
+          Effect.mapError(
+            (cause) => new ButlrRequestError({ message: "Could not create BUTLR.md.", cause }),
+          ),
+        ),
         [BUTLR_WS_METHODS.boardUpdate]: (input) =>
           butlrBoards
             ? butlrBoards.update(input.projectId, input.mutation)
