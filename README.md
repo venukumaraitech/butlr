@@ -24,7 +24,7 @@ Butlr is a desktop GUI for AI coding agents. It runs the agents on your own comp
 - **Private by design.** No analytics, no account. Your code, prompts and keys stay on your computer.
 - **Git built in.** Each thread can work in its own worktree and branch. Review the diff, then commit, push and open a pull request without leaving the app.
 - **Feels personal.** Butlr greets you by name, keeps a calm pure white or deep black look, and can tell you out loud when an agent has a question or is done.
-- **Desktop, web and phone.** One local server; reach it from your browser or phone over your network, Tailscale or Butlr Connect.
+- **Desktop and browser.** One local server; open it in the desktop app, or in a browser on another computer over your network or Tailscale.
 
 ## Download
 
@@ -70,7 +70,7 @@ Looking for an open-source alternative to Claude Desktop, the Codex app, Cursor 
 
 **Do I need to install anything else?** For the free NVIDIA option, no: Butlr downloads what it needs in the background. For Claude or Codex, install and sign in to their CLI once.
 
-**Can I use Butlr from my phone?** Yes. Connect the mobile app to the computer running Butlr.
+**Is there a phone app?** Not yet. Butlr is a desktop app; you can also open it in a browser on another computer over your network or Tailscale.
 
 ## Run from source
 

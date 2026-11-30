@@ -1007,6 +1007,8 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "mobile-app",
     title: msg("Mobile app"),
     to: "/settings/about",
+    // Butlr does not publish the phone app; the row is hidden while BUTLR_FEATURES.mobileApp is off.
+    cloudOnly: true,
     searchTerms: [msg("phone tablet iPhone iPad iOS Android App Store Google Play QR")],
   },
   {

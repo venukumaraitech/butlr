@@ -15,5 +15,5 @@ Butlr fetches the AI engine it runs these models with (about 130 MB, once) in th
 - **Your key, your limits.** Free NVIDIA keys are rate limited per account. If you see rate-limit errors, wait a minute or pick a smaller model.
 - **Where the key lives.** It is stored as a secret on the machine running Butlr and never shown again in Settings. Use **Change key** to replace it or **Remove** to delete the setup.
 - **The engine.** Butlr runs NVIDIA's models through [OpenCode](./providers-opencode.md), an open-source coding agent, using a copy Butlr manages for you. It does not change an OpenCode you installed yourself.
-- **Phone and other devices** use the NVIDIA models of the computer they connect to; set the key up there.
+- **Other computers** that open Butlr in a browser use the NVIDIA models of the computer running Butlr; set the key up there.
 - Models and availability are NVIDIA's and can change.
