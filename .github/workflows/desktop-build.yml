@@ -88,6 +88,15 @@ jobs:
         if: matrix.platform == 'win'
         run: cargo xwin build --locked --release --manifest-path native/resource-monitor/Cargo.toml --target ${{ matrix.rust_target }}
 
+      # The Apple Speech helper needs Xcode 26; Intel images install it but keep an older default.
+      - name: Use Xcode 26
+        if: matrix.platform == 'mac'
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$xcode" ]; then ls /Applications | grep -i xcode; echo "Xcode 26 is not installed on this runner"; exit 1; fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
       - name: Install Linux build libraries
         if: runner.os == 'Linux'
         run: |
