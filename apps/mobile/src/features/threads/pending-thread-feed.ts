@@ -3,7 +3,10 @@ import {
   type ThreadGuestMessage,
   type ThreadGuestShare,
 } from "@butlr/contracts";
-import { LIVE_ACTIVITY_ROW_ID, type ThreadFeedEntry } from "../../lib/threadActivity";
+import {
+  LIVE_ACTIVITY_ROW_ID,
+  type ThreadFeedEntry,
+} from "@butlr/client-runtime/work-log/thread-feed";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { threadHasCaughtUpTo } from "@butlr/client-runtime/state/threads";
 import { resolveUserMessageGrouping } from "@butlr/client-runtime/user-message";

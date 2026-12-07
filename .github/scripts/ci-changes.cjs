@@ -26,9 +26,22 @@ const EXTRA_OWNERS = [
   [/^apps\/desktop\/gnome-extension\//, ["@butlr/scripts"]],
   [/^native\/browser-secret\//, ["@butlr/desktop"]],
   [/^native\/kde-snap-shot\//, ["@butlr/desktop"]],
-  [/^native\/libghostty-vt\//, ["@butlr/web"]],
+  [/^native\/libghostty-vt\//, ["@butlr/web", "@butlr/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
   [/^docs\/user\/butlr-connect-troubleshooting\.md$/, ["butlr"]],
+  // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
+  [/^apps\/mobile\/gt\.config\.json$/, ["@butlr/mobile-nitro"]],
+  [/^apps\/mobile\/src\/i18n\/translations\//, ["@butlr/mobile-nitro"]],
+  [/^apps\/mobile\/assets\//, ["@butlr/mobile-nitro"]],
+  [
+    /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
+    ["@butlr/mobile-nitro"],
+  ],
+  [/^apps\/mobile\/modules\/(butlr-highlights|butlr-terminal)\//, ["@butlr/mobile-nitro"]],
+  [
+    /^apps\/mobile\/modules\/butlr-preview-tunnel\/ios\/T3SocksListener\.swift$/,
+    ["@butlr/mobile-nitro"],
+  ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 

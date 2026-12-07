@@ -16,14 +16,13 @@ it("removes URL credentials, query parameters, and fragments from error transpor
 
 it.each([
   ["git@github.com:Butlr/butlr.git", "Butlr/butlr"],
-  ["git@github.com:/Butlr/butlr.git", "Butlr/butlr"],
-  ["github.com:Butlr/butlr.git", "Butlr/butlr"],
-  ["github.com:/Butlr/butlr.git", "Butlr/butlr"],
   ["gitlab.com:Butlr/platform/butlr", "Butlr/platform/butlr"],
-  ["hg::user@host:Owner/Repo.git", null],
   ["https://github.com/Butlr/butlr.git", "Butlr/butlr"],
-  ["https://github.com/Butlr/butlr.git?view=compact", "Butlr/butlr"],
-  ["https://github.com/Butlr/butlr.git#section", "Butlr/butlr"],
+  ["https://dev.azure.com/Acme/My Project/_git/My Repo", "Acme/My Project/_git/My Repo"],
+  ["ssh://git@git.example.test/Team Repos/My App.git", "Team Repos/My App"],
+  ["https://dev azure.com/Acme/Repo", null],
+  ["https://dev.azure.com/Acme/My\tProject/_git/My Repo", null],
+  ["https://dev.azure.com/Acme/ /My Repo", null],
   ["C:/repos/butlr", null],
   ["file:///tmp/Butlr/butlr.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {

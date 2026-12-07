@@ -5,8 +5,9 @@ export const ja: Messages = {
     defaultTitle: "Butlr",
     defaultDescription: "Butlr。オープンソースのコーディングエージェント制御プレーン。",
     socialImageAlt:
-      "Butlr：オープンソースのコーディングエージェント制御プレーン。Claude Code、Codex、Cursor、OpenCode、Grok、Antigravity に対応。",
+      "Butlr：オープンソースのコーディングエージェント制御プレーン。Claude Code、Codex、OpenCode、Grok Build、Muse Code、Antigravity に対応。",
     homeLabel: "Butlr ホーム",
+    docs: "ドキュメント",
     download: "ダウンロード",
     starsLabel: "GitHub で Butlr にスターを付ける（{stars} スター）",
     githubStars: "GitHub スター {stars}",
@@ -23,7 +24,7 @@ export const ja: Messages = {
     description: "Butlr。オープンソースのコーディングエージェント制御プレーン。",
     heroTitle: ["オープンソースの", "コーディングエージェント", "制御プレーン。"],
     heroSub:
-      "Claude Code、Codex、Antigravity、OpenCode、Cursor、Grok をひとつの画面からオーケストレーション。サブスクリプションは手持ちのものをそのまま。まるごとフォークも自由です。",
+      "Claude Code、Codex、Antigravity、OpenCode、Grok Build、Muse Code をひとつの画面からオーケストレーション。サブスクリプションは手持ちのものをそのまま。まるごとフォークも自由です。",
     downloadForMac: "macOS 版をダウンロード",
     downloadForWindows: "Windows 版をダウンロード",
     downloadForLinux: "Linux 版をダウンロード",
@@ -39,7 +40,7 @@ export const ja: Messages = {
     readPost: "X で {handle} の投稿を読む",
     harnessTitle: "サブスクは持ち込みで",
     harnessBody:
-      "Butlr はトークンの上乗せ販売を行いません。すでにお持ちの認証情報で、Claude Code、Codex、Antigravity、OpenCode、Cursor、Grok をつなぐだけ。Butlr は制御プレーンのみを提供。プランは今のままで。",
+      "Butlr はトークンの上乗せ販売を行いません。すでにお持ちの認証情報で、Claude Code、Codex、Antigravity、OpenCode、Grok Build、Muse Code をつなぐだけ。Butlr は制御プレーンのみを提供。プランは今のままで。",
     googleSignIn: "Google でサインイン",
     harnessPoints: [
       "キーの再販なし。使用量の上限なし。",

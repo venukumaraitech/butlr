@@ -1,6 +1,6 @@
 import type { FilesystemEntryMetadata } from "@butlr/contracts";
 import { filePreviewDelimiter } from "@butlr/shared/delimitedPreview";
-import { joinPath, resolvePathLinkTarget } from "@butlr/shared/fileLinks";
+import { joinPath, resolveMarkdownLinkPath, resolvePathLinkTarget } from "@butlr/shared/fileLinks";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceVideoPreviewPath,
@@ -75,7 +75,7 @@ export function resolveMarkdownFileLinkPath(
   if (targetPath.startsWith("~/") || targetPath.startsWith("~\\")) {
     return resolveFileLinkPath(workspaceRoot, targetPath);
   }
-  return resolveWorkspaceFilePath(markdownDirectory, targetPath);
+  return resolveMarkdownLinkPath(targetPath, markdownDirectory);
 }
 
 export function resolveWorkspaceRelativeFilePath(

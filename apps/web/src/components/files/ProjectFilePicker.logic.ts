@@ -1,5 +1,5 @@
 import type { ProjectEntry } from "@butlr/contracts";
-import { normalizeSearchQuery } from "@butlr/shared/searchRanking";
+import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@butlr/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 
@@ -73,7 +73,7 @@ export function getProjectFilePickerMatches(
 
   const queryChars = Array.from(
     normalizeSearchQuery(rawQuery, {
-      trimLeadingPattern: /^[@./]+/,
+      trimLeadingPattern: PATH_QUERY_PREFIX_PATTERN,
     }).replaceAll(/\s/g, ""),
   );
   const matches: ProjectFilePickerMatch[] = [];
