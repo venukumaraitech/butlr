@@ -40,7 +40,30 @@ export default defineConfig({
   navigation: {
     sidebar: sidebarFromReadme(),
     actions: [{ href: "https://butlr.example.com/download", label: "Download" }],
+    // The footer lists GitHub as a text link, like butlr.example.com.
+    repo: false,
   },
+  // Mirrors the butlr.example.com footer in apps/marketing/src/layouts/Layout.astro.
+  footer: {
+    copyright: `© ${new Date().getFullYear()} Butlr · MIT licensed`,
+    links: [
+      { label: "GitHub", href: "https://github.com/venukumaraitech/butlr" },
+      { label: "Discord", href: "https://github.com/venukumaraitech/butlr/discussions" },
+      { label: "Download", href: "https://butlr.example.com/download" },
+      {
+        label: "iOS app",
+        href: "https://butlr.example.com/download/ios",
+      },
+      {
+        label: "Android app",
+        href: "https://butlr.example.com/download/android",
+      },
+      { label: "Terms", href: "https://butlr.example.com/terms-of-service" },
+      { label: "Privacy", href: "https://butlr.example.com/privacy-policy" },
+      { label: "Security", href: "https://butlr.example.com/security-policy" },
+    ],
+  },
+  ai: { openInChat: false },
   feedback: false,
   // apps/marketing serves the site-wide robots.txt.
   seo: { robots: false },

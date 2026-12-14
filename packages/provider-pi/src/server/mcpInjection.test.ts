@@ -3,6 +3,7 @@ import { EnvironmentId, ProviderInstanceId, ThreadId } from "@butlr/contracts";
 
 import {
   BUTLR_MCP_BEARER_ENV,
+  BUTLR_MCP_BROWSER_TOOLS_ENV,
   BUTLR_MCP_URL_ENV,
   BUTLR_PI_RUNTIME_MODE_ENV,
   BUTLR_PI_MCP_EXTENSION_PATH_ENV,
@@ -67,6 +68,15 @@ describe("pi Butlr MCP injection", () => {
     assert.notInclude(launch.args, "--no-extensions");
     assert.equal(launch.env[BUTLR_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
     assert.equal(launch.env[BUTLR_MCP_BEARER_ENV], "secret-pi-token");
+    for (const preview of [false, true]) {
+      const gated = buildPiRpcLaunch({
+        launchArgs: [],
+        environment: {},
+        extensionPath: "/tmp/extension.ts",
+        mcpSession: { ...mcpSession, capabilities: new Set(preview ? ["preview" as const] : []) },
+      });
+      assert.equal(gated.env[BUTLR_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
+    }
     assert.equal(launch.env[BUTLR_PI_RUNTIME_MODE_ENV], "approval-required");
     assert.equal(
       launch.env[BUTLR_PI_MCP_EXTENSION_PATH_ENV],
@@ -78,6 +88,7 @@ describe("pi Butlr MCP injection", () => {
       environment: {
         [BUTLR_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
         [BUTLR_MCP_BEARER_ENV]: "stale-token",
+        [BUTLR_MCP_BROWSER_TOOLS_ENV]: "1",
         [BUTLR_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
       },
       mcpSession: undefined,
@@ -92,6 +103,7 @@ describe("pi Butlr MCP injection", () => {
     ]);
     assert.isUndefined(permissionOnly.env[BUTLR_MCP_URL_ENV]);
     assert.isUndefined(permissionOnly.env[BUTLR_MCP_BEARER_ENV]);
+    assert.isUndefined(permissionOnly.env[BUTLR_MCP_BROWSER_TOOLS_ENV]);
     assert.equal(permissionOnly.env[BUTLR_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
     assert.equal(
       permissionOnly.env[BUTLR_PI_MCP_EXTENSION_PATH_ENV],

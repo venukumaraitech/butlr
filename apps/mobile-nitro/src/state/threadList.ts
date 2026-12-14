@@ -24,12 +24,9 @@ import {
   isEnvironmentShellPending,
   projectWorkspaceState,
 } from "@butlr/client-runtime/state/workspace";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  THREAD_SEARCH_QUERY_MAX_LENGTH,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@butlr/contracts";
 import { messageSearchTokens } from "@butlr/shared/paletteSearch";
+import { normalizeThreadSearchQuery } from "@butlr/shared/String";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -165,7 +162,7 @@ export function useThreadSearch(
   readonly isSettled: boolean;
   readonly failed: boolean;
 } {
-  const normalizedQuery = query.trim().slice(0, THREAD_SEARCH_QUERY_MAX_LENGTH).trim();
+  const normalizedQuery = normalizeThreadSearchQuery(query);
   const projectIdsByEnvironment = scope.projectIdsByEnvironment;
   // An environment with none of the scoped projects is never asked.
   const scopedEnvironmentCount =

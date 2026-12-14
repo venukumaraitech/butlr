@@ -18,19 +18,20 @@ See [Install Butlr](./install.md#command-line) for installation (`curl -fsSL htt
 
 ## Background service and updates
 
-| Command                             | Description                                                                                                                                         |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `butlr service`                     | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
-| `butlr update [version]`            | Update `butlr` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                 |
-| `butlr install` / `butlr uninstall` | Install or remove the `butlr` launcher and background service (keeps `~/.butlr/userdata`).                                                          |
+| Command                  | Description                                                                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `butlr service`          | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
+| `butlr update [version]` | Update `butlr` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                 |
+| `butlr install`          | Install this version as the `butlr` command. To install the background service, run `butlr service install`.                                        |
+| `butlr uninstall`        | Remove the launcher, background service, and downloaded versions (keeps `~/.butlr/userdata` and `service.env`).                                     |
 
 ## Threads, projects, and workflows
 
-| Command          | Description                                                                                                                                                                                                      |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `butlr thread`   | Script threads on the host (`start`, `send`, `show`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-butlr-thread). |
-| `butlr project`  | Manage projects on the host (e.g. `butlr project add <path> --track <folder>`).                                                                                                                                  |
-| `butlr workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                           |
+| Command          | Description                                                                                                                                                                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `butlr thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-butlr-thread). |
+| `butlr project`  | Manage projects on the host (e.g. `butlr project add <path> --track <folder>`).                                                                                                                                               |
+| `butlr workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                        |
 
 ## Environments, auth, themes, and policy
 
@@ -45,7 +46,7 @@ See [Install Butlr](./install.md#command-line) for installation (`curl -fsSL htt
 
 | Command               | Description                                                                                                |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `butlr doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`).                                       |
+| `butlr doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read. |
 | `butlr browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
 | `butlr trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |
 | `butlr triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Butlr triage playbook.                 |

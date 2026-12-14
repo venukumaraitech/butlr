@@ -51,6 +51,8 @@ It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, M
 | Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#butlr`               |
 | Debian, Ubuntu | `.deb` from [Releases](https://github.com/venukumaraitech/butlr/releases) |
 
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
 ### Command line
 
 This installs the `butlr` command. Run `butlr` to start the server and open the web app.

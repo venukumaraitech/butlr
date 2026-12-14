@@ -165,6 +165,7 @@ const BUTLR_CLI_COMMANDS: ReadonlyArray<string> = [
   "butlr thread start",
   "butlr thread send",
   "butlr thread show",
+  "butlr thread configure",
   "butlr feedback",
   "butlr feedback list",
   "butlr workflow",
@@ -222,7 +223,7 @@ export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `butlr-direct` for Butlr it keeps out of Code Mode.
-const BUTLR_PREFIX = /^(?:mcp__butlr(?:[-_]direct)?__|butlr(?:[-_]direct)?[.:/])/iu;
+const BUTLR_PREFIX = /^(?:mcp[-_]{1,2})?butlr(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
 /** The bare name of a registered Butlr tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

@@ -1,4 +1,3 @@
-// @effect-diagnostics globalTimers:off - Initial shortcut sync defers past cold launch.
 import { EnvironmentId, ThreadId } from "@butlr/contracts";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

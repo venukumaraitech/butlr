@@ -132,6 +132,17 @@ it.layer(NodeServices.layer)("butlr install", (it) => {
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
+      // install.sh can have written the script through a symlinked BUTLR_HOME.
+      yield* fs.makeDirectory(path.dirname(older));
+      yield* fs.writeFileString(older, "", { mode: 0o755 });
+      yield* fs.symlink(path.join(root, ".butlr"), alias);
+      yield* fs.writeFileString(
+        link,
+        posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/butlr")),
+      );
+      yield* provide(installCli());
+      assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
+
       // An empty spot is created exclusively: a file that appears first is kept.
       yield* fs.remove(link);
       const racing = installCli().pipe(
@@ -176,6 +187,17 @@ it.layer(NodeServices.layer)("butlr install", (it) => {
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
       // A PowerShell command for this window; the saved PATH is left to the user.
       assert.equal(windowsInstalled.pathCommand, `$env:Path += ';${path.join(root, "bin")}'`);
+      // A shim written through a junctioned Butlr home is still ours.
+      const olderExe = path.join(runtimeDir, "versions/0.0.1/butlr.exe");
+      yield* fs.writeFileString(olderExe, "");
+      const junction = path.join(root, "junction");
+      yield* fs.symlink(path.join(root, ".butlr"), junction);
+      yield* fs.writeFileString(
+        shim,
+        `@echo off\r\n"${path.join(junction, "runtime/versions/0.0.1/butlr.exe")}" %*`,
+      );
+      yield* windows(installCli());
+      assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
       const unrunnable = yield* windows(
         installCli().pipe(
           Effect.provideService(

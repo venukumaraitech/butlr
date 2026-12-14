@@ -8,6 +8,7 @@ import {
   PI_BUTLR_MCP_EXTENSION_FILENAME,
   PI_BUTLR_MCP_EXTENSION_SOURCE,
   BUTLR_MCP_BEARER_ENV,
+  BUTLR_MCP_BROWSER_TOOLS_ENV,
   BUTLR_MCP_URL_ENV,
   BUTLR_PI_RUNTIME_MODE_ENV,
   BUTLR_PI_MCP_EXTENSION_PATH_ENV,
@@ -300,6 +301,7 @@ export function buildPiRpcLaunch(input: {
   // MCP credentials belong to this Butlr session; discard inherited server/parent credentials.
   delete environment[BUTLR_MCP_URL_ENV];
   delete environment[BUTLR_MCP_BEARER_ENV];
+  delete environment[BUTLR_MCP_BROWSER_TOOLS_ENV];
   delete environment[BUTLR_PI_MCP_EXTENSION_PATH_ENV];
 
   return {
@@ -318,6 +320,8 @@ export function buildPiRpcLaunch(input: {
       ...(hasT3Mcp && input.mcpSession !== undefined
         ? {
             [BUTLR_MCP_URL_ENV]: input.mcpSession.endpoint,
+            [BUTLR_MCP_BROWSER_TOOLS_ENV]:
+              input.mcpSession.capabilities?.has("preview") === true ? "1" : "0",
             [BUTLR_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
               input.mcpSession.authorizationHeader,
             ),

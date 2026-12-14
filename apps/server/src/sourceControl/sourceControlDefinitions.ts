@@ -1,28 +1,4 @@
-import * as AzureDevOpsDriver from "@butlr/source-control-azure-devops/server/driver";
-import * as BitbucketDriver from "@butlr/source-control-bitbucket/server/driver";
-import * as CursorOriginDriver from "@butlr/source-control-cursor-origin/server/driver";
 import { builtInSourceControlDefinitions } from "@butlr/source-control-definitions/registry";
-import * as ForgejoDriver from "@butlr/source-control-forgejo/server/driver";
-import * as GitCafeDriver from "@butlr/source-control-gitcafe/server/driver";
-import * as GitHubDriver from "@butlr/source-control-github/server/driver";
-import * as GitLabDriver from "@butlr/source-control-gitlab/server/driver";
-import * as TanStackSourceDriver from "@butlr/source-control-tanstack-source/server/driver";
-
-/**
- * In the shared registry's order, which is the order hosts are listed and probed in. Feature
- * flags leave some out; see `builtInDrivers.ts`.
- */
-export const BUILT_IN_SOURCE_CONTROL_DRIVER_LIST = [
-  GitHubDriver.driver,
-  CursorOriginDriver.driver,
-  GitLabDriver.driver,
-  GitCafeDriver.driver,
-  TanStackSourceDriver.driver,
-  ForgejoDriver.driver,
-  BitbucketDriver.driver,
-  AzureDevOpsDriver.driver,
-];
-
 export const sourceControlDefinitions = builtInSourceControlDefinitions;
 
 /** A host CLI command that merges or closes a change request, such as `gh pr merge`. */

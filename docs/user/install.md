@@ -46,7 +46,7 @@ node apps/server/dist/bin.mjs
 
 ## Desktop app
 
-Download from [GitHub Releases](https://github.com/venukumaraitech/butlr/releases) or install via a package manager:
+Choose your installer on the [download page](https://butlr.example.com/download) or install via a package manager:
 
 | Platform                | Command                                                      |
 | ----------------------- | ------------------------------------------------------------ |
@@ -56,7 +56,11 @@ Download from [GitHub Releases](https://github.com/venukumaraitech/butlr/release
 | Arch Linux              | `yay -S butlr-bin` (or `yay -S butlr-nightly-bin`)           |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#butlr`  |
 
-- **Linux AppImage**: `chmod +x ./Butlr-*.AppImage && ./Butlr-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
+- **Ubuntu and Debian**: Install the `.deb` package. Butlr asks for your password when it installs an update.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Butlr-*.AppImage && ./Butlr-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
+- **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.butlr` to `environment.systemPackages` or `home.packages` (`butlr-desktop` launches the app; `butlr` is included). Update via Nix rather than the in-app updater.
 
 ### The `butlr` command
