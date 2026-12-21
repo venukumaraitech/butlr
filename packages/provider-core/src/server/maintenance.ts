@@ -27,6 +27,8 @@ export interface ProviderMaintenanceCapabilities {
   readonly compareVersions?: (current: string, latest: string) => number;
   /** Resolved executable path for advisories when no update command is proven. */
   readonly installPath?: string;
+  /** Names the installation the launched command runs, alike across Butlr servers and versions. */
+  readonly commandPath?: string;
   /** Displayed for manual updates; never executed by Butlr. */
   readonly manualCommand?: string;
   /** Updates a runtime Butlr installed itself, used when there is no `update` command. */

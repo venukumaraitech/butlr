@@ -1,6 +1,6 @@
 import { EnvironmentId, ThreadId } from "@butlr/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "./lib/composerContextReferences";
+import { formatInlineContextReference } from "@butlr/client-runtime/composer-editor/inline-context-references";
 import { threadContextRecord } from "@butlr/shared/composerContextReferences";
 
 import {

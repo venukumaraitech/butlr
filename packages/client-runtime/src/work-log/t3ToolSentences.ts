@@ -1991,4 +1991,38 @@ const BUTLR_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string
         )}`,
     },
   ],
+  [
+    "Write\nWriting\nWrote\nButlr feedback",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Writing Butlr feedback",
+            completed: "Wrote Butlr feedback",
+            failed: "Failed to write Butlr feedback",
+            declined: "Declined to write Butlr feedback",
+            stopped: "Stopped writing Butlr feedback",
+            other: "Writing Butlr feedback",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Search\nSearching\nSearched\nButlr",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Searching Butlr",
+            completed: "Searched Butlr",
+            failed: "Failed to search Butlr",
+            declined: "Declined to search Butlr",
+            stopped: "Stopped searching Butlr",
+            other: "Searching Butlr",
+          },
+        )}`,
+    },
+  ],
 ]);

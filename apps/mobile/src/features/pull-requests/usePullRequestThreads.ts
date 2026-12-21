@@ -2,7 +2,7 @@ import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { visibleLinkedThreads } from "@butlr/client-runtime/state/threads";
 import { AsyncResult } from "effect/reactivity";
-import { useGT, select } from "gt-react-native";
+import { useMessages, useGT, select } from "gt-react-native";
 import { settlePromise, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
 import {
@@ -48,7 +48,6 @@ import {
   pullRequestComposerContext,
   type PullRequestAgentTask,
 } from "@butlr/client-runtime/pull-request-agent-tasks";
-import { m } from "../../i18n/messages";
 
 type LinkedThread = PullRequestLinkedThreadsResult["threads"][number];
 
@@ -57,6 +56,7 @@ export function usePullRequestThreads(
   pr: PullRequestDetail | null,
   filePath?: string,
 ) {
+  const m = useMessages();
   const target = pullRequestTarget(params);
   const config = useEnvironmentServerConfig(target.environmentId);
   const supported = threadPullRequestLinkMode(config?.environment.capabilities) === "multiple";

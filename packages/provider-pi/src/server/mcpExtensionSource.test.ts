@@ -5,17 +5,17 @@ import * as NodeOS from "node:os";
 import * as NodeModule from "node:module";
 import * as NodeVM from "node:vm";
 import { assert, describe, it } from "@effect/vitest";
+import { butlrOrchestrationSections } from "@butlr/provider-core/server/orchestrationInstructions";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@butlr/provider-core/server/runtimeInstructions";
 
 import {
   PI_BUTLR_COMPACTION_EXTENSION_SOURCE,
   PI_BUTLR_COMPACTION_POINT_COMMAND,
   PI_BUTLR_COMPACTION_POINT_STATUS,
-  PI_BUTLR_MCP_EXTENSION_SOURCE,
   PI_BUTLR_PREPARED_COMPACTION_COMMAND,
   PI_BUTLR_SERVICE_TIER_COMMAND,
 } from "./mcpExtensionSource.ts";
-import { loadMcpBridge } from "./mcpBridge.testkit.ts";
+import { loadMcpBridge, mcpExtensionScript } from "./mcpBridge.testkit.ts";
 
 type RequestHook = (
   event: { payload: unknown },
@@ -61,13 +61,7 @@ async function loadHooks(
   },
 ) {
   const handlers = new Map<string, unknown>();
-  const source = NodeModule.stripTypeScriptTypes(
-    PI_BUTLR_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
-      "export default async function",
-      "async function",
-    ),
-  );
-  await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
+  await mcpExtensionScript.runInNewContext({
     process: {
       env: toolPolicy ? { BUTLR_PI_RUNTIME_MODE: toolPolicy.mode } : {},
       argv,
@@ -124,16 +118,21 @@ describe("Pi orchestration prompt section", () => {
     }
   });
 
-  it("sets the guidance section on Pi builds with prompt sections", async () => {
-    const bridge = await loadMcpBridge();
+  it("routes delegation according to the active Pi tools on each turn", async () => {
+    const bridge = await loadMcpBridge({ activatesOnRegistration: true });
     const sections: Record<string, string> = {};
-    const result = await bridge.handlers.get("before_agent_start")!(
-      { systemPrompt: "base", systemPromptOptions: { sections } },
-      { ui: { notify: assert.fail } },
-    );
-    assert.isUndefined(result);
-    assert.include(sections.butlr_orchestration, "orchestrator_capabilities");
+    const start = () =>
+      bridge.handlers.get("before_agent_start")!(
+        { systemPrompt: "base", systemPromptOptions: { sections } },
+        { ui: { notify: assert.fail } },
+      );
+    assert.isUndefined(await start());
+    assert.include(sections.butlr_orchestration, butlrOrchestrationSections(false)[0]!);
     assert.include(sections.butlr_orchestration, PULL_REQUEST_LINKING_INSTRUCTIONS);
+
+    bridge.restoreActiveTools([...bridge.getActiveTools(), "subagent"]);
+    await start();
+    assert.include(sections.butlr_orchestration, butlrOrchestrationSections(true)[0]!);
   });
 });
 
@@ -297,10 +296,20 @@ describe("Pi MCP tool exposure", () => {
       activatesOnRegistration: true,
     });
     const event = { systemPrompt: "" };
-    await bridge.handlers.get("session_start")!(event, discoveryContext);
-    assert.notInclude(bridge.getActiveTools(), "mcp__butlr__delegate_task");
     const gatewayContext = { model: { api: "openai-completions" }, ui: { notify: assert.fail } };
+    await bridge.handlers.get("session_start")!(event, gatewayContext);
+    await bridge.handlers.get("model_select")!(event, discoveryContext);
+    await bridge.handlers.get("before_agent_start")!(event, discoveryContext);
+    assert.notInclude(bridge.declaredTools(), "mcp__butlr__preview_snapshot");
+    assert.notInclude(bridge.getActiveTools(), "mcp__butlr__delegate_task");
+    const alias = "mcp__butlr__preview_snapshot";
+    assert.include(bridge.getActiveTools(), alias);
     await bridge.handlers.get("model_select")!(event, gatewayContext);
+    assert.notInclude(bridge.getActiveTools(), alias);
+    // Pi projects historical additions and removals through the current loadout.
+    assert.deepEqual(bridge.projectDeclarations([alias, "mcp__butlr__preview_snapshot"]), [
+      "mcp__butlr__preview_snapshot",
+    ]);
     bridge.restoreActiveTools(["read", "mcp__butlr__task_status"]);
     await bridge.handlers.get("session_tree")!(event, gatewayContext);
     assert.deepEqual(bridge.getActiveTools(), [
@@ -591,13 +600,7 @@ describe("Pi tool discovery permissions", () => {
     ) => Promise<{ block: true; reason: string } | undefined>;
     let toolCall: ToolCallHook | undefined;
     let searchPath = "builtin:tool-search";
-    const source = NodeModule.stripTypeScriptTypes(
-      PI_BUTLR_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
-        "export default async function",
-        "async function",
-      ),
-    );
-    await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
+    await mcpExtensionScript.runInNewContext({
       process: { env: { BUTLR_PI_RUNTIME_MODE: "approval-required" } },
       pi: {
         on: (name: string, handler: ToolCallHook) => {
@@ -667,13 +670,7 @@ describe("Pi tool discovery permissions", () => {
 async function loadRequestHook() {
   const handlers = new Map<string, RequestHook>();
   const commands = new Map<string, CommandHandler>();
-  const source = NodeModule.stripTypeScriptTypes(
-    PI_BUTLR_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
-      "export default async function",
-      "async function",
-    ),
-  );
-  await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
+  await mcpExtensionScript.runInNewContext({
     process: { env: {} },
     pi: {
       on: (name: string, handler: RequestHook) => handlers.set(name, handler),
@@ -730,13 +727,7 @@ describe("Pi background compaction", () => {
   const load = async (settings?: Record<string, unknown>) => {
     const handlers = new Map<string, Handler>();
     const commands = new Map<string, CommandHandler>();
-    const source = NodeModule.stripTypeScriptTypes(
-      PI_BUTLR_MCP_EXTENSION_SOURCE.replace(/^import .*;$/gm, "").replace(
-        "export default async function",
-        "async function",
-      ),
-    );
-    await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
+    await mcpExtensionScript.runInNewContext({
       process: { env: {} },
       Buffer,
       pi: {

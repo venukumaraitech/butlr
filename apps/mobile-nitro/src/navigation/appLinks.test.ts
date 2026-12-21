@@ -63,6 +63,14 @@ describe("parseAppLink", () => {
       kind: "settings",
       screen: { name: "NavigationTabs" },
     });
+    expect(parseAppLink("butlr://settings/navigation-tabs")).toEqual({
+      kind: "settings",
+      screen: { name: "NavigationTabs" },
+    });
+    expect(parseAppLink("butlr://settings/organization")).toEqual({
+      kind: "settings",
+      screen: { name: "General" },
+    });
     expect(parseAppLink("t3nitro://settings/diagnostics")).toEqual({
       kind: "settings",
       screen: { name: "Diagnostics" },
@@ -197,6 +205,27 @@ describe("parseAppLink", () => {
     expect(parseAppLink("t3nitro://unknown/env/run")).toBeNull();
     expect(parseAppLink("t3nitro://workflows/env")).toBeNull();
     expect(parseAppLink("t3nitro://pull-requests/env/proj/repo/abc")).toBeNull();
+    expect(parseAppLink("butlr://settings/constructor")).toBeNull();
+    expect(parseAppLink("butlr://settings/voice/advanced/extra")).toBeNull();
+    expect(parseAppLink("butlr://settings/voice/other")).toBeNull();
+    expect(parseAppLink("butlr://new/other")).toBeNull();
+    expect(parseAppLink("butlr://new/project/extra")).toBeNull();
+  });
+
+  it("maps classic thread-preferences, voice/advanced, and new/project links", () => {
+    expect(parseAppLink("butlr://settings/thread-preferences")).toEqual({
+      kind: "settings",
+      screen: { name: "ServerSettings", page: "threads" },
+    });
+    expect(parseAppLink("https://app.butlr.example.com/settings/voice/advanced")).toEqual({
+      kind: "settings",
+      screen: { name: "VoiceAdvanced" },
+    });
+    expect(parseAppLink("butlr://new/project")).toEqual({ kind: "new-chat" });
+    expect(parseAppLink("https://app.butlr.example.com/new/project?prompt=Start+app")).toEqual({
+      kind: "new-chat",
+      promptSearch: "prompt=Start+app",
+    });
   });
 });
 

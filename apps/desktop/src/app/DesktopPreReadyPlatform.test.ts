@@ -119,6 +119,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
+                BUTLR_HOME: " /home/alice/.butlr-desktop ",
               }),
             ),
           ),
@@ -127,6 +128,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.butlr.Butlr.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.butlr.Butlr/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "BUTLR_HOME='/home/alice/.butlr-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Butlr (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/butlr;");
         assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/com.butlr.Butlr.desktop.png");

@@ -1,12 +1,15 @@
-import { AcpRegistryDriver, type AcpRegistryDriverEnv } from "@butlr/provider-acp-registry/server";
+import {
+  AcpRegistryDriver,
+  type AcpRegistryDriverEnv,
+} from "@butlr/provider-acp-registry/server/driver";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
 import { CursorDriver, type CursorDriverEnv } from "@butlr/provider-cursor/server";
 import { FxDriver, type FxDriverEnv } from "@butlr/provider-fx/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@butlr/provider-opencode/server";
-import { MuseDriver, type MuseDriverEnv } from "@butlr/provider-muse/server";
-import { PiDriver, type PiDriverEnv } from "@butlr/provider-pi/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@butlr/provider-opencode/server/driver";
+import { MuseDriver, type MuseDriverEnv } from "@butlr/provider-muse/server/driver";
+import { PiDriver, type PiDriverEnv } from "@butlr/provider-pi/server/driver";
 import type { AnyProviderDriver, ProviderUsageReaderEnv } from "@butlr/provider-core/server/driver";
 import { KiroDriver, type KiroDriverEnv } from "@butlr/provider-kiro/server";
 

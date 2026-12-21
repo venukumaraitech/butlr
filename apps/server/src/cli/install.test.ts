@@ -198,6 +198,54 @@ it.layer(NodeServices.layer)("butlr install", (it) => {
       );
       yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
+      // A junction to binDir on PATH is still this install; another butlr still shadows it.
+      const binJunction = path.join(root, "bin-junction");
+      yield* fs.symlink(path.join(root, "bin"), binJunction);
+      const otherWinBin = path.join(root, "other-win-bin");
+      yield* fs.makeDirectory(otherWinBin);
+      yield* fs.writeFileString(path.join(otherWinBin, "butlr.exe"), "");
+      const windowsOnPath = (PATH: string) =>
+        provide(installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")), { PATH });
+      const viaJunction = yield* windowsOnPath(`${binJunction};${otherWinBin}`);
+      assert.isTrue(viaJunction.onPath);
+      assert.isUndefined(viaJunction.shadowedBy);
+      const viaJunctionCased = yield* provide(
+        installCli().pipe(
+          Effect.provideService(HostProcess.Platform, "win32"),
+          Effect.provideService(FileSystem.FileSystem, {
+            ...fs,
+            realPath: (target) =>
+              target === path.join(binJunction, "butlr.cmd")
+                ? fs.realPath(target).pipe(Effect.map((real) => real.toUpperCase()))
+                : fs.realPath(target),
+          }),
+        ),
+        { PATH: `${binJunction};${otherWinBin}` },
+      );
+      assert.isTrue(viaJunctionCased.onPath);
+      assert.isUndefined(viaJunctionCased.shadowedBy);
+      const shadowedWin = yield* windowsOnPath(`${otherWinBin};${binJunction}`);
+      assert.isFalse(shadowedWin.onPath);
+      assert.equal(shadowedWin.shadowedBy, path.join(otherWinBin, "butlr.exe"));
+      // A higher-precedence butlr.exe in binDir (direct or junctioned) still shadows butlr.cmd.
+      const directBinDir = path.join(root, "bin");
+      const sameDirExe = path.join(directBinDir, "butlr.exe");
+      yield* fs.writeFileString(sameDirExe, "");
+      for (const candidateDir of [binJunction, directBinDir]) {
+        const shadowedSameDir = yield* windowsOnPath(`${candidateDir};${otherWinBin}`);
+        assert.isFalse(shadowedSameDir.onPath);
+        assert.equal(shadowedSameDir.shadowedBy, path.join(candidateDir, "butlr.exe"));
+        const cmdFirst = yield* provide(
+          installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")),
+          { PATH: `${candidateDir};${otherWinBin}`, PATHEXT: ".CMD;.EXE" },
+        );
+        assert.isTrue(cmdFirst.onPath);
+        assert.isUndefined(cmdFirst.shadowedBy);
+      }
+      yield* fs.remove(sameDirExe);
+      const directNoExe = yield* windowsOnPath(`${directBinDir};${otherWinBin}`);
+      assert.isTrue(directNoExe.onPath);
+      assert.isUndefined(directNoExe.shadowedBy);
       const unrunnable = yield* windows(
         installCli().pipe(
           Effect.provideService(
@@ -208,6 +256,85 @@ it.layer(NodeServices.layer)("butlr install", (it) => {
       ).pipe(Effect.flip);
       assert.include(unrunnable.message, "has % or non-ASCII characters");
     }),
+  );
+
+  it.effect(
+    "recognizes pruned and desktop launchers through a symlinked home, not traversals",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const { root, runtimeDir, executable, link, provide } = yield* setup;
+        const alias = path.join(root, "alias");
+        const binDir = path.dirname(link);
+        const pruned = path.join(alias, "runtime/versions/0.0.1/butlr");
+        const desktop = path.join(alias, "bin/butlr");
+        const outside = path.join(root, "outside");
+        yield* fs.symlink(path.join(root, ".butlr"), alias);
+        yield* fs.makeDirectory(binDir, { recursive: true });
+        yield* fs.makeDirectory(path.join(outside, "d0/d1/d2"), { recursive: true });
+        yield* fs.makeDirectory(path.join(outside, "bin"));
+        yield* fs.writeFileString(path.join(outside, "butlr"), "", { mode: 0o755 });
+        yield* fs.writeFileString(path.join(outside, "bin/butlr"), "", { mode: 0o755 });
+        yield* fs.symlink(path.join(outside, "d0/d1/d2"), path.join(runtimeDir, "versions/evil"));
+        yield* fs.makeDirectory(path.join(runtimeDir, "versions/0.0.1\\tools"));
+        yield* fs.writeFileString(path.join(runtimeDir, "versions/0.0.1\\tools/butlr"), "", {
+          mode: 0o755,
+        });
+
+        const replaced = <E>(write: Effect.Effect<void, E>) =>
+          Effect.gen(function* () {
+            yield* fs.remove(link, { force: true });
+            yield* write;
+            yield* provide(installCli());
+            assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
+          });
+        yield* replaced(fs.writeFileString(link, posixLauncherScript(pruned)));
+        yield* replaced(fs.symlink(path.relative(binDir, pruned), link));
+        yield* replaced(fs.symlink(desktop, link));
+        // install.sh writes `/cwd/./home/...` for a relative BUTLR_HOME.
+        yield* replaced(
+          fs.writeFileString(
+            link,
+            posixLauncherScript(`${root}/./.butlr/runtime/versions/${VERSION}/butlr`),
+          ),
+        );
+        yield* replaced(
+          fs.writeFileString(
+            link,
+            posixLauncherScript(`${root}/bin/../.butlr/runtime/versions/${VERSION}/butlr`),
+          ),
+        );
+        yield* replaced(fs.symlink(`../alias/runtime/./versions/${VERSION}/butlr`, link));
+
+        const rejected = [
+          // `..` after a symlinked directory leaves it in the kernel's walk, not the lexical one.
+          `${alias}/runtime/versions/evil/../0.0.1/butlr`,
+          `${alias}/runtime/versions/evil/../${VERSION}/butlr`,
+          `${alias}/runtime/versions/evil/../../../bin/butlr`,
+          `${alias}/runtime/versions/missing/../0.0.1/butlr`,
+          // On POSIX this is one literal filename in binDir, not a path up to the runtime.
+          "..\\.butlr\\runtime\\versions\\0.0.1\\butlr",
+          "../alias/runtime/versions/0.0.1\\butlr",
+          // A backslash inside the version directory, followed by a real separator.
+          "../alias/runtime/versions/0.0.1\\tools/butlr",
+          path.join(outside, "butlr"),
+        ];
+        for (const bad of rejected) {
+          yield* fs.remove(link, { force: true });
+          yield* fs.symlink(bad, link);
+          const error = yield* provide(installCli()).pipe(Effect.flip);
+          assert.include(error.message, "Another butlr is already at", bad);
+        }
+
+        // A desktop launcher that is itself a link to a foreign binary is not ours.
+        yield* fs.makeDirectory(path.join(root, ".butlr/bin"));
+        yield* fs.symlink(path.join(outside, "butlr"), path.join(root, ".butlr/bin/butlr"));
+        yield* fs.remove(link);
+        yield* fs.symlink(desktop, link);
+        const hijacked = yield* provide(installCli()).pipe(Effect.flip);
+        assert.include(hijacked.message, "Another butlr is already at");
+      }),
   );
 
   it.effect(

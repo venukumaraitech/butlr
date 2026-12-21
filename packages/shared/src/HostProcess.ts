@@ -140,6 +140,45 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
   },
 );
 
+/**
+ * Addresses on interfaces with no link-layer address: VPN and other tunnels
+ * (macOS utun, WireGuard, tun), which no LAN peer reaches.
+ */
+export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
+  "@butlr/shared/HostProcess/TunnelAddresses",
+  {
+    defaultValue: () =>
+      Effect.sync(
+        () =>
+          new Set(
+            Object.values(NodeOS.networkInterfaces())
+              .flat()
+              .flatMap((entry) =>
+                entry && entry.mac === "00:00:00:00:00:00" ? [entry.address] : [],
+              ),
+          ),
+      ),
+  },
+);
+
+export const NetworkInterfaces = Context.Reference<
+  () => ReturnType<typeof NodeOS.networkInterfaces>
+>("@butlr/shared/HostProcess/NetworkInterfaces", {
+  defaultValue: () => NodeOS.networkInterfaces,
+});
+
+export const AvailableMemoryBytes = Context.Reference<() => number>(
+  "@butlr/shared/HostProcess/AvailableMemoryBytes",
+  { defaultValue: () => process.availableMemory },
+);
+
+export const TotalMemoryBytes = Context.Reference<() => number>(
+  "@butlr/shared/HostProcess/TotalMemoryBytes",
+  {
+    defaultValue: () => NodeOS.totalmem,
+  },
+);
+
 export const UserId = Context.Reference<number | undefined>("@butlr/shared/HostProcess/UserId", {
   defaultValue: () => process.getuid?.(),
 });

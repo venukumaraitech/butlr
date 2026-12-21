@@ -24,18 +24,8 @@
   "0d4569fb5cff90e0": "Sprawdzanie, czy jest nowsza wersja…",
   "be924a534cb8ecc5": ["Wersja ", ["version"], " jest dostępna. Może zawierać poprawkę."],
   "72dea87608e4858d": ["Zaktualizuj do wersji ", ["version"]],
-  "f5d6ce2d99bfd656": [
-    "Pobieranie wersji ",
-    ["version"],
-    ". Butlr uruchomi się ponownie po zakończeniu pobierania."
-  ],
-  "0bd4046617777107": [
-    "Pobieranie wersji ",
-    ["version"],
-    " (",
-    ["percent"],
-    "%). Butlr uruchomi się ponownie po zakończeniu pobierania."
-  ],
+  "6c20f0e321c37953": ["Pobieranie wersji ", ["version"], "."],
+  "c94fd55a1205c79a": ["Pobieranie wersji ", ["version"], " (", ["percent"], "%)."],
   "542df728e6d87def": "Sprawdź dostępne aktualizacje na stronie wydań.",
   "c53bda742e62e95f": "Otwórz stronę wydań",
   "d9798df2bfdb7606": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Butlr. Przekaż poniższe szczegóły administratorowi IT.",
@@ -56,21 +46,30 @@
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "c3833e8fb4e7d79b": "Przechodzimy na backend Windows, aby Butlr mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
   "f2fcf18e12c0e62e": "Inny serwer Butlr, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `butlr update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `butlr service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `butlr service install` z aktualnego interfejsu CLI. Użyj `npx butlr@latest`, jeśli polecenie `butlr` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Butlr usługi. Następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem.",
-  "f8a451b31416092a": [
+  "f0c0472d40ded9c8": [
+    "Inny serwer Butlr, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `butlr update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `butlr service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `butlr service install` z aktualnego interfejsu CLI. Użyj `npx butlr@latest`, jeśli polecenie `butlr` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `",
+    ["flag"],
+    "`. Następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem."
+  ],
+  "da633553704329ef": [
     "Usługa w tle Butlr korzysta z tego katalogu domowego Butlr (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `butlr service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Butlr, a następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `",
+    ["command"],
+    "`, a następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem."
   ],
-  "d330689bf4d09b3c": [
+  "8d2a42527fff502b": [
     "Usługa w tle Butlr korzysta z tego katalogu domowego Butlr (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `butlr service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Butlr, a następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `",
+    ["command"],
+    "`, a następnie otwórz Butlr ponownie. Możesz też ustawić oddzielne BUTLR_HOME i sparować się z uruchomionym serwerem."
   ],
   "57a607f86f2e172e": [
     "Inny serwer Butlr (na przykład `butlr serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Butlr (PID ",

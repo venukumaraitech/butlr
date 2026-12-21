@@ -57,6 +57,9 @@ export type T3McpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "widget-set"
+  | "widget-list"
+  | "widget-delete"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -92,7 +95,9 @@ export type T3McpToolSummaryAction =
   | "device"
   | "html-preview"
   | "html-render"
-  | "send-to-user";
+  | "send-to-user"
+  | "feedback"
+  | "tool-search";
 
 export interface T3McpToolDefinition {
   readonly displayName: string;
@@ -131,7 +136,7 @@ const PULL_REQUEST_SEARCH = tool(
   "pull-request",
 );
 
-const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
+const BUTLR_MCP_TOOL_DEFINITIONS = {
   link_pull_request: tool(
     ["Link", "Linking", "Linked", "a pull request"],
     "link-pr",
@@ -257,6 +262,10 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     "background-wait",
   ),
   butlr_thread_interrupt: tool(
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "a Butlr thread"],
+    "thread-interrupt",
+  ),
+  butlr_thread_force_stop: tool(
     ["Interrupt", "Interrupting", "Requested an interrupt of", "a Butlr thread"],
     "thread-interrupt",
   ),
@@ -427,6 +436,7 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Organize", "Organizing", "Organized", "a thread"],
     "thread-organize",
   ),
+  butlr_thread_group: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
   butlr_thread_update: tool(
     ["Update", "Updating", "Updated", "Butlr thread metadata"],
     "thread-update",
@@ -460,6 +470,12 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   ),
   butlr_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   butlr_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
+  butlr_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),
+  butlr_widget_list: tool(["List", "Listing", "Listed", "Home Screen widgets"], "widget-list"),
+  butlr_widget_delete: tool(
+    ["Delete", "Deleting", "Deleted", "a Home Screen widget"],
+    "widget-delete",
+  ),
   butlr_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
   butlr_mcp_server_update: tool(
     ["Set up", "Setting up", "Set up", "an MCP server"],
@@ -497,7 +513,14 @@ const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
-};
+  butlr_feedback: tool(["Write", "Writing", "Wrote", "Butlr feedback"], "feedback"),
+  tool_search: tool(["Search", "Searching", "Searched", "Butlr"], "tool-search"),
+} satisfies Record<string, T3McpToolDefinition>;
+
+/** Every Butlr MCP tool with row and summary copy; the server type-checks its toolkits against it. */
+export type T3McpToolId = keyof typeof BUTLR_MCP_TOOL_DEFINITIONS;
+
+const BUTLR_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = BUTLR_MCP_TOOL_DEFINITIONS;
 
 export const BUTLR_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(Object.keys(BUTLR_MCP_TOOLS));
 
@@ -550,6 +573,10 @@ function parseT3McpToolName(value: string): string | null {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;
   }
   return longest;
+}
+
+export function isT3McpServerName(server: string): boolean {
+  return BUTLR_MCP_SERVER_ALIASES.has(server.toLowerCase());
 }
 
 export function resolveT3McpToolId(toolName: string | null | undefined): string | null {

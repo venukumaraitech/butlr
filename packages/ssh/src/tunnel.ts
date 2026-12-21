@@ -9,6 +9,11 @@ import type {
 } from "@butlr/contracts";
 import { waitForHttpReady as waitForHttpReadyShared } from "@butlr/shared/httpReadiness";
 import { cliReleaseDownloadBaseUrl } from "@butlr/shared/cliRelease";
+import {
+  DATABASE_MIGRATION_PROGRESS_MESSAGE,
+  DATABASE_MIGRATIONS_FINISHED_MESSAGE,
+  DATABASE_MIGRATIONS_STARTED_MESSAGE,
+} from "@butlr/shared/databaseMigrationLog";
 import { redactConfiguredUrl } from "@butlr/shared/httpObservability";
 import * as KeyedLock from "@butlr/shared/KeyedLock";
 import * as NetService from "@butlr/shared/Net";
@@ -65,6 +70,7 @@ const SSH_TUNNEL_READY_PROBE_TIMEOUT_MS = 5_000;
 const TUNNEL_SHUTDOWN_TIMEOUT_MS = 2_000;
 const TUNNEL_STDERR_TAIL_CHARS = 16_384;
 const REMOTE_READY_TIMEOUT_MS = 60_000;
+const REMOTE_MIGRATION_GRACE_MS = 120_000;
 const REMOTE_LAUNCH_BASE_TIMEOUT_MS = 90_000;
 // Matches the node-script launch command's ssh run without the launch lock wait.
 const SSH_TUNNEL_CONNECT_TIMEOUT_MS = REMOTE_LAUNCH_BASE_TIMEOUT_MS;
@@ -91,15 +97,16 @@ const REMOTE_UPDATE_WAIT_MS =
 // last poll adds a reuse probe.
 const REMOTE_OWNER_WAIT_MS =
   REMOTE_READY_TIMEOUT_MS + REMOTE_REUSE_READY_TIMEOUT_MS + SSH_READY_PROBE_TIMEOUT_MS;
-// A launch holds the home lock through up to two reuse probes, readiness, three
-// server exit waits, the runtime record wait, the update wait, and the owner
-// wait; each probe may overrun its deadline by one request.
+// The lock covers two reuse probes, readiness, migration grace, three server exit waits,
+// the runtime record wait, the update wait and the owner wait. Each probe can overrun
+// its deadline by one request.
 const REMOTE_LAUNCH_LOCK_WAIT_SECONDS = Math.ceil(
   (REMOTE_READY_TIMEOUT_MS +
+    REMOTE_MIGRATION_GRACE_MS +
     2 * REMOTE_REUSE_READY_TIMEOUT_MS +
     3 * REMOTE_PID_EXIT_WAIT_MS +
     REMOTE_RUNTIME_RECORD_WAIT_SECONDS * 1000 +
-    4 * SSH_READY_PROBE_TIMEOUT_MS +
+    5 * SSH_READY_PROBE_TIMEOUT_MS +
     REMOTE_UPDATE_WAIT_MS +
     REMOTE_OWNER_WAIT_MS) /
     1000,
@@ -108,6 +115,7 @@ const REMOTE_LAUNCH_TIMEOUT_MS =
   REMOTE_LAUNCH_LOCK_WAIT_SECONDS * 1000 +
   REMOTE_UPDATE_WAIT_MS +
   REMOTE_OWNER_WAIT_MS +
+  REMOTE_MIGRATION_GRACE_MS +
   REMOTE_LAUNCH_BASE_TIMEOUT_MS;
 
 export interface RemoteT3RunnerOptions {
@@ -360,6 +368,7 @@ function probe() {
         response.once("end", () => {
           resolve(response.statusCode >= 200 && response.statusCode < 300 ? "ready" : "not-ready");
         });
+        response.once("close", () => resolve("not-ready"));
       },
     );
     request.once("timeout", () => {
@@ -478,6 +487,183 @@ ensure_remote_node_path() {
 }
 `;
 
+const REMOTE_LOCK_SCRIPT = `butlr_claim_guard() {
+  if command -v flock >/dev/null 2>&1; then
+    flock -n 9
+  elif command -v perl >/dev/null 2>&1; then
+    # macOS ships Perl but no flock command.
+    perl -MFcntl=:flock -e 'flock(STDOUT, LOCK_EX | LOCK_NB) or do {
+      exit 1 if $!{EWOULDBLOCK};
+      die "Failed to lock $ARGV[0]: $!\\n";
+    }' "$1" >&9
+  else
+    BUTLR_GUARDED=0
+  fi
+}
+BUTLR_LOCK_HELD=0
+BUTLR_BREAK_HELD=0
+butlr_release_lock() {
+  if [ "$BUTLR_LOCK_HELD" = 1 ] && [ "$(cat "$1" 2>/dev/null || true)" = "$$" ]; then
+    if [ "$BUTLR_GUARDED" = 1 ]; then
+      rm -f "$1"
+    else
+      # A waiter with a different PATH may have flock. Keep it from
+      # reclaiming our PID while this unguarded unlink is pending.
+      : >> "$1.releasing.$$"
+      rm -f "$1"
+      rm -f "$1.releasing.$$"
+    fi
+  fi
+  BUTLR_LOCK_HELD=0
+  if [ "$BUTLR_BREAK_HELD" = 1 ]; then
+    rm -f "$1.break"
+    BUTLR_BREAK_HELD=0
+  fi
+  exec 9>&-
+}
+butlr_pid_alive() {
+  case "$1" in "" | 0* | *[!0-9]*) return 1 ;; esac
+  kill -0 "$1" 2>/dev/null
+}
+butlr_acquire_lock() {
+  # Keep the guard inode in place. Even if the shell dies mid-release, its
+  # rm inherits fd 9 and excludes the next owner until the unlink completes.
+  exec 9>>"$1.guard"
+  BUTLR_GUARDED=1
+  BUTLR_LOCK_WAITED=0
+  BUTLR_LOCK_UNOWNED=0
+  BUTLR_BREAK_UNOWNED=0
+  BUTLR_WRITE_FAILURES=0
+  while true; do
+    BUTLR_RC=0
+    butlr_claim_guard "$1" || BUTLR_RC=$?
+    if [ "$BUTLR_RC" -gt 1 ]; then exit 1; fi
+    # Older launchers serialize stale removal only on .break. Claim it
+    # before reading the PID, or leave an abandoned marker in place.
+    if [ "$BUTLR_RC" = 0 ] && [ "$BUTLR_BREAK_HELD" = 0 ]; then
+      if (umask 077; set -C; { printf '%s\\n' "$$" || { rm -f "$1.break"; exit 3; }; } >"$1.break") 2>/dev/null; then
+        BUTLR_BREAK_HELD=1
+      elif [ "$?" = 3 ] || ! BUTLR_BREAK_OWNER="$(cat "$1.break" 2>/dev/null)"; then
+        BUTLR_RC=3
+        BUTLR_WRITE_PATH="$1.break"
+      elif [ -z "$BUTLR_BREAK_OWNER" ]; then
+        BUTLR_BREAK_UNOWNED=$((BUTLR_BREAK_UNOWNED + 1))
+        if [ "$BUTLR_BREAK_UNOWNED" -lt 5 ]; then BUTLR_RC=1; fi
+      else
+        BUTLR_BREAK_UNOWNED=0
+        if butlr_pid_alive "$BUTLR_BREAK_OWNER"; then BUTLR_RC=1; fi
+      fi
+    fi
+    if [ "$BUTLR_RC" = 0 ]; then
+      if [ "$BUTLR_GUARDED" = 0 ] && [ "$BUTLR_BREAK_HELD" = 0 ]; then
+        printf 'Cannot safely recover %s.break. If no %s is running, remove %s.break and retry.\\n' "$1" "$4" "$1" >&2
+        exit 1
+      fi
+      BUTLR_UNSAFE=0
+      if [ -d "$1" ] && [ ! -L "$1" ] && [ "$4" = installation ]; then
+        # Older installers rename pid.tmp to pid and never take the guard.
+        BUTLR_ENTRY=
+        if [ -e "$1/pid" ]; then BUTLR_ENTRY=pid
+        elif [ -e "$1/pid.tmp" ]; then BUTLR_ENTRY=pid.tmp
+        fi
+        BUTLR_OWNER=
+        BUTLR_STALE=0
+        if [ -n "$BUTLR_ENTRY" ] && { [ ! -f "$1/$BUTLR_ENTRY" ] ||
+          ! BUTLR_OWNER="$(cat "$1/$BUTLR_ENTRY" 2>/dev/null)" || butlr_pid_alive "$BUTLR_OWNER"; }; then
+          BUTLR_LOCK_UNOWNED=0
+        elif [ "$BUTLR_ENTRY" != pid ]; then
+          BUTLR_LOCK_UNOWNED=$((BUTLR_LOCK_UNOWNED + 1))
+          if [ "$BUTLR_LOCK_UNOWNED" -ge 5 ]; then BUTLR_STALE=1; fi
+        else
+          BUTLR_LOCK_UNOWNED=0
+          case "$BUTLR_OWNER" in "" | 0* | *[!0-9]*) ;; *) BUTLR_STALE=1 ;; esac
+        fi
+        if [ "$BUTLR_STALE" = 1 ]; then
+          if [ "$BUTLR_GUARDED" = 0 ]; then
+            BUTLR_UNSAFE=1
+          else
+            # Pin the directory across the reread and unlink. A replacement
+            # directory keeps its own pid, and rmdir refuses a late publication.
+            (
+              cd "$1" 2>/dev/null || exit 0
+              if [ "$BUTLR_ENTRY" != pid ] && [ -e pid ]; then exit 0; fi
+              if [ -f "$BUTLR_ENTRY" ] && BUTLR_CURRENT_OWNER="$(cat "$BUTLR_ENTRY" 2>/dev/null)" &&
+                [ "$BUTLR_CURRENT_OWNER" = "$BUTLR_OWNER" ] && ! butlr_pid_alive "$BUTLR_CURRENT_OWNER"; then
+                rm -f "$BUTLR_ENTRY"
+              fi
+              if [ . -ef "$1" ]; then rmdir "$1" 2>/dev/null || true; fi
+            )
+          fi
+        fi
+      elif [ -f "$1" ] && BUTLR_OWNER="$(cat "$1" 2>/dev/null)"; then
+        if [ -z "$BUTLR_OWNER" ]; then
+          BUTLR_LOCK_UNOWNED=$((BUTLR_LOCK_UNOWNED + 1))
+        else
+          BUTLR_LOCK_UNOWNED=0
+        fi
+        if { [ -n "$BUTLR_OWNER" ] || [ "$BUTLR_LOCK_UNOWNED" -ge 5 ]; } && ! butlr_pid_alive "$BUTLR_OWNER"; then
+          if [ "$BUTLR_GUARDED" = 0 ] || [ -e "$1.releasing.$BUTLR_OWNER" ]; then BUTLR_UNSAFE=1; fi
+          if ! BUTLR_CURRENT_OWNER="$(cat "$1" 2>/dev/null)" || [ "$BUTLR_CURRENT_OWNER" != "$BUTLR_OWNER" ]; then
+            BUTLR_UNSAFE=0
+          elif [ "$BUTLR_UNSAFE" = 0 ] && [ "$4" = installation ]; then
+            # Old installers can replace the file without taking either guard.
+            # Update the opened inode only. Trailing newlines cover a longer old PID.
+            if [ ! -L "$1" ] && (
+              [ "$(cat "$1" 2>/dev/null)" = "$BUTLR_OWNER" ] || exit 1
+              printf '%s\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n' "$$" >&8 || exit 3
+            ) 8<>"$1"; then
+              if [ "$(cat "$1" 2>/dev/null)" = "$$" ]; then
+                BUTLR_LOCK_HELD=1
+                return 0
+              fi
+            elif [ "$?" = 3 ]; then
+              BUTLR_RC=3
+              BUTLR_WRITE_PATH="$1"
+            fi
+          elif [ "$BUTLR_UNSAFE" = 0 ]; then
+            rm -f "$1"
+          fi
+        fi
+      else
+        BUTLR_LOCK_UNOWNED=0
+      fi
+      if [ "$BUTLR_UNSAFE" = 1 ]; then
+        printf 'Cannot safely recover %s. If no %s is running, remove %s and retry.\\n' "$1" "$4" "$1" >&2
+        exit 1
+      fi
+      # Desktop also claims the PID file with exclusive create.
+      if [ ! -e "$1" ]; then
+        if (umask 077; set -C; { printf '%s\\n' "$$" || exit 3; } >"$1") 2>/dev/null; then
+          BUTLR_LOCK_HELD=1
+          return 0
+        elif [ "$?" = 3 ]; then
+          if [ "$BUTLR_GUARDED" = 0 ]; then
+            printf 'Failed to write lock %s. If no %s is running, remove %s and retry.\\n' "$1" "$4" "$1" >&2
+            exit 1
+          fi
+          rm -f "$1"
+          BUTLR_RC=3
+        elif [ ! -e "$1" ]; then
+          BUTLR_RC=3
+        fi
+        BUTLR_WRITE_PATH="$1"
+      fi
+    fi
+    if [ "$BUTLR_RC" = 3 ]; then
+      BUTLR_WRITE_FAILURES=$((BUTLR_WRITE_FAILURES + 1))
+      if [ "$BUTLR_WRITE_FAILURES" -gt 5 ] || [ "$BUTLR_LOCK_WAITED" -ge "$2" ]; then
+        printf 'Failed to write lock %s.\\n' "$BUTLR_WRITE_PATH" >&2
+        exit 1
+      fi
+    fi
+    if [ "$BUTLR_LOCK_WAITED" -ge "$2" ]; then break; fi
+    sleep 1
+    BUTLR_LOCK_WAITED=$((BUTLR_LOCK_WAITED + 1))
+  done
+  printf 'Another %s %s has held %s for too long.\\n' "$3" "$4" "$1" >&2
+  exit 1
+}`;
+
 const REMOTE_RUNNER_SCRIPT = `#!/bin/sh
 set -eu
 @@BUTLR_NODE_ENV_SCRIPT@@
@@ -511,37 +697,18 @@ BUTLR_RUNTIME_DIR="$HOME/.butlr/runtime/versions/$BUTLR_ARCHIVE_VERSION"
 butlr_runtime_ready() {
   [ -x "$BUTLR_RUNTIME_DIR/butlr" ] && [ "$(cat "$BUTLR_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$BUTLR_ARCHIVE_VERSION" ]
 }
-if ! butlr_runtime_ready; then
-  mkdir -p "$HOME/.butlr/runtime/versions"
-  BUTLR_LOCK="$HOME/.butlr/runtime/versions/.$BUTLR_ARCHIVE_VERSION.install.lock"
-  # uutils mkdir can report success on EEXIST, so use shell noclobber.
-  # An empty lock gets a short grace period for its owner to publish a PID.
-  BUTLR_LOCK_WAITED=0
-  BUTLR_LOCK_UNOWNED=0
-  while ! (set -C; printf '%s\\n' "$$" > "$BUTLR_LOCK") 2>/dev/null; do
-    BUTLR_LOCK_OWNER="$(cat "$BUTLR_LOCK" 2>/dev/null || true)"
-    if [ -n "$BUTLR_LOCK_OWNER" ]; then
-      BUTLR_LOCK_UNOWNED=0
-      if ! kill -0 "$BUTLR_LOCK_OWNER" 2>/dev/null; then
-        rm -rf "$BUTLR_LOCK"
-        continue
-      fi
-    else
-      BUTLR_LOCK_UNOWNED=$((BUTLR_LOCK_UNOWNED + 1))
-      if [ "$BUTLR_LOCK_UNOWNED" -ge 5 ]; then
-        rm -rf "$BUTLR_LOCK"
-        continue
-      fi
-    fi
-    if [ "$BUTLR_LOCK_WAITED" -ge @@BUTLR_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
-      printf 'Another butlr %s installation has held %s for too long.\\n' "$BUTLR_ARCHIVE_VERSION" "$BUTLR_LOCK" >&2
-      exit 1
-    fi
-    sleep 1
-    BUTLR_LOCK_WAITED=$((BUTLR_LOCK_WAITED + 1))
-  done
-  trap 'rm -rf "$BUTLR_LOCK"' EXIT
-fi
+if butlr_runtime_ready; then exec "$BUTLR_RUNTIME_DIR/butlr" "$@"; fi
+mkdir -p "$HOME/.butlr/runtime/versions"
+BUTLR_LOCK="$HOME/.butlr/runtime/versions/.$BUTLR_ARCHIVE_VERSION.install.lock"
+BUTLR_STAGING=
+${REMOTE_LOCK_SCRIPT}
+butlr_cleanup_install() {
+  if [ -n "$BUTLR_STAGING" ]; then rm -rf "$BUTLR_STAGING"; fi
+  butlr_release_lock "$BUTLR_LOCK"
+}
+trap butlr_cleanup_install EXIT
+trap 'exit 1' HUP INT PIPE TERM
+butlr_acquire_lock "$BUTLR_LOCK" @@BUTLR_ARCHIVE_LOCK_WAIT_SECONDS@@ "butlr $BUTLR_ARCHIVE_VERSION" installation
 if ! butlr_runtime_ready; then
   # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cliRelease.ts.
   case "$(uname -s) $(uname -m)" in
@@ -556,7 +723,6 @@ if ! butlr_runtime_ready; then
     exit 1
   fi
   BUTLR_STAGING="$(mktemp -d "$HOME/.butlr/runtime/versions/.staging-XXXXXX")"
-  trap 'rm -rf "$BUTLR_STAGING" "$BUTLR_LOCK"' EXIT
   butlr_fetch() {
     if command -v curl >/dev/null 2>&1; then curl -fsSL --connect-timeout 30 --max-time "$3" "$1" -o "$2"
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
@@ -594,10 +760,8 @@ if ! butlr_runtime_ready; then
   rm -rf "$BUTLR_RUNTIME_DIR"
   mv "$BUTLR_STAGING" "$BUTLR_RUNTIME_DIR"
 fi
-if [ -n "\${BUTLR_LOCK:-}" ]; then
-  rm -rf "$BUTLR_LOCK"
-  trap - EXIT
-fi
+butlr_release_lock "$BUTLR_LOCK"
+trap - EXIT HUP INT PIPE TERM
 exec "$BUTLR_RUNTIME_DIR/butlr" "$@"
 `;
 
@@ -645,6 +809,9 @@ fi`;
 
 // The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (DesktopHomeOwner.ts).
 const REMOTE_LAUNCH_SCRIPT = `set -eu
+# sh -s executes complete commands as they arrive. Parse the entire launch before
+# taking the lock, then exit without waiting for SSH to deliver EOF.
+{
 @@BUTLR_NODE_ENV_SCRIPT@@
 STATE_KEY="$1"
 LAUNCHER_ID="\${2:-}"
@@ -658,18 +825,14 @@ LOG_FILE="$STATE_DIR/server.log"
 RUNNER_FILE="$STATE_DIR/run-butlr.sh"
 RUNNER_NEXT="$STATE_DIR/run-butlr.next.$$"
 LAUNCH_LOCK="$DEFAULT_SERVER_HOME/ssh-launch/.launch.lock"
-LAUNCH_BREAK_LOCK="$LAUNCH_LOCK.break"
+${REMOTE_LOCK_SCRIPT}
 @@BUTLR_ENSURE_BUTLR_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 # The state directory and log are for their owner only. A umask set here would reach the server.
 chmod 700 "$STATE_DIR"
 cleanup_launch() {
   rm -f "$RUNNER_NEXT"
-  for OWNED_LOCK in "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK"; do
-    if [ "$(cat "$OWNED_LOCK" 2>/dev/null || true)" = "$$" ]; then
-      rm -f "$OWNED_LOCK"
-    fi
-  done
+  butlr_release_lock "$LAUNCH_LOCK"
 }
 trap cleanup_launch EXIT
 # A dropped SSH session signals the launch (PIPE on its next write); exit so
@@ -691,76 +854,8 @@ elif ! ensure_remote_node_path; then
   fi
   exit 1
 fi
-# Writing the owner runs only once noclobber has created the file, so a failed
-# write (a full disk) removes this launch's own empty lock and never another's.
-claim_launch_lock() {
-  (set -C; { printf '%s\\n' "$$" || { rm -f "$1"; exit 1; }; } >"$1") 2>/dev/null
-}
-# Recovery runs under its own lock and re-reads the owner there, so a waiter
-# that judged an earlier lock stale cannot remove its successor's lock. No
-# launch removes another's recovery lock: only SIGKILL inside these lines
-# leaves one behind, and the wait below then fails naming it.
-discard_stale_launch_lock() {
-  claim_launch_lock "$LAUNCH_BREAK_LOCK" || return 1
-  if [ "$(cat "$LAUNCH_LOCK" 2>/dev/null || true)" = "$1" ]; then
-    rm -f "$LAUNCH_LOCK"
-  fi
-  rm -f "$LAUNCH_BREAK_LOCK"
-}
-launch_pid_alive() {
-  case "$1" in "" | 0* | *[!0-9]*) return 1 ;; esac
-  kill -0 "$1" 2>/dev/null
-}
-# Concurrent launches share this home's owner lock and may share this record.
-# Hold the lock from comparing the runner until the server is recorded and
-# ready, so a waiting launch reuses that server instead of starting or
-# replacing one.
-LAUNCH_BREAK_UNOWNED=0
-LAUNCH_LOCK_WAITED=0
-LAUNCH_LOCK_UNOWNED=0
-while ! claim_launch_lock "$LAUNCH_LOCK"; do
-  LAUNCH_LOCK_OWNER="$(cat "$LAUNCH_LOCK" 2>/dev/null || true)"
-  if [ -n "$LAUNCH_LOCK_OWNER" ]; then
-    LAUNCH_LOCK_UNOWNED=0
-  else
-    LAUNCH_LOCK_UNOWNED=$((LAUNCH_LOCK_UNOWNED + 1))
-  fi
-  LAUNCH_BREAK_ABANDONED=0
-  if { [ -n "$LAUNCH_LOCK_OWNER" ] && ! launch_pid_alive "$LAUNCH_LOCK_OWNER"; } || [ "$LAUNCH_LOCK_UNOWNED" -ge 5 ]; then
-    if discard_stale_launch_lock "$LAUNCH_LOCK_OWNER"; then
-      LAUNCH_LOCK_UNOWNED=0
-      LAUNCH_BREAK_UNOWNED=0
-      continue
-    fi
-    if LAUNCH_BREAK_OWNER="$(cat "$LAUNCH_BREAK_LOCK" 2>/dev/null)"; then
-      if [ -n "$LAUNCH_BREAK_OWNER" ]; then
-        LAUNCH_BREAK_UNOWNED=0
-        if ! launch_pid_alive "$LAUNCH_BREAK_OWNER" && [ "$(cat "$LAUNCH_BREAK_LOCK" 2>/dev/null || true)" = "$LAUNCH_BREAK_OWNER" ]; then
-          LAUNCH_BREAK_ABANDONED=1
-        fi
-      else
-        LAUNCH_BREAK_UNOWNED=$((LAUNCH_BREAK_UNOWNED + 1))
-        if [ "$LAUNCH_BREAK_UNOWNED" -ge 5 ]; then
-          LAUNCH_BREAK_ABANDONED=1
-        fi
-      fi
-    else
-      LAUNCH_BREAK_UNOWNED=0
-    fi
-  else
-    LAUNCH_BREAK_UNOWNED=0
-  fi
-  if [ "$LAUNCH_BREAK_ABANDONED" = "1" ] || [ "$LAUNCH_LOCK_WAITED" -ge @@BUTLR_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
-    if [ "$LAUNCH_BREAK_ABANDONED" = "1" ] || [ -e "$LAUNCH_BREAK_LOCK" ]; then
-      printf 'A Butlr server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
-    else
-      printf 'Another Butlr server launch has held %s for too long.\\n' "$LAUNCH_LOCK" >&2
-    fi
-    exit 1
-  fi
-  sleep 1
-  LAUNCH_LOCK_WAITED=$((LAUNCH_LOCK_WAITED + 1))
-done
+# Hold the home lock until the server is recorded and ready for other launches to reuse.
+butlr_acquire_lock "$LAUNCH_LOCK" @@BUTLR_LAUNCH_LOCK_WAIT_SECONDS@@ "Butlr server" launch
 RUNNER_CHANGED=0
 if [ ! -f "$RUNNER_FILE" ] || ! cmp -s "$RUNNER_NEXT" "$RUNNER_FILE"; then
   RUNNER_CHANGED=1
@@ -810,6 +905,16 @@ server_running() {
     *Z*) return 1 ;;
   esac
 }
+# Only a fresh launch owns this log. A migration can take minutes before HTTP starts.
+server_migrating() {
+  server_running "$REMOTE_PID" &&
+    grep -Fq -e ${shellSingleQuote(DATABASE_MIGRATIONS_STARTED_MESSAGE)} -e ${shellSingleQuote(DATABASE_MIGRATION_PROGRESS_MESSAGE)} "$LOG_FILE" &&
+    ! grep -Fq ${shellSingleQuote(DATABASE_MIGRATIONS_FINISHED_MESSAGE)} "$LOG_FILE"
+}
+wait_for_new_server() {
+  wait_ready "@@BUTLR_READY_TIMEOUT_MS@@" && return 0
+  server_migrating && wait_ready "@@BUTLR_MIGRATION_GRACE_MS@@"
+}
 # An older client replacing a same-or-newer server would run below the database's migrations.
 keeps_running_server() {
   [ "$BUTLR_ARCHIVE_MODE" = "1" ] &&
@@ -819,7 +924,9 @@ keeps_running_server() {
 # The server publishes its runtime record only after it answers, so one that
 # has published and now refuses every connection has closed its listener to
 # shut down; a starting server has not published yet. Exit 2 means refused.
+# READY_STATUS 0 means it just answered, so reuse need not wait again.
 managed_server_stopping() {
+  READY_STATUS=1
   [ "$DEFAULT_RUNTIME_PID" = "$REMOTE_PID" ] || return 1
   READY_STATUS=0
   wait_ready "@@BUTLR_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
@@ -856,6 +963,43 @@ process.exitCode =
   held(path.join(home, "userdata", "server-owner.sqlite"))
     ? 0
     : 1;
+NODE
+}
+# A home shared between machines has one owner lock for all of them. The server
+# also locks a file named <boot and PID namespace>@<hostname> (serverOwnerMachine.ts),
+# so one held under another machine's name is a server that no PID or loopback
+# port here reaches. Prints that hostname. Linux only.
+owner_elsewhere() {
+  if [ "$BUTLR_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper owner-elsewhere "$DEFAULT_SERVER_HOME" 2>/dev/null
+    return
+  fi
+  node - "$DEFAULT_SERVER_HOME/userdata/server-owner-machines" 2>/dev/null <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+const { DatabaseSync } = require("node:sqlite");
+const dir = process.argv[2];
+const machine = (
+  fs.readFileSync("/proc/sys/kernel/random/boot_id", "utf8").trim() +
+  "-" +
+  fs.readlinkSync("/proc/self/ns/pid")
+).replace(/[^a-z0-9-]/gi, "");
+for (const entry of fs.readdirSync(dir)) {
+  const at = entry.indexOf("@");
+  if (at <= 0 || !entry.endsWith(".sqlite") || entry.slice(0, at) === machine) continue;
+  let db;
+  try {
+    db = new DatabaseSync(path.join(dir, entry), { readOnly: true });
+    db.exec("PRAGMA busy_timeout = 0; SELECT 1 FROM sqlite_schema;");
+  } catch (error) {
+    if (error?.errcode === 5) {
+      process.stdout.write(entry.slice(at + 1, -".sqlite".length));
+      break;
+    }
+  } finally {
+    db?.close();
+  }
+}
 NODE
 }
 resolve_default_runtime_port() {
@@ -1033,7 +1177,7 @@ elif [ -n "$REMOTE_PORT" ] && managed_server_running "$REMOTE_PID"; then
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
-  elif ! wait_ready "@@BUTLR_READY_TIMEOUT_MS@@"; then
+  elif [ "$READY_STATUS" -ne 0 ] && ! wait_ready "@@BUTLR_READY_TIMEOUT_MS@@"; then
     printf 'Remote Butlr server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
     exit 1
   elif [ "$FOREIGN_LAUNCHER" -eq 1 ]; then
@@ -1100,6 +1244,11 @@ while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/de
   REMOTE_PID=""
   REMOTE_PORT=""
   REMOTE_MANAGED=""
+  OWNER_HOST="$(owner_elsewhere || true)"
+  if [ -n "$OWNER_HOST" ]; then
+    printf 'The Butlr server that holds %s runs on %s, which shares this home directory, so no server was started here. To use Butlr on both machines, stop that server and replace %s with a symlink to a directory on a disk the machines do not share. Each machine then has its own Butlr home.\\n' "$DEFAULT_SERVER_HOME" "$OWNER_HOST" "$DEFAULT_SERVER_HOME" >&2
+    exit 1
+  fi
   if [ "$OWNER_WAITED" -ge @@BUTLR_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
     printf 'A Butlr server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
     exit 1
@@ -1122,7 +1271,7 @@ if [ -z "$REMOTE_PORT" ]; then
   # earlier launch can still hold the old log open and keep writing to it.
   rm -f "$LOG_FILE"
   (umask 077 && : >"$LOG_FILE")
-  nohup env BUTLR_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" >>"$LOG_FILE" 2>&1 < /dev/null &
+  nohup env BUTLR_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
   REMOTE_PID="$!"
   printf '%s\\n' "$REMOTE_PID" >"$PID_FILE"
   printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -1133,7 +1282,11 @@ if [ -z "$REMOTE_PORT" ]; then
   else
     rm -f "$STATE_DIR/launcher"
   fi
-  if ! wait_ready "@@BUTLR_READY_TIMEOUT_MS@@"; then
+  if ! wait_for_new_server; then
+    if server_migrating; then
+      printf 'The remote Butlr server is still upgrading its database. It was left running. Retry the connection later.\\n' >&2
+      exit 1
+    fi
     printf 'Remote Butlr server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
     if [ -s "$LOG_FILE" ]; then
       tail -n 80 "$LOG_FILE" >&2 2>/dev/null || true
@@ -1173,6 +1326,8 @@ if [ "$REMOTE_HOST" = "::1" ]; then
   REMOTE_HOST_FIELD='"remoteHost":"::1",'
 fi
 printf '{"remotePort":%s,%s"serverKind":"%s"}\\n' "$REMOTE_PORT" "$REMOTE_HOST_FIELD" "\${REMOTE_MANAGED:-managed}"
+exit 0
+}
 `;
 
 const REMOTE_PAIRING_SCRIPT = `set -eu
@@ -1306,6 +1461,7 @@ export function buildRemoteLaunchScript(input?: RemoteT3RunnerOptions): string {
     BUTLR_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
     BUTLR_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
     BUTLR_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
+    BUTLR_MIGRATION_GRACE_MS: String(REMOTE_MIGRATION_GRACE_MS),
     BUTLR_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
     BUTLR_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
     BUTLR_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
@@ -1377,9 +1533,10 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
     const result = yield* runSshCommand(target, {
       remoteCommandArgs: remoteLoginShellArgs(launchArgs),
       stdin: buildRemoteLaunchScript(runner),
+      // The fixed archive budget must cover migration grace for the lock holder and our launch.
       timeoutMs: isNodeScriptRunner(runner)
         ? REMOTE_LAUNCH_TIMEOUT_MS
-        : REMOTE_ARCHIVE_LAUNCH_TIMEOUT_MS,
+        : REMOTE_ARCHIVE_LAUNCH_TIMEOUT_MS + 2 * REMOTE_MIGRATION_GRACE_MS,
       ...(input?.authSecret === undefined ? {} : { authSecret: input.authSecret }),
       ...(input?.batchMode === undefined ? {} : { batchMode: input.batchMode }),
       ...(input?.interactiveAuth === undefined ? {} : { interactiveAuth: input.interactiveAuth }),
