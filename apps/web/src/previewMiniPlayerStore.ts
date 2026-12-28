@@ -1,5 +1,7 @@
 import { scopedThreadKey, scopeThreadRef } from "@butlr/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef, ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { DevicePlatform } from "@butlr/contracts/device";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

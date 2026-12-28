@@ -6,15 +6,14 @@ import {
 } from "@butlr/client-runtime/state/provider-instance-display";
 import { resolveSubagentMetadata } from "@butlr/client-runtime/state/subagent-display";
 import { formatSubagentEffort } from "@butlr/client-runtime/state/thread-execution";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@butlr/contracts/orchestrationProject";
 import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-  ProjectId,
-  ProviderInstanceId,
-  ServerConfig,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { msg, T, useMessages, Var } from "gt-react-native";
 import type { ComponentProps, ReactNode } from "react";
 import { View } from "react-native";

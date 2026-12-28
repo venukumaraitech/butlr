@@ -8,9 +8,9 @@ import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
   SourceControlProviderDiscoveryItem,
-  VcsDriverKind,
   VcsDiscoveryItem,
-} from "@butlr/contracts";
+} from "@butlr/contracts/sourceControl";
+import type { VcsDriverKind } from "@butlr/contracts/vcs";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";

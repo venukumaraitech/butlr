@@ -8,7 +8,8 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import type { EnvironmentId, ScopedProjectRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@butlr/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

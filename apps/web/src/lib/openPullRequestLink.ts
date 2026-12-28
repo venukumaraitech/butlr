@@ -1,7 +1,8 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 import { parsePullRequestAnchor } from "@butlr/shared/pullRequestAnchor";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -85,6 +86,7 @@ function shouldOpenPullRequestExternally(
 export function useOpenChangeRequestLink(
   threadRef?: ScopedThreadRef,
   panelRef?: ScopedThreadRef,
+  projectId?: ProjectId,
 ): (
   event: Pick<
     MouseEvent<HTMLElement>,
@@ -120,7 +122,9 @@ export function useOpenChangeRequestLink(
         projectId:
           (clickedThreadRef && clickedThreadRef !== resolvedThreadRef
             ? readThreadShell(clickedThreadRef)?.projectId
-            : undefined) ?? commitThread?.projectId,
+            : undefined) ??
+          projectId ??
+          commitThread?.projectId,
         primaryEnvironmentId,
         lendHostProject: resolvedPanelRef !== undefined,
       });

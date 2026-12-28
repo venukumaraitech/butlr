@@ -9,13 +9,13 @@ import { sourceControlClients } from "@butlr/client-runtime/source-control-clien
 import { visibleLinkedThreads } from "@butlr/client-runtime/state/threads";
 import { threadPullRequestLinkMode } from "@butlr/client-runtime/thread-pull-request-compatibility";
 import { normalizeThreadPullRequestKey } from "@butlr/client-runtime/thread-pull-requests";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  type PullRequestDetail,
-  type PullRequestLinkedThreadsResult,
-} from "@butlr/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@butlr/contracts/auth";
+import type {
+  PullRequestDetail,
+  PullRequestLinkedThreadsResult,
+} from "@butlr/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, select } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 

@@ -1,4 +1,5 @@
-import { ThreadId, type DeviceServiceState } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { DeviceServiceState } from "@butlr/contracts/device";
 import { describe, expect, it } from "vite-plus/test";
 import { selectedThreadDevicePreview, threadDevicePreviews } from "./threadDevicePreviews.ts";
 

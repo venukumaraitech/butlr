@@ -1,11 +1,7 @@
-import {
-  AuthSettingsWriteScope,
-  ENVIRONMENT_MACHINE_KINDS,
-  isEnvironmentMachineKind,
-  resolveEnvironmentMachineKind,
-  type EnvironmentId,
-  type ServerConfig,
-} from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { ENVIRONMENT_MACHINE_KINDS, isEnvironmentMachineKind } from "@butlr/contracts/environment";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@butlr/contracts/server";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

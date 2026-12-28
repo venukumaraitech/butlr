@@ -12,8 +12,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@butlr/contracts";
-import { SourceControlProviderKind } from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,

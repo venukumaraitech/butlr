@@ -1,4 +1,4 @@
-import type { ServerSelfUpdateOutcome } from "@butlr/contracts";
+import type { ServerSelfUpdateOutcome } from "@butlr/contracts/server";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Cause from "effect/Cause";

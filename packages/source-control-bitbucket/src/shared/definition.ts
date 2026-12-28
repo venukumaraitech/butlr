@@ -1,9 +1,7 @@
-import {
-  makeProviderSettingsSchema,
-  SettingsSecretValue,
-  SourceControlProviderKind,
-  TrimmedString,
-} from "@butlr/contracts";
+import { TrimmedString } from "@butlr/contracts/baseSchemas";
+import { makeProviderSettingsSchema } from "@butlr/contracts/settings";
+import { SettingsSecretValue } from "@butlr/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
@@ -26,6 +24,12 @@ const repositoryName = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
 const CHANGE_REQUEST_PATH = /^\/([^/]+\/[^/]+)\/pull-requests\/(\d+)(?:\/|$)/u;
 const COMMIT_PATH = /^\/([^/]+\/[^/]+)\/(?:commits|pull-requests\/\d+\/commits)\/([0-9a-f]+)\/?$/iu;
 const REPOSITORY_PAGE_PATH = /^\/([^/]+\/[^/]+)\/(?:src|pull-requests|commits)\/[^/]/u;
+// Cloud has no context path, so a repository is two segments; a workspace lists its own pull requests.
+const CLOUD_PAGE_PATH =
+  /^\/(?![^/]+\/workspace\/pull-requests\/?$)([^/]+\/[^/]+)\/(?:(?:src|pull-requests|commits|branch|branches|pipelines|deployments|jira|admin)(?:\/|$)|downloads\/?$)/u;
+// The repository's own page, which a README heading's link opens with a fragment.
+const CLOUD_REPOSITORY_HOME_PATH =
+  /^\/(?!(?:account|dashboard|product|repo|site|socialauth)\/)([^/]+\/[^/]+)\/?$/u;
 
 const KIND = SourceControlProviderKind.make("bitbucket");
 
@@ -145,8 +149,17 @@ export const definition = defineSourceControl({
   commitUrl: (input) => buildCommitUrl(input, "commits"),
   parseCommitUrl: (url) =>
     isBitbucketHost(url.hostname) ? parseCommitPath(url, COMMIT_PATH) : null,
-  repositoryUrlFromPage: (url) =>
-    isBitbucketHost(url.hostname) ? repositoryUrlFromPagePath(url, REPOSITORY_PAGE_PATH) : null,
+  repositoryUrlFromPage: (url) => {
+    if (url.hostname === "bitbucket.org") {
+      return (
+        repositoryUrlFromPagePath(url, CLOUD_PAGE_PATH) ??
+        repositoryUrlFromPagePath(url, CLOUD_REPOSITORY_HOME_PATH)
+      );
+    }
+    return isBitbucketHost(url.hostname)
+      ? repositoryUrlFromPagePath(url, REPOSITORY_PAGE_PATH)
+      : null;
+  },
   changeRequestUrlFromReferenceAutolink: () => null,
   // No endpoint reopens a declined pull request, and nothing documented moves one in or out of
   // draft, so neither is offered rather than failing when pressed.

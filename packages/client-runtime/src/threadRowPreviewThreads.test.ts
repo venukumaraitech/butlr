@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { previewThreads, seededPreviewRandom } from "./threadRowPreviewThreads.ts";

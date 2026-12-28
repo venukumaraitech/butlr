@@ -1,10 +1,7 @@
 import type { AtomCommandResult } from "@butlr/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  PreviewCloseInput,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-} from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { PreviewCloseInput, PreviewSessionSnapshot } from "@butlr/contracts/preview";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

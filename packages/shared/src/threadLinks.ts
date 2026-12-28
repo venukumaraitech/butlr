@@ -1,4 +1,5 @@
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type { Nodes } from "mdast";

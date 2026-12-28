@@ -1,9 +1,6 @@
-import {
-  AuthTerminalOperateScope,
-  type DesktopPortForward,
-  type EnvironmentId,
-  type ThreadId,
-} from "@butlr/contracts";
+import { AuthTerminalOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { DesktopPortForward } from "@butlr/contracts/ipc";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, useGT } from "gt-react";
 import { CableIcon, ClipboardCopyIcon, ExternalLinkIcon, SquareIcon } from "lucide-react";

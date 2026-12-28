@@ -13,7 +13,8 @@ import {
   type WorkflowRunNode,
   withWorkflowRun,
 } from "@butlr/client-runtime/workflows";
-import { EnvironmentId, type WorkflowQuestion } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { WorkflowQuestion } from "@butlr/contracts/workflow";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { T, Var, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -335,7 +336,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
             <Text
               className={cn(
                 "text-sm",
-                openSubject === null ? "text-foreground-secondary" : "text-primary",
+                openSubject === null ? "text-foreground-secondary" : "text-primary-text",
               )}
               numberOfLines={1}
             >

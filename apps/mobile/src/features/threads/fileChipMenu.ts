@@ -1,6 +1,6 @@
 import { formatFilePathForClipboard } from "@butlr/client-runtime/media-actions";
 import { fileBasename } from "@butlr/shared/path";
-import type { ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
 import { hostPreviewMimeTypeFromExtension } from "@butlr/shared/filePreview";

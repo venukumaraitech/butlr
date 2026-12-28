@@ -1,7 +1,9 @@
-import { type EnvironmentId, BUTLR_PROJECT_FILE_NAME, type T3ProjectFile } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { BUTLR_PROJECT_FILE_NAME, type T3ProjectFile } from "@butlr/contracts/t3ProjectFile";
 import { parseT3ProjectFile } from "@butlr/shared/t3ProjectFile";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 import { createContext, type ReactNode, useContext } from "react";
 

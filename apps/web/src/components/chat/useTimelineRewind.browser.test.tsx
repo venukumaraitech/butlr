@@ -1,5 +1,6 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
-import { EnvironmentId, RunId, type ScopedThreadRef, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { useRouterState } from "@tanstack/react-router";
 import { useRef } from "react";
 import { expect, it, vi } from "vite-plus/test";

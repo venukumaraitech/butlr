@@ -1,5 +1,6 @@
 import { useGT } from "gt-react-native";
-import type { EnvironmentId, ServerSettingsPatch } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@butlr/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

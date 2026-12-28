@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@butlr/contracts";
+import type { ManagedPolicyLimits } from "@butlr/contracts/managedPolicy";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { ManagedPolicyFileError } from "@butlr/shared/managedPolicyFile";
 import * as FileSystem from "effect/FileSystem";

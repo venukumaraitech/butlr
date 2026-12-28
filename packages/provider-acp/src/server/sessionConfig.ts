@@ -1,4 +1,4 @@
-import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@butlr/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@butlr/contracts/model";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 export interface AcpSessionMode {

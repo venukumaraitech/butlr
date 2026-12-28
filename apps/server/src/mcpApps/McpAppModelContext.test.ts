@@ -1,4 +1,4 @@
-import { ThreadId, TurnItemId } from "@butlr/contracts";
+import { ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
 import { assert, it } from "@effect/vitest";
 import * as NodeSqliteClient from "@butlr/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";

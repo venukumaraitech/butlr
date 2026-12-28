@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, IssueTrackerKind, ProjectId, ThreadId } from "@butlr/contracts";
+import { CommandId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { IssueTrackerKind } from "@butlr/contracts/issue";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

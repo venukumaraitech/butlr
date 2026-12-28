@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@butlr/contracts";
+import { TrimmedNonEmptyString } from "@butlr/contracts/baseSchemas";
+import type { ServerProviderUpdateRequiredModel } from "@butlr/contracts/server";
 import * as ModelCatalog from "@butlr/provider-core/server/ModelCatalog";
 import type { ServerProviderDraft } from "@butlr/provider-core/server/snapshotProbe";
 import { codexModelFamily } from "@butlr/shared/model";
 import { compareSemverVersions, parseSemver } from "@butlr/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@butlr/contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

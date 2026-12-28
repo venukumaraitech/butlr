@@ -1,4 +1,5 @@
-import type { ChatAttachment, EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
 import { imageMimeType } from "@butlr/shared/image";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import { remoteAttachmentImageSource } from "../../lib/filePreviewGallery";

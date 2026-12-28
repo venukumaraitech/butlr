@@ -4,8 +4,8 @@ import {
   unpinThreadRepository,
   type PinnedThreadRepository,
 } from "@butlr/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "./atom-registry";
 

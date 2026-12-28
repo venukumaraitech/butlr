@@ -3,8 +3,9 @@ import {
   connectLinkedEnvironment,
   type LinkedThreadTarget,
 } from "@butlr/client-runtime/linked-thread";
-import type { EnvironmentId, OrchestrationV2Subagent } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2Subagent } from "@butlr/contracts/orchestrationV2";
+import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { connectPairingUrl, reachesEnvironment } from "../connection/onboarding";

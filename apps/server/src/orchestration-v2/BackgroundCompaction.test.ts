@@ -3,12 +3,6 @@ import {
   EventId,
   MessageId,
   NodeId,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2ProviderThread,
-  type OrchestrationV2ProviderTurnTokenUsage,
-  type OrchestrationV2Run,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
@@ -16,7 +10,14 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/baseSchemas";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2ProviderThread,
+  OrchestrationV2ProviderTurnTokenUsage,
+  OrchestrationV2Run,
+} from "@butlr/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

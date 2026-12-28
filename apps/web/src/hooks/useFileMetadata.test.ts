@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { expect, it, vi } from "vite-plus/test";
 
 vi.mock(import("../state/session"), () => ({ useEnvironmentScope: () => true }));

@@ -1,24 +1,28 @@
+import type {
+  DisabledSkills,
+  DisabledSkillsProjectOverride,
+  McpServerConfig,
+  McpServerProjectOverrides,
+  McpServers,
+} from "@butlr/contracts/agentTools";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ThreadEnvMode } from "@butlr/contracts/environment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
 import {
-  type DisabledSkills,
-  type DisabledSkillsProjectOverride,
-  type McpServerConfig,
-  type McpServerProjectOverrides,
-  type McpServers,
-  type ModelSelection,
-  PROJECT_FILE_BACKED_SETTINGS,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
-  type ProjectFileBackedSettingKey,
-  type ProjectId,
-  type ProjectScopedServerSettingKey,
-  type ProjectSettingsOverrides,
   resolveProjectProviderInstanceEnabled,
   resolveTextGenerationSelectionEnabled,
-  type ResolvedServerSettings,
+  type ProjectScopedServerSettingKey,
+  type ProjectSettingsOverrides,
   type ServerSettings,
-  type T3ProjectFile,
-  type ThreadEnvMode,
   type WorktreeCleanupRules,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
+import {
+  PROJECT_FILE_BACKED_SETTINGS,
+  type ProjectFileBackedSettingKey,
+  type ResolvedServerSettings,
+  type T3ProjectFile,
+} from "@butlr/contracts/t3ProjectFile";
 import { readCustomModelEntries } from "./model.ts";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "./path.ts";
 import { fallbackTextGenerationModelSelection } from "./serverSettings.ts";

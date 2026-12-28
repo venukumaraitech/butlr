@@ -4,10 +4,10 @@ import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import {
   trimAsciiWhitespace,
   type RunId,
-  type ScopedThreadRef,
   type ThreadId,
   type TurnItemId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

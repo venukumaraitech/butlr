@@ -1,7 +1,8 @@
 import { parseThreadKey, threadKey } from "@butlr/client-runtime/state/entities";
 import type { EnvironmentThread } from "@butlr/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@butlr/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import * as Haptics from "expo-haptics";
 
 import { mobilePreferencesAtom } from "../../state/preferences";

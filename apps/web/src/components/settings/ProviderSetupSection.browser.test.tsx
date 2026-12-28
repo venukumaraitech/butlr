@@ -1,11 +1,7 @@
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ProviderAuthState,
-  type ProviderInstallState,
-  type ServerProvider,
-} from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@butlr/contracts/providerSetup";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -126,7 +122,6 @@ function section(options: SectionOptions = {}) {
       binaryPath={options.binaryPath}
       enabled={options.enabled ?? true}
       readOnly={options.readOnly ?? false}
-      onEnable={vi.fn()}
       displayName="Antigravity"
       managedRuntime
     />

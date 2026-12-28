@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { type M, useMessages, T, useGT, select } from "gt-react";

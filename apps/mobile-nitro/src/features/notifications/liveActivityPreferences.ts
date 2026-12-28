@@ -4,19 +4,18 @@ import { findErrorTraceId } from "@butlr/client-runtime/errors";
 import { ManagedRelay, relayRequestFailureDetail } from "@butlr/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@butlr/client-runtime/state/environmentHttpAuth";
 import { createEnvironmentCommand } from "@butlr/client-runtime/state/runtime";
+import { AuthRelayConfigureScope, AuthRelayWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
-  AuthRelayConfigureScope,
-  AuthRelayWriteScope,
-  EnvironmentCloudEndpointUnavailableError,
   EnvironmentHttpBadRequestError,
   EnvironmentHttpConflictError,
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-  type EnvironmentId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/environmentConnectHttp";
+import { EnvironmentCloudEndpointUnavailableError } from "@butlr/contracts/environmentHttp";
 import { RelayOkResponse, type RelayManagedEndpointProviderKind } from "@butlr/contracts/relay";
-import type { HttpClientResponse } from "effect/http";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

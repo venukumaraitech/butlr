@@ -1,17 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import {
-  EventId,
-  type ManagedPolicySummary,
-  type ModelSelection,
-  type OrchestrationV2AppThread,
-  ProjectId,
-  ProviderInstanceId,
-  type RuntimeMode,
-  type ServerProvider,
-  ThreadId,
-} from "@butlr/contracts";
+import { EventId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@butlr/contracts/managedPolicy";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { OrchestrationV2AppThread } from "@butlr/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
+import type { ServerProvider } from "@butlr/contracts/server";
 import type { ProviderInstance } from "@butlr/provider-core/server/driver";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

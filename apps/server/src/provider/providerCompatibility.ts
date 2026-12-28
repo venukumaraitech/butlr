@@ -1,12 +1,11 @@
+import { TrimmedNonEmptyString } from "@butlr/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { ProviderSetupError } from "@butlr/contracts/providerSetup";
 import {
-  ProviderSetupError,
-  TrimmedNonEmptyString,
   ServerProviderCompatibilityStatus,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@butlr/contracts";
+} from "@butlr/contracts/server";
 import { brokenVersionDetail } from "@butlr/provider-core/server/compatibility";
 import { satisfiesSemverRange } from "@butlr/shared/semver";
 import * as Schema from "effect/Schema";

@@ -1,17 +1,16 @@
 import {
-  ChatAttachmentId,
   EventId,
   GuestMessageId,
   GuestShareId,
   MessageId,
-  ProviderDriverKind,
   RunId,
   TurnItemId,
-  type GuestShareView,
-  type GuestStreamEvent,
-  type OrchestrationV2TurnItem,
-  type ThreadGuestMessage,
-} from "@butlr/contracts";
+} from "@butlr/contracts/baseSchemas";
+import { ChatAttachmentId } from "@butlr/contracts/chatAttachment";
+import type { ThreadGuestMessage } from "@butlr/contracts/guestShare";
+import type { GuestShareView, GuestStreamEvent } from "@butlr/contracts/guestStream";
+import type { OrchestrationV2TurnItem } from "@butlr/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

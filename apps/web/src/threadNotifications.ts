@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import type { ClientSettings } from "@butlr/contracts/settings";
 import { msg, type Msg } from "gt-react";
 

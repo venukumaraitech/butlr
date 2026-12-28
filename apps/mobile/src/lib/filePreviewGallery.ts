@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { safeDecodeURIComponent } from "@butlr/shared/markdownLinks";
 import type { FilePreviewItem, FilePreviewSource } from "../components/ui/FilePreviewModal.types";
 

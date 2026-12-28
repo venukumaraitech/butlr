@@ -1,4 +1,5 @@
-import type { EnvironmentId, SshDeviceHostConfig } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SshDeviceHostConfig } from "@butlr/contracts/device";
 import { describe, expect, it } from "vite-plus/test";
 import {
   deviceHostRemoved,

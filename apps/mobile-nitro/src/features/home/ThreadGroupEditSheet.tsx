@@ -5,7 +5,7 @@ import {
   groupIconNames,
   groupIconSvg,
 } from "@butlr/client-runtime/thread-group-editor";
-import { ProjectIconColor, type ProjectIconOverride } from "@butlr/contracts";
+import { ProjectIconColor, type ProjectIconOverride } from "@butlr/contracts/project";
 import { PROJECT_ICON_COLORS } from "@butlr/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

@@ -1,10 +1,10 @@
 import { translatableError, thrownErrorMessage } from "@butlr/client-runtime/errors";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   type DeviceHostSummary,
   type DevicePlatformAvailability,
-  type EnvironmentId,
   SshDeviceHostConfig,
-} from "@butlr/contracts";
+} from "@butlr/contracts/device";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

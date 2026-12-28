@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@butlr/contracts";
+import type { ServerProviderUsageWindow } from "@butlr/contracts/providerUsageLimits";
 import { resetCountdown } from "@butlr/shared/usageLimits";
 import { formatDuration } from "@butlr/shared/usageLimitsCopy";
 import { msg } from "gt-i18n";

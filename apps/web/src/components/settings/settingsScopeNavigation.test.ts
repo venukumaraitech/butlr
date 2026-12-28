@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@butlr/contracts";
+import { EnvironmentId, ScheduledTaskId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import {
   createMemoryHistory,
   createRootRoute,

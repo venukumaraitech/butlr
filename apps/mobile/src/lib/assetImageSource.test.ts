@@ -1,7 +1,8 @@
-import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { assetImageCacheKey } from "@butlr/client-runtime/state/asset-image-cache-key";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
-import { assetImageCacheKey, assetImageSource } from "./assetImageSource";
+import { assetImageSource } from "./assetImageSource";
 
 const environmentId = EnvironmentId.make("environment-1");
 

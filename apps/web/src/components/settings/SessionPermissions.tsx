@@ -1,4 +1,5 @@
-import { type EnvironmentId, sessionGrantsScope } from "@butlr/contracts";
+import { sessionGrantsScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,

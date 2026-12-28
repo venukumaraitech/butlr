@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import { type M, useGT, useMessages } from "gt-react-native";
-import type { SourceControlSignInPrompt } from "@butlr/contracts";
+import type { SourceControlSignInPrompt } from "@butlr/contracts/sourceControl";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,
@@ -74,6 +74,8 @@ export function AppSignInRow(props: {
           onPress: () => openUrl(prompt.verificationUri),
         },
       ],
+      // Android Back would otherwise press Cancel and end the sign-in on the server.
+      { cancelable: false },
     );
   };
 

@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@butlr/contracts";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

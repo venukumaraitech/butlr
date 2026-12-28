@@ -4,13 +4,11 @@ import {
   useComposerDraftModelState,
 } from "../../composerDraftStore";
 import { draftModelSelectionApplies } from "../../lib/chatThreadActions";
-import {
-  type ModelSelection,
-  type ProjectId,
-  ProviderDriverKind,
-  type ScopedThreadRef,
-  type ServerProvider,
-} from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,

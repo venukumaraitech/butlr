@@ -1,5 +1,6 @@
 import type { StaticScreenProps } from "@react-navigation/native";
-import type { ScopedThreadRef, TurnItemId } from "@butlr/contracts";
+import type { TurnItemId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { AddProjectDestinationScreen } from "./AddProjectScreen";
 
 type AddProjectDestinationRouteParams = {

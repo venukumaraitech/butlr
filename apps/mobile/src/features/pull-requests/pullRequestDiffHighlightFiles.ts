@@ -5,7 +5,7 @@ import {
 import type {
   PullRequestDiffFileContentsInput,
   PullRequestDiffFileContentsResult,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 
 import { createNativeReviewDiffSourceLoader } from "../diffs/nativeReviewDiffSource";
 import {

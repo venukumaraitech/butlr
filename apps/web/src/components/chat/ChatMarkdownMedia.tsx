@@ -1,11 +1,12 @@
+import { projectPanelPath } from "@butlr/client-runtime/project-entry-path";
 import { mediaFileReference, mediaUrlReference } from "@butlr/client-runtime/media-reference";
 import type {
   AssetImageDimensions,
   AssetResource,
-  EnvironmentId,
-  ScopedThreadRef,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@butlr/contracts";
+} from "@butlr/contracts/assets";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import {
   isWindowsAbsolutePath,
   normalizeProjectPathForComparison,
@@ -477,7 +478,10 @@ export function assetMediaActionsSource(input: {
             const target = { environmentId, threadId: resource.threadId };
             useRightPanelStore
               .getState()
-              .openFile(target, resolvePanelFilePath(target, relativePath, input.workspaceRoot));
+              .openFile(
+                target,
+                resolvePanelFilePath(target, projectPanelPath(relativePath), input.workspaceRoot),
+              );
           },
         }
       : {}),

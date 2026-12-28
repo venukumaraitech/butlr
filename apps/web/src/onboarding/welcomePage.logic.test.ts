@@ -1,4 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@butlr/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { groupWelcomeAgents } from "./welcomePage.logic";

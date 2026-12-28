@@ -1,4 +1,4 @@
-import type { DiscoveredLocalServer } from "@butlr/contracts";
+import type { DiscoveredLocalServer } from "@butlr/contracts/preview";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mergeServers } from "./useDiscoveredLocalServers";

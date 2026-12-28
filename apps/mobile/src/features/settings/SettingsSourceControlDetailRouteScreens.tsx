@@ -9,11 +9,9 @@ import {
   sourceControlClients,
   sourceControlProviderSummary,
 } from "@butlr/client-runtime/source-control-clients";
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type SourceControlProviderKind,
-} from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";

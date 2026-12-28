@@ -16,13 +16,10 @@ import {
   type ThreadRepositorySection,
   type ThreadRepositorySections,
 } from "@butlr/client-runtime/state/thread-repositories";
-import {
-  AuthFilesystemReadScope,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedThreadRef,
-  type TaskFolder,
-} from "@butlr/contracts";
+import { AuthFilesystemReadScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { TaskFolder } from "@butlr/contracts/workspaceFolders";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react-native";
 import { memo, useState } from "react";
 

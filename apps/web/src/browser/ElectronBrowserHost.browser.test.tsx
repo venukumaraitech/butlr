@@ -1,12 +1,8 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import {
-  DEFAULT_CLIENT_SETTINGS,
-  EnvironmentId,
-  ThreadId,
-  type ClientSettings,
-  type DesktopPreviewBridge,
-  type PreviewSessionSnapshot,
-} from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { DesktopPreviewBridge } from "@butlr/contracts/ipc";
+import type { PreviewSessionSnapshot } from "@butlr/contracts/preview";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@butlr/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../test/render";

@@ -1,6 +1,7 @@
 import { createPeerPairingCodeCommand } from "@butlr/client-runtime/state/peerPairingCode";
 import { runAtomCommand, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { AuthMcpClientAccess, EnvironmentId } from "@butlr/contracts";
+import type { AuthMcpClientAccess } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

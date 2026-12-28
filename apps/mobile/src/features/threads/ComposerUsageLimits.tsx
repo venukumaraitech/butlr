@@ -1,5 +1,6 @@
 import { providerClients } from "@butlr/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@butlr/contracts/providerUsageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

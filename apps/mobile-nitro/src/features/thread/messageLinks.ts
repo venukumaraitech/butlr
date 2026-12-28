@@ -1,4 +1,5 @@
-import type { EnvironmentId, ScopedThreadRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,

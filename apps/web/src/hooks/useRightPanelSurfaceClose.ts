@@ -2,8 +2,8 @@ import {
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-  type ScopedThreadRef,
-} from "@butlr/contracts";
+} from "@butlr/contracts/auth";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
 import { getTerminalLabel } from "@butlr/shared/terminalLabelsCopy";
 import { agentControlledBrowserCloseConfirmation } from "../components/ChatView.logic";

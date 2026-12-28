@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@butlr/contracts";
+import type { ServerProviderUsageWindow } from "@butlr/contracts/providerUsageLimits";
 import {
   clampPercent,
   makeUnavailableUsageLimits,

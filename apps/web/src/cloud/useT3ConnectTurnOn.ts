@@ -1,15 +1,12 @@
-import {
-  AuthRelayReadScope,
-  AuthRelayWriteScope,
-  type EnvironmentId,
-  managedCapabilityDenial,
-} from "@butlr/contracts";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@butlr/contracts/managedPolicy";
 
 import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
-import { resolveT3ConnectTurnOn } from "./t3ConnectState";
+import { resolveT3ConnectTurnOn } from "@butlr/client-runtime/butlr-connect-state";
 
 /** Whether this client can turn on Butlr Connect for `environmentId`, and if not, why. */
 export function useT3ConnectTurnOn(environmentId: EnvironmentId | null) {

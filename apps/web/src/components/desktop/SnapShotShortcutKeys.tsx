@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@butlr/contracts";
+import type { SnapShotShortcut } from "@butlr/contracts/settings";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

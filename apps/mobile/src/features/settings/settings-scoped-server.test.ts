@@ -1,9 +1,5 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type EnvironmentId,
-  type ProjectId,
-  type ServerSettings,
-} from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@butlr/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { SettingsTarget } from "./settings-environment-filter";

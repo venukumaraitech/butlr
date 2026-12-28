@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@butlr/contracts";
+import type { ServerProviderSubProvider } from "@butlr/contracts/server";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

@@ -1,4 +1,6 @@
-import { GitCommandError, type OrchestrationV2ThreadShell, type ProjectId } from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import { GitCommandError } from "@butlr/contracts/git";
+import type { OrchestrationV2ThreadShell } from "@butlr/contracts/orchestrationV2";
 import { isNetworkPath, workspaceRelativeFilePath } from "@butlr/shared/path";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

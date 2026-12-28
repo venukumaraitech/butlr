@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@butlr/contracts";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import { defineProviderClient } from "@butlr/provider-core/client";
 
 import { AcpRegistrySettings } from "./settings.ts";

@@ -1,10 +1,9 @@
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import {
-  type EnvironmentId,
   isListedThreadLineage,
   type OrchestrationV2ThreadShell,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
 
 import { threadKey } from "./entities.ts";
 

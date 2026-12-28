@@ -6,12 +6,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
-import {
-  projectCloneDisplayName,
-  type EnvironmentId,
-  type ProjectCloneSnapshot,
-  type ProjectId,
-} from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@butlr/contracts/projectClone";
 import { projectCloneProgressSummary } from "@butlr/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";

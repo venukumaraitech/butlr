@@ -1,4 +1,7 @@
-import type { BrowserImportSourceId, BrowserImportSourceProfile } from "@butlr/contracts";
+import type {
+  BrowserImportSourceId,
+  BrowserImportSourceProfile,
+} from "@butlr/contracts/browserImport";
 import * as NodeSqliteClient from "@butlr/shared/nodeSqliteClient";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { directoryCandidateNames } from "@butlr/shared/directoryEntries";
@@ -8,7 +11,8 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as SqlClient from "effect/sql/SqlClient";
 
 export type BrowserImportEngine = "chromium" | "firefox" | "safari";

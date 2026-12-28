@@ -1,10 +1,7 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProjectId,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@butlr/contracts/settings";
 import { isAgentMcpServerOff } from "@butlr/shared/agentTools";
 import { describe, expect, it } from "vite-plus/test";
 

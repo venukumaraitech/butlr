@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@butlr/contracts";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { totalTokens } from "@butlr/provider-core/server/usage";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { SpawnExecutableResolution } from "@butlr/shared/shell";

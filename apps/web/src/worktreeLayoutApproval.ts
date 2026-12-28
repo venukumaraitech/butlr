@@ -1,12 +1,8 @@
 import { managedCapabilityDenial } from "@butlr/client-runtime/contract-labels";
 import { runAtomCommand, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import {
-  AuthFilesystemReadScope,
-  AuthTerminalOperateScope,
-  type EnvironmentId,
-  type ProjectId,
-  type WorktreeLayoutCommand,
-} from "@butlr/contracts";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@butlr/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

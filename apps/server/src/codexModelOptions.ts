@@ -1,4 +1,4 @@
-import type { ModelSelection } from "@butlr/contracts";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,

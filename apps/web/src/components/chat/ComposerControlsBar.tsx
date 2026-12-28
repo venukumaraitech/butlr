@@ -11,14 +11,11 @@ import {
   ComposerModelPicker,
   type RuntimeModeOption,
 } from "./ComposerFooterControls";
-import {
-  type EnvironmentId,
-  type ModelSelection,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-  type RuntimeMode,
-  type ServerProvider,
-} from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
+import type { ServerProvider } from "@butlr/contracts/server";
 import type { EffortDisplay } from "@butlr/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";

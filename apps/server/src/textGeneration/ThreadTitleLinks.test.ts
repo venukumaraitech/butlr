@@ -1,6 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SourceControlProviderError, SourceControlProviderKind } from "@butlr/contracts";
+import {
+  SourceControlProviderError,
+  SourceControlProviderKind,
+} from "@butlr/contracts/sourceControl";
 import * as TestSourceControlHost from "@butlr/source-control-testing/TestSourceControlHost";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

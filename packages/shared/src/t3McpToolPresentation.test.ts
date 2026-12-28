@@ -43,6 +43,12 @@ describe("resolveT3McpSummaryAction", () => {
       "thread-transfers",
     );
     expect(resolveT3McpSummaryAction("butlr_thread_configure", {})).toBe("thread-configuration");
+    expect(
+      resolveT3McpSummaryAction("butlr_thread_configure", {
+        toolName: "butlr_thread_configure",
+        args: { modelSelection: { provider: "codex", model: "gpt-5" } },
+      }),
+    ).toBe("thread-configure");
     expect(resolveT3McpSummaryAction("schedule_task", { scheduledTaskId: "task-1" })).toBe(
       "schedule-update",
     );

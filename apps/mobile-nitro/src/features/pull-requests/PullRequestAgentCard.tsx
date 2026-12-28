@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@butlr/contracts";
+import type { PullRequestDetail } from "@butlr/contracts/pullRequest";
 import { msg } from "gt-i18n";
 import { View } from "nitro-ui-renderer";
 

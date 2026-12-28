@@ -5,7 +5,7 @@
  *
  * @module provider-fx/server/skills
  */
-import type { ServerProviderSkill } from "@butlr/contracts";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import { resolveEntryType } from "@butlr/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

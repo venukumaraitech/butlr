@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { FxSettings } from "@butlr/provider-fx/settings";
 import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@butlr/provider-fx/testing";
-import { ProviderInstanceId } from "@butlr/contracts";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

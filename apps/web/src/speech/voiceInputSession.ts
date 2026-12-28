@@ -10,18 +10,18 @@ import {
   type VoiceInputState,
 } from "@butlr/client-runtime/voice-input";
 import type { PreparedConnection } from "@butlr/client-runtime/connection";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { EnvironmentInternalError } from "@butlr/contracts/environmentHttp";
+import { type ClientSettings, DEFAULT_CLIENT_SETTINGS } from "@butlr/contracts/settings";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
-  ClientSettings,
-  EnvironmentId,
   EnvironmentSpeechStatus,
   SpeechCustomWords,
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@butlr/contracts";
-import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@butlr/contracts";
+} from "@butlr/contracts/speech";
 import { resolveSpeechVocabulary } from "@butlr/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";

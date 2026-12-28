@@ -7,11 +7,11 @@ import {
   EventId,
   NodeId,
   ProjectId,
-  ProviderInstanceId,
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

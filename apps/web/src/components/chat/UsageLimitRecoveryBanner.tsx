@@ -1,11 +1,11 @@
 import { mSource, useMessages, T, msg, useGT } from "gt-react";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 import type { MessageResolver } from "~/i18n/messages";
-import {
-  type OrchestrationV2LimitRecovery,
-  type OrchestrationV2LimitRecoveryUpdate,
-  type RunId,
-} from "@butlr/contracts";
+import type { RunId } from "@butlr/contracts/baseSchemas";
+import type {
+  OrchestrationV2LimitRecovery,
+  OrchestrationV2LimitRecoveryUpdate,
+} from "@butlr/contracts/orchestrationV2";
 import { type TimestampFormat } from "@butlr/contracts/settings";
 import { deadlineStore } from "@butlr/client-runtime/clock";
 import { limitRecoveryOwnsSnooze } from "@butlr/client-runtime/state/thread-execution";

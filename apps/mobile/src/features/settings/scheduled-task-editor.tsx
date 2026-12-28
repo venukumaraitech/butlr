@@ -2,7 +2,7 @@ import { msg, useMessages } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
 import { scheduledTaskDefaultModel } from "@butlr/client-runtime/scheduled-task-model";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { useMemo, useCallback, type Dispatch, type SetStateAction } from "react";
 
 import { useProjects, useQuietThreadShell, useServerConfigs } from "../../state/entities";

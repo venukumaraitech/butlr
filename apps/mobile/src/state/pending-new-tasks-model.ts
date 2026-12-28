@@ -1,5 +1,5 @@
 import type { EnvironmentShellStatus } from "@butlr/client-runtime/state/shell";
-import type { EnvironmentId, MessageId, ProjectId } from "@butlr/contracts";
+import type { EnvironmentId, MessageId, ProjectId } from "@butlr/contracts/baseSchemas";
 
 import { mSource } from "gt-react-native";
 import type { MessageResolver } from "../i18n/messages";

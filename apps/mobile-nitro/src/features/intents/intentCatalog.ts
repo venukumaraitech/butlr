@@ -2,7 +2,7 @@ import { isPickableProjectMember } from "@butlr/client-runtime/state/project-gro
 import { resolveThreadListRowStatus } from "@butlr/client-runtime/state/thread-list";
 import { filterSearchableThreads } from "@butlr/client-runtime/state/thread-search";
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/models";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 /** Matches ios/T3Intents/T3IntentCatalog.swift. */
 export interface IntentCatalog {

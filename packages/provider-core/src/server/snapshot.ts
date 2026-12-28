@@ -1,8 +1,6 @@
-import type {
-  ProviderUsageLimitsUpdate,
-  ServerProvider,
-  ServerSettingsError,
-} from "@butlr/contracts";
+import type { ProviderUsageLimitsUpdate } from "@butlr/contracts/providerUsageLimits";
+import type { ServerProvider } from "@butlr/contracts/server";
+import type { ServerSettingsError } from "@butlr/contracts/settings";
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import type { ProviderMaintenanceCapabilities } from "./maintenance.ts";

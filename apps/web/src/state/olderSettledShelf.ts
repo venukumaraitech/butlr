@@ -8,7 +8,7 @@ import {
   wantedOlderSettledPages,
   type OlderSettledScope,
 } from "@butlr/client-runtime/state/threads";
-import type { EnvironmentId, ProjectId } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 import { useEffect, useState } from "react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

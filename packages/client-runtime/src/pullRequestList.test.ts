@@ -1,5 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId, SourceControlProviderKind, type PullRequestListEntry } from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestListEntry } from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,

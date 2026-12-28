@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadProjection } from "@butlr/contracts";
+import type { OrchestrationV2ThreadProjection } from "@butlr/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import { threadAllowsProviderSwitch } from "./thread-provider-switching";

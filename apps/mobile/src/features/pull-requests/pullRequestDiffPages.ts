@@ -1,7 +1,7 @@
 import { orderDiffFilesForReview } from "@butlr/client-runtime/diff-file-order";
 import type { ChangeRequestTerminology } from "@butlr/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type { PullRequestDiffResult } from "@butlr/contracts";
+import type { PullRequestDiffResult } from "@butlr/contracts/pullRequest";
 import { mSource, msg, select } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

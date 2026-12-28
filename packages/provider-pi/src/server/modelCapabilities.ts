@@ -1,8 +1,8 @@
-import {
-  type ModelCapabilities,
-  type ProviderOptionChoice,
-  type ProviderOptionDescriptor,
-} from "@butlr/contracts";
+import type {
+  ModelCapabilities,
+  ProviderOptionChoice,
+  ProviderOptionDescriptor,
+} from "@butlr/contracts/model";
 import { createModelCapabilities } from "@butlr/shared/model";
 import * as Predicate from "effect/Predicate";
 import { PI_ANTHROPIC_FAST_MODE_MODELS } from "./mcpExtensionSource.ts";

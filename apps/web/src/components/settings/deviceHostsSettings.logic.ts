@@ -1,4 +1,5 @@
-import type { EnvironmentId, SshDeviceHostConfig } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SshDeviceHostConfig } from "@butlr/contracts/device";
 import { msg } from "gt-react";
 
 import { translatableError } from "@butlr/client-runtime/errors";

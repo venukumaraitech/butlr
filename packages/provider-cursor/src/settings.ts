@@ -1,4 +1,6 @@
-import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@butlr/contracts";
+import { TrimmedString } from "@butlr/contracts/baseSchemas";
+import { CustomModelSetting } from "@butlr/contracts/model";
+import { makeProviderSettingsSchema } from "@butlr/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@butlr/contracts";
+import type { DesktopBridge } from "@butlr/contracts/ipc";
 
 const SNAP_SHOT_FOCUS_EVENT = "butlr:focus-composer";
 

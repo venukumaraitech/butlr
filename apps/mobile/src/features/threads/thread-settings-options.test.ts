@@ -2,12 +2,10 @@ import {
   getPromptControlledTraits,
   getTraitSelectChange,
 } from "@butlr/client-runtime/model-traits";
-import {
-  ProviderInstanceId,
-  type ManagedPolicySummary,
-  type ProviderOptionDescriptor,
-  type RuntimeMode,
-} from "@butlr/contracts";
+import type { ManagedPolicySummary } from "@butlr/contracts/managedPolicy";
+import type { ProviderOptionDescriptor } from "@butlr/contracts/model";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

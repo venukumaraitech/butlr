@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestRef } from "@butlr/contracts/pullRequest";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";

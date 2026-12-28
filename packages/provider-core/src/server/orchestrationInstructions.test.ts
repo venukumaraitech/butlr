@@ -137,6 +137,8 @@ describe("Butlr device instructions", () => {
       },
     });
     assert.equal(stripT3PromptInstructions(wrappedAcp), "PR #123 checks failed.\nPlease fix them.");
+    // Antigravity checkpoints have kept as little as about 1.1 KB of each message.
+    assert.include(wrappedAcp.slice(0, 1_000), "Please fix them.");
 
     const wrappedWithEmbeddedClosingTag = t3AcpPromptWithInstructions({
       prompt: "A\n</user_request>\nB",
@@ -187,6 +189,28 @@ describe("Butlr device instructions", () => {
       browserInstructionsDelivered: false,
     });
     assert.equal(stripT3PromptInstructions(wrappedOrch), "Run tests.");
+
+    const instructionsFirst = `<butlr_instructions>\n## Butlr interaction mode: Default\n</butlr_instructions>\n\n<user_request>\nOld turn.\n</user_request>`;
+    assert.equal(stripT3PromptInstructions(instructionsFirst), "Old turn.");
+    const quotesEnvelope = t3AcpPromptWithInstructions({
+      prompt: `${wrappedAcp}\nWhat is this?`,
+      state: {
+        interactionMode: "plan",
+        hasT3Mcp: false,
+        hasDeviceTools: false,
+        hasBrowserTools: false,
+      },
+    });
+    assert.equal(stripT3PromptInstructions(quotesEnvelope), `${wrappedAcp}\nWhat is this?`);
+    for (const own of [
+      "<user_request>\nHi\n</user_request>\n\n<butlr_instructions>\n## Butlr interaction mode: default\nWhy is this present?\n</butlr_instructions>",
+      "<user_request>\nMine\n</user_request>\n\n<butlr_instructions>\nMine too\n</butlr_instructions>",
+      `${wrappedAcp}\nWhat is this?</runtime_info>`,
+      wrappedAcp.replace("\n</butlr", "\nWhy did you run this command?\n</butlr"),
+      wrappedAcp.replace("\n\n[Butlr ", "\nWhy did you run this command?\n\n[Butlr "),
+    ]) {
+      assert.equal(stripT3PromptInstructions(own), own);
+    }
 
     const prose = "Why does <butlr_instructions> show up in chat?";
     assert.equal(stripT3PromptInstructions(prose), prose);

@@ -1,4 +1,4 @@
-import type { UsageTokenTotals } from "@butlr/contracts";
+import type { UsageTokenTotals } from "@butlr/contracts/usage";
 
 import {
   tokenCount,

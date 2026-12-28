@@ -17,23 +17,24 @@ import {
   AuthFilesystemReadScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
+} from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SecretProviderId } from "@butlr/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@butlr/contracts/settingsSecretValue";
+import {
   CLOUD_SPEECH_LABELS,
   CLOUD_SPEECH_PROVIDER_NAMES,
   CloudSpeechApiKey,
   CloudSpeechModelId,
   CloudSpeechProvider,
-  isSecretReference,
   type CloudSpeechModel,
-  type EnvironmentId,
   type EnvironmentSpeechModel,
-  type SecretProviderId,
-  type SettingsSecretValue,
   type SpeechBenchmarkTier,
-} from "@butlr/contracts";
+} from "@butlr/contracts/speech";
 import { formatBytes } from "@butlr/shared/formatBytes";
 import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@butlr/shared/speech";
 import { cloudSpeechDisclosure } from "@butlr/shared/speechCopy";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import { useEffect, useState } from "react";

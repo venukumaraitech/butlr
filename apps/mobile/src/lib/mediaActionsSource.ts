@@ -1,5 +1,6 @@
 import type { MediaReference } from "@butlr/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { AssetResource } from "@butlr/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type AttachPreviewFile = (

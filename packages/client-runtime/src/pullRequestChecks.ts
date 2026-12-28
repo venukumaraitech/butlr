@@ -1,4 +1,8 @@
-import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@butlr/contracts";
+import type {
+  PullRequestCheck,
+  PullRequestChecks,
+  PullRequestDetail,
+} from "@butlr/contracts/pullRequest";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

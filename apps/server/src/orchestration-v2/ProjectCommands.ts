@@ -1,17 +1,14 @@
-import { graphemeSegmenter } from "../utils/graphemePrefix.ts";
+import { graphemeSegmenter } from "@butlr/shared/graphemes";
 
-import {
-  type CommandId,
-  type EventId,
-  MAX_SCRIPT_ID_LENGTH,
-  type ModelSelection,
-  type ProjectIconOverride,
-  ProjectId,
-  type ProjectScript,
-  type ProjectTrackedFolder,
-  SCRIPT_RUN_COMMAND_PATTERN,
-  type ThreadEnvMode,
-} from "@butlr/contracts";
+import { type CommandId, type EventId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ThreadEnvMode } from "@butlr/contracts/environment";
+import { MAX_SCRIPT_ID_LENGTH, SCRIPT_RUN_COMMAND_PATTERN } from "@butlr/contracts/keybindings";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type {
+  ProjectIconOverride,
+  ProjectScript,
+  ProjectTrackedFolder,
+} from "@butlr/contracts/project";
 import { countProjectMonogramGraphemes } from "@butlr/shared/projectMonogram";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";

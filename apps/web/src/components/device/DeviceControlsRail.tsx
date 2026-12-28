@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@butlr/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@butlr/contracts/device";
 import {
   Camera,
   ChevronLeft,

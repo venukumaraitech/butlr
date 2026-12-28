@@ -1,4 +1,4 @@
-import { CHECKPOINT_DIFF_TRUNCATED_MARKER } from "@butlr/contracts";
+import { CHECKPOINT_DIFF_TRUNCATED_MARKER } from "@butlr/contracts/checkpointDiff";
 import { filePreviewKind, type FilePreviewKind } from "@butlr/shared/filePreview";
 
 const BINARY_FILE_KINDS: ReadonlySet<FilePreviewKind> = new Set([

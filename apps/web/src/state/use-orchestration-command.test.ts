@@ -2,10 +2,10 @@ import type { AtomCommand } from "@butlr/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
-  EnvironmentId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/auth";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { assert, beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

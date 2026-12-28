@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { DesktopUpdateState } from "@butlr/contracts";
+import type { DesktopUpdateState } from "@butlr/contracts/ipc";
 
 import {
   getDesktopUpdateButtonTooltip,

@@ -1,16 +1,11 @@
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@butlr/client-runtime/state/pull-requests";
 import { scopedProjectKey } from "@butlr/client-runtime/environment";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  EnvironmentId,
-  ProjectId,
-  SourceControlProviderKind,
-  ThreadId,
-  type PullRequestDetailView,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@butlr/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestDetailView } from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { ToastProvider } from "~/components/ui/toast";

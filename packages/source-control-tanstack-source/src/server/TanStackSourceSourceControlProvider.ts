@@ -1,10 +1,10 @@
+import { requireSettingsSecretLiteral } from "@butlr/contracts/settingsSecretValue";
 import {
-  requireSettingsSecretLiteral,
   SourceControlProviderError,
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@butlr/contracts";
+} from "@butlr/contracts/sourceControl";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import {
   isExecutableOnPath,

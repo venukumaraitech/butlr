@@ -3,16 +3,16 @@ import { parseScopedThreadKey, scopedThreadKey } from "@butlr/client-runtime/env
 import { PREVIEW_STREAM_BASE_PATH } from "@butlr/client-runtime/preview/server-browser-stream";
 import { createPreviewEnvironmentAtoms } from "@butlr/client-runtime/state/preview";
 import { resolveDeviceHubAccess } from "@butlr/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
-  ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/preview";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";

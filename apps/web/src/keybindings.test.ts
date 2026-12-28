@@ -5,12 +5,12 @@ import {
   mergeWithDefaultKeybindings,
 } from "@butlr/shared/keybindings";
 
-import {
-  type KeybindingCommand,
-  type KeybindingShortcut,
-  type KeybindingWhenNode,
-  type ResolvedKeybindingsConfig,
-} from "@butlr/contracts";
+import type {
+  KeybindingCommand,
+  KeybindingShortcut,
+  KeybindingWhenNode,
+  ResolvedKeybindingsConfig,
+} from "@butlr/contracts/keybindings";
 import {
   findStepFromShortcut,
   formatShortcutLabel,

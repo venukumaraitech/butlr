@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { chooseVoiceDestination, voiceGrantAtom, voiceRouteAtom } from "./voiceDestination";

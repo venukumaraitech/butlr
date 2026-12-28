@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 /**
  * Toggles one connected environment in the Settings scope. `null` means every environment.

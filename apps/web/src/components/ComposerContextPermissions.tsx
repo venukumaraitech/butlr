@@ -1,4 +1,6 @@
-import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";

@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel } from "@butlr/contracts";
+import type { EnvironmentSpeechModel } from "@butlr/contracts/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { filterSpeechModels } from "./speechModelBrowser";

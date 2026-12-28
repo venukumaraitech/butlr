@@ -1,4 +1,4 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@butlr/contracts";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";

@@ -1,10 +1,7 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import {
-  type EnvironmentId,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@butlr/contracts";
+import { type EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@butlr/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@butlr/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { type ClosedViewEntry, useClosedViewStore } from "./closedViewStore";

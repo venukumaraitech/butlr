@@ -1,8 +1,8 @@
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
-  EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@butlr/contracts";
+} from "@butlr/contracts/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,4 +1,5 @@
-import type { OrchestrationV2ProviderCapabilities, RuntimeMode } from "@butlr/contracts";
+import type { OrchestrationV2ProviderCapabilities } from "@butlr/contracts/orchestrationV2";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { AcpProviderCapabilities } from "@butlr/provider-acp/server/capabilities";
 
 /**

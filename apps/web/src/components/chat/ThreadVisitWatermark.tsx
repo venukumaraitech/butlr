@@ -3,8 +3,8 @@ import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import { parseThreadKey, threadKey } from "@butlr/client-runtime/state/entities";
 import { threadWokeAt } from "@butlr/client-runtime/state/thread-settled";
 import { createThreadVisitTracker } from "@butlr/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { useThreadHtmlPreviewTheme } from "../../hooks/useHtmlRenderTheme";

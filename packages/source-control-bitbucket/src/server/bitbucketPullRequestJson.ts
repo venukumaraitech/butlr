@@ -8,6 +8,7 @@ import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import { TrimmedNonEmptyString } from "@butlr/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheckStatus,
@@ -17,8 +18,7 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@butlr/contracts";
-import { TrimmedNonEmptyString } from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import { decodeJsonResult } from "@butlr/shared/schemaJson";
 
 import { dedupeChecks } from "@butlr/source-control-core/server/pullRequestChecks";

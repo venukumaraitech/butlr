@@ -1,5 +1,6 @@
 import { type KnownTerminalSession } from "@butlr/client-runtime/state/terminal";
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@butlr/contracts";
+import type { ProjectScript } from "@butlr/contracts/project";
+import { DEFAULT_TERMINAL_ID } from "@butlr/contracts/terminal";
 import { fileBasename, isWindowsAbsolutePath } from "@butlr/shared/path";
 import { projectScriptMenuLabel } from "@butlr/shared/projectScriptsCopy";
 import { nextTerminalId } from "@butlr/shared/terminalLabels";

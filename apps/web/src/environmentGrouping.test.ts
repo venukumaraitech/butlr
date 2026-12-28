@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, ProviderInstanceId } from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 import {
   buildPhysicalToLogicalProjectKeyMap,

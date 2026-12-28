@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

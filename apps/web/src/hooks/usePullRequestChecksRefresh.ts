@@ -1,5 +1,5 @@
 import { pullRequestChecksRefreshIntervalMs } from "@butlr/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@butlr/contracts";
+import type { PullRequestCheck } from "@butlr/contracts/pullRequest";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

@@ -1,4 +1,4 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedProjectRef, ScopedThreadRef } from "@butlr/contracts/environment";
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

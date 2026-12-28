@@ -1,6 +1,6 @@
 import { foldSearchText } from "@butlr/shared/path";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import type { ContextMenuSource } from "@butlr/contracts";
+import type { ContextMenuSource } from "@butlr/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";

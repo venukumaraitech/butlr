@@ -1,12 +1,11 @@
+import { EnvironmentAuthorizationError } from "@butlr/contracts/auth";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
-  EnvironmentAuthorizationError,
-  EnvironmentId,
-  ProjectId,
-  ProviderInstanceId,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { applyServerSettingsPatch } from "@butlr/shared/serverSettings";
 import * as Cause from "effect/Cause";

@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@butlr/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { splitFilePathPosition } from "@butlr/shared/fileLinks";
 import { type M, msg } from "gt-react";
 

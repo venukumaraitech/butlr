@@ -1,6 +1,6 @@
 import type { WorkEntryIconName } from "@butlr/client-runtime/work-log/entry-icon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@butlr/contracts";
+import type { ToolActivityIcon } from "@butlr/contracts/providerRuntime";
 import { toolActivityFaviconUrl } from "@butlr/shared/favicon";
 import { getProjectFaviconCacheKey } from "@butlr/shared/projectFavicon";
 import { use, useState } from "react";

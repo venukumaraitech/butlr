@@ -6,7 +6,8 @@ import {
   issueCommentDraftAtom,
 } from "@butlr/client-runtime/state/issues";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, IssueCommentAudience, IssueRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { IssueCommentAudience, IssueRef } from "@butlr/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 import { useContext, useRef } from "react";

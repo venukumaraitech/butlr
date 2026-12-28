@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { writeFakeCli } from "@butlr/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Duration from "effect/Duration";

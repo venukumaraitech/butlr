@@ -1,10 +1,6 @@
 import { scopedThreadKey, scopeThreadRef } from "@butlr/client-runtime/environment";
-import {
-  type EnvironmentId,
-  type PreviewEvent,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@butlr/contracts";
+import { type EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { PreviewEvent, PreviewSessionSnapshot } from "@butlr/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

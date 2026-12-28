@@ -5,7 +5,7 @@ import {
   pullRequestCandidateForIssueLink,
 } from "../lib/pullRequestNavigation";
 import { isAtomCommandInterrupted } from "@butlr/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { useProjects, useThreadShell } from "../state/entities";
 import { tryOpenWebLink } from "../lib/openExternalUrl";
 import { appAtomRegistry } from "../state/atom-registry";

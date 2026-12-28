@@ -1,9 +1,6 @@
-import {
-  AuthOrchestrationReadScope,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerConfig,
-} from "@butlr/contracts";
+import { AuthOrchestrationReadScope } from "@butlr/contracts/auth";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveUsageAccess, unansweredUsageAccessRequests } from "./usageAccess.ts";

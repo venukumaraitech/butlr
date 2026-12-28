@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 

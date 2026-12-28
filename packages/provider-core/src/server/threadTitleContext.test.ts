@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ChatAttachmentId } from "@butlr/contracts";
+import { ChatAttachmentId } from "@butlr/contracts/chatAttachment";
 import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@butlr/shared/composerContextReferences";
 import { formatThreadTitleContext, VOICE_MESSAGE } from "./threadTitleContext.ts";
 

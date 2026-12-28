@@ -1,14 +1,15 @@
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { ConnectionTraceId } from "./ConnectionTraceId";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { hasSavedBearerRoute, hostFreezeNotice } from "@butlr/client-runtime/connection";
 import type { AtomCommandResult } from "@butlr/client-runtime/state/runtime";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@butlr/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 
@@ -311,8 +312,8 @@ export function ConnectionEnvironmentRow(props: {
                     tintColorClassName="accent-primary-foreground"
                     type="monochrome"
                   />
-                  <Text className="text-xs font-t3-bold tracking-[0.8px] uppercase text-primary-foreground">
-                    <T>Save</T>
+                  <Text className="text-xs font-t3-bold tracking-[0.8px] text-primary-foreground">
+                    {gt`Save`.toUpperCase()}
                   </Text>
                 </Pressable>
               )}

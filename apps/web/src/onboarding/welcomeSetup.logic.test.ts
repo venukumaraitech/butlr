@@ -1,11 +1,7 @@
-import {
-  type ProviderAuthState,
-  ProviderDriverKind,
-  type ProviderInstallState,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@butlr/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@butlr/contracts/providerSetup";
+import type { ServerProvider } from "@butlr/contracts/server";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

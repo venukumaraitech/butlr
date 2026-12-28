@@ -1,4 +1,4 @@
-import type { PreviewSessionSnapshot } from "@butlr/contracts";
+import type { PreviewSessionSnapshot } from "@butlr/contracts/preview";
 import { isLoopbackHost } from "@butlr/shared/preview";
 import { msg } from "gt-i18n";
 

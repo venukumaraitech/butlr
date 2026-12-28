@@ -3,16 +3,12 @@ import {
   getCloneDirectoryName,
   projectSubdirectory,
 } from "@butlr/client-runtime/operations/projects";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedThreadRef,
-  type ThreadHandoffProjectChoice,
-  type TurnItemId,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProjectId, TurnItemId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@butlr/contracts/rpc";
 import { withoutRemoteUrlCredentials } from "@butlr/shared/cloneUrl";
+import { projectsWithRepository } from "@butlr/shared/repositoryProjects";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 
@@ -49,11 +45,8 @@ export function useHandoffProject(
           ...synced.filter((project) => !projectChoices.some(({ id }) => id === project.id)),
         ]
       : synced;
-  const key = source?.repositoryIdentity?.canonicalKey;
-  const matches =
-    key && !projectChoices
-      ? synced.filter((project) => project.repositoryIdentity?.canonicalKey === key)
-      : [];
+  const identity = source?.repositoryIdentity;
+  const matches = identity && !projectChoices ? projectsWithRepository(synced, identity) : [];
   const project =
     candidates.find(
       (candidate) => picked?.environmentId === targetId && picked?.projectId === candidate.id,

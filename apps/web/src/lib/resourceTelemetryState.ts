@@ -1,10 +1,9 @@
-import { AuthDiagnosticsReadScope } from "@butlr/contracts";
-import { AuthEnvironmentMaintainScope } from "@butlr/contracts";
+import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@butlr/contracts";
+} from "@butlr/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

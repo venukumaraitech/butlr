@@ -1,6 +1,6 @@
 import type { DeviceHubAccess } from "@butlr/client-runtime/device/hub-access";
 import { isMarked } from "@butlr/client-runtime/errors";
-import type { DevicePlatform } from "@butlr/contracts";
+import type { DevicePlatform } from "@butlr/contracts/device";
 
 export interface DeviceStreamConfiguration {
   readonly access: DeviceHubAccess;

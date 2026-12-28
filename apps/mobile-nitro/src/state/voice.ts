@@ -17,21 +17,24 @@ import {
   unloadEnvironmentSpeechModel,
   VoiceTranscriptionError,
 } from "@butlr/client-runtime/voice-input";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { VoiceTranscriptionDestination } from "@butlr/contracts/settings";
+import type { SettingsSecretValue } from "@butlr/contracts/settingsSecretValue";
 import {
-  AuthOrchestrationOperateScope,
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   type CloudSpeechModelId,
   type CloudSpeechProvider,
-  type EnvironmentId,
-  type SettingsSecretValue,
-  type VoiceTranscriptionDestination,
-} from "@butlr/contracts";
+} from "@butlr/contracts/speech";
 import { voiceM4aMode, effectiveSpeechLanguage } from "@butlr/shared/speech";
 import { T3Voice } from "app-t3voice";
 import * as Effect from "effect/Effect";
-import { FetchHttpClient, type HttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { msg } from "gt-i18n";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@butlr/contracts";
+import type { IssueListEntry } from "@butlr/contracts/issue";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 
 const isEnvironmentId = Schema.is(EnvironmentId);

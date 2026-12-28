@@ -1,8 +1,8 @@
 import { threadPullRequestLinkMode } from "@butlr/client-runtime/thread-pull-request-compatibility";
-import type { PullRequestDetail } from "@butlr/contracts";
+import type { PullRequestDetail } from "@butlr/contracts/pullRequest";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 import { useEnvironmentServerConfig, useNavigationThreadShells } from "../../state/entities";
 import { pullRequestStackAtom } from "../../state/pull-requests";

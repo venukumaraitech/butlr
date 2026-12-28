@@ -16,14 +16,10 @@ import {
   sideChatHasStarted,
   sideChatTurnKey,
 } from "@butlr/client-runtime/unconfirmed-side-chat-fork";
-import {
-  CommandId,
-  MessageId,
-  ThreadId,
-  type ModelSelection,
-  type RuntimeMode,
-  type ScopedThreadRef,
-} from "@butlr/contracts";
+import { CommandId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import * as SecureStore from "expo-secure-store";
 import { useMessages, msg, useGT } from "gt-react-native";
 
@@ -140,7 +136,7 @@ export function useStartSideChat() {
       return true;
     }
     // Stored before sending so an app restart while the fork is in flight still resends it.
-    unconfirmedForks.write(source, { targetThreadId, commandId });
+    await unconfirmedForks.write(source, { targetThreadId, commandId });
     const fork = await forkSideChat({
       environmentId: source.environmentId,
       input: {
@@ -202,7 +198,7 @@ export function useStartSideChat() {
     const turnId = CommandId.make(uuidv4());
     const messageId = MessageId.make(uuidv4());
 
-    unconfirmedForks.write(source, { targetThreadId, commandId: turnId, messageId }, turnKey);
+    await unconfirmedForks.write(source, { targetThreadId, commandId: turnId, messageId }, turnKey);
     const turn = await startTurn({
       environmentId: source.environmentId,
       input: {

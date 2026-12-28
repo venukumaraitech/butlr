@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@butlr/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import type * as Stream from "effect/Stream";
 import type { ManagedServerProvider } from "@butlr/provider-core/server/snapshot";
 

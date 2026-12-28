@@ -1,8 +1,6 @@
-import type {
-  ExecutionEnvironmentCapabilities,
-  ThreadId,
-  ThreadPullRequestKey,
-} from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@butlr/contracts/environment";
+import type { ThreadPullRequestKey } from "@butlr/contracts/threadPullRequest";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { normalizeThreadPullRequestKey } from "./threadPullRequests.ts";
 

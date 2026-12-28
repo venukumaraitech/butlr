@@ -2,9 +2,9 @@ import {
   pullRequestConversationThreads,
   type PullRequestActivity,
   type PullRequestDetail,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import type { ReviewGuideGenerationInput } from "@butlr/provider-core/server/textGeneration";
-import { splitsSurrogatePair } from "@butlr/shared/assistantCitations";
+import { graphemePrefix } from "@butlr/shared/graphemes";
 
 const SETTLED_REMARK_CHARS = 200;
 
@@ -13,11 +13,9 @@ function oneLine(text: string): string {
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (flat.length <= SETTLED_REMARK_CHARS) return flat;
-  const end = splitsSurrogatePair(flat, SETTLED_REMARK_CHARS)
-    ? SETTLED_REMARK_CHARS - 1
-    : SETTLED_REMARK_CHARS;
-  return `${flat.slice(0, end)}…`;
+  return flat.length <= SETTLED_REMARK_CHARS
+    ? flat
+    : `${graphemePrefix(flat, SETTLED_REMARK_CHARS)}…`;
 }
 
 function settledReviewSummary(activity: PullRequestActivity): string {

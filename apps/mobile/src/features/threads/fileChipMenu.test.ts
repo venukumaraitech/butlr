@@ -1,4 +1,4 @@
-import { ThreadId } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { fileChipMenu, fileChipShareSource, resolveFileChipTarget } from "./fileChipMenu";

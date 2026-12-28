@@ -1,10 +1,6 @@
-import {
-  EnvironmentId,
-  IssueTrackerAccountId,
-  IssueTrackerKind,
-  ProjectId,
-  SourceControlProviderKind,
-} from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import { IssueTrackerAccountId, IssueTrackerKind } from "@butlr/contracts/issue";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mayContainStandaloneIssueLink, resolveIssueLinkTarget } from "./issueLinks.ts";

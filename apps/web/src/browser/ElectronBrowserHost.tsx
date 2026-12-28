@@ -1,11 +1,8 @@
 import { parseScopedThreadKey } from "@butlr/client-runtime/environment";
-import {
-  AuthPreviewOperateScope,
-  type DesktopPreviewBridge,
-  type DesktopPreviewOpenLinkEvent,
-  type EnvironmentId,
-  FILL_PREVIEW_VIEWPORT,
-} from "@butlr/contracts";
+import { AuthPreviewOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@butlr/contracts/ipc";
+import { FILL_PREVIEW_VIEWPORT } from "@butlr/contracts/preview";
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@butlr/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";

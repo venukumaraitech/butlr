@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 import { pullRequestFilterProjects } from "@butlr/client-runtime/pull-request-project-filter";
 

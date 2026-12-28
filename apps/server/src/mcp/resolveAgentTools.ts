@@ -2,15 +2,20 @@ import {
   type AgentToolsList,
   type AgentToolsMcpServer,
   type AgentToolsSkill,
-  mcpServerTransportSummary,
-  type ProjectId,
-  type ProviderInstanceId,
   type ResolvedMcpServer,
-  type ServerProvider,
-  type ServerSettings,
   type ThreadToolOverrides,
-} from "@butlr/contracts";
-import { applyThreadToolOverrides, isSkillDisabled, isT3McpServer } from "@butlr/shared/agentTools";
+  mcpServerTransportSummary,
+} from "@butlr/contracts/agentTools";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
+import type { ServerSettings } from "@butlr/contracts/settings";
+import {
+  applyThreadToolOverrides,
+  isSkillDisabled,
+  isT3McpServer,
+  mcpServerStartsEagerly,
+} from "@butlr/shared/agentTools";
 import { resolveProjectSettings } from "@butlr/shared/projectSettings";
 
 import type { McpProviderSessionTools } from "@butlr/provider-core/server/mcpSession";
@@ -31,7 +36,13 @@ export function resolveAgentTools(
   );
   const servers: ResolvedMcpServer[] = Object.entries(effective.mcpServers)
     .filter(([, server]) => server.enabled)
-    .map(([name, server]) => ({ name, transport: server.transport }))
+    .map(([name, { transport }]) => ({
+      name,
+      transport,
+      ...(transport.type === "stdio" && mcpServerStartsEagerly(settings, projectId, name)
+        ? { eager: true }
+        : {}),
+    }))
     .toSorted((left, right) => left.name.localeCompare(right.name));
   // A server Butlr itself gives the agent has its own switch; the list only reaches the agent's own.
   const agentServersOff = settings.disabledAgentMcpServers.filter(

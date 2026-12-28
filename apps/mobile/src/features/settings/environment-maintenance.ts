@@ -2,9 +2,9 @@ import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
-  type ExecutionEnvironmentCapabilities,
-  type ServerProvider,
-} from "@butlr/contracts";
+} from "@butlr/contracts/auth";
+import type { ExecutionEnvironmentCapabilities } from "@butlr/contracts/environment";
+import type { ServerProvider } from "@butlr/contracts/server";
 import {
   CLI_RELEASES_PAGE_URL,
   cliReleaseChannelOf,

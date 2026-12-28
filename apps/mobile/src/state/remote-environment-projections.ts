@@ -1,8 +1,9 @@
 import type { EnvironmentPresentation, PreparedConnection } from "@butlr/client-runtime/connection";
 import { connectionCatalogDisplayUrl } from "@butlr/client-runtime/connection";
-import type { EnvironmentId, ServerConfig } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerConfig } from "@butlr/contracts/server";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { SavedRemoteConnection } from "../lib/connection";
 import type { EnvironmentRuntimeState } from "./remote-runtime-types";

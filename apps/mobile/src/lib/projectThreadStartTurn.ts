@@ -1,14 +1,9 @@
-import {
-  CommandId,
-  MessageId,
-  ThreadId,
-  type ChatAttachment,
-  type ModelSelection,
-  type OrchestrationMessageContext,
-  type ProjectId,
-  type ProviderInteractionMode,
-  type RuntimeMode,
-} from "@butlr/contracts";
+import { CommandId, MessageId, ThreadId, type ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@butlr/contracts/composerContext";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ThreadGroup } from "@butlr/contracts/orchestrationV2";
+import type { ProviderInteractionMode, RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { deriveThreadTitleSeed, threadTitleTextFromPrompt } from "@butlr/client-runtime/operations";
 import { splitsSurrogatePair } from "@butlr/shared/assistantCitations";
 import { graphemeCutIndex, trimCutPrefix } from "@butlr/shared/String";
@@ -37,6 +32,8 @@ export interface ProjectThreadStartTurnSpec {
   readonly startFromOrigin: boolean;
   /** Tracked repositories a new worktree takes, by path; absent leaves the choice to the server. */
   readonly worktreeRepositories?: ReadonlyArray<string>;
+  /** The group the new thread starts in. */
+  readonly group?: ThreadGroup;
 }
 
 export function buildProjectThreadStartTurnInput(
@@ -73,6 +70,7 @@ export function buildProjectThreadStartTurnInput(
         branch: spec.branch,
         worktreePath: isWorktree ? null : spec.worktreePath,
         createdAt: spec.createdAt,
+        ...(spec.group ? { group: spec.group } : {}),
       },
       ...(isWorktree
         ? {

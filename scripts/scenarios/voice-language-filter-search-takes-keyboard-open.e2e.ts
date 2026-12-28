@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@butlr/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@butlr/contracts/speech";
 import { expect } from "e2e";
 
 import { test, WEB } from "./butlr.ts";

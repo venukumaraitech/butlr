@@ -1,7 +1,5 @@
-import type {
-  OrchestrationV2UserInputQuestion,
-  UserInputAttachmentAnswerPayload,
-} from "@butlr/contracts";
+import type { OrchestrationV2UserInputQuestion } from "@butlr/contracts/orchestrationV2";
+import type { UserInputAttachmentAnswerPayload } from "@butlr/contracts/providerPolicy";
 import { composerContextProviderTextForDisplay } from "./composerContextReferences.ts";
 
 function record(value: unknown): Record<string, unknown> | undefined {

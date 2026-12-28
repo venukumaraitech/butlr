@@ -1,6 +1,7 @@
 import { type EnvironmentConnectionPhase } from "@butlr/client-runtime/connection";
 import type { MarkedText } from "@butlr/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ServerConfig } from "@butlr/contracts/server";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

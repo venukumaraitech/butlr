@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@butlr/contracts";
+import type { PullRequestChangeBreakdown } from "@butlr/contracts/pullRequest";
 import { summarizeChangedFiles } from "@butlr/shared/changedFileKind";
 import type { ProviderFileStats } from "@butlr/source-control-core/server/PullRequestProvider";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechStatus } from "@butlr/contracts";
+import type { EnvironmentSpeechStatus } from "@butlr/contracts/speech";
 import { speechLanguageLabel } from "@butlr/client-runtime/speech-model-search";
 import { effectiveSpeechLanguage } from "@butlr/shared/speech";
 import { useGT, useLocale } from "gt-react";

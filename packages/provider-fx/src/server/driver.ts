@@ -1,4 +1,4 @@
-import { TextGenerationError } from "@butlr/contracts";
+import { TextGenerationError } from "@butlr/contracts/git";
 import { FxSettings } from "../settings.ts";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";

@@ -4,7 +4,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@butlr/shared/proposedPlanText";
 import { useMessages, useGT } from "gt-react-native";
 

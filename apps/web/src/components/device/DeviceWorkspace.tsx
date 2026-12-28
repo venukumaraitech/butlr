@@ -1,7 +1,8 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 
 import * as Schema from "effect/Schema";
-import type { DeviceHostSummary, DeviceSummary, EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { DeviceHostSummary, DeviceSummary } from "@butlr/contracts/device";
 import { useMessages, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import {

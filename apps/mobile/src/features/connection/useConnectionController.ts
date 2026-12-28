@@ -3,7 +3,7 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
 } from "@butlr/client-runtime/connection";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,

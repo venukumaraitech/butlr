@@ -1,16 +1,15 @@
 import { useGT } from "gt-react";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { EditorId } from "@butlr/contracts/editor";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { PreviewAnnotationPayload } from "@butlr/contracts/ipc";
+import type { IssueTrackerKind } from "@butlr/contracts/issue";
+import type { ResolvedKeybindingsConfig } from "@butlr/contracts/keybindings";
+import type { ProjectScript } from "@butlr/contracts/project";
 import type {
-  EditorId,
-  EnvironmentId,
-  IssueTrackerKind,
-  PreviewAnnotationPayload,
-  ProjectId,
-  ProjectScript,
-  ResolvedKeybindingsConfig,
-  ScopedThreadRef,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@butlr/contracts";
+} from "@butlr/contracts/threadPullRequest";
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import { lazy, Suspense, useState } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
@@ -19,6 +18,7 @@ import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
 import { trackRequiredChunkLoad } from "../../lib/chunkReloadGuard";
+import { lazyPanel } from "../../lib/lazyPanel";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
 import {
   type FileTabMode,
@@ -36,22 +36,20 @@ import { PullRequestDetailGhost } from "../pullRequest/PullRequestGhosts";
 import { PullRequestsUnavailableState } from "../pullRequest/PullRequestsUnavailableState";
 import { isOfficeDocumentSurface, keptDocumentSurfaceIds } from "./rightPanelKeptDocuments.logic";
 import {
-  loadIssueDetailPanel,
+  IssueDetailPanel,
   loadPullRequestDetailPanel,
-  loadThreadPullRequestsPanel,
+  ThreadPullRequestsPanel,
 } from "./rightPanelSurfacePreload";
 
-const PreviewPanel = lazy(() =>
-  import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
-);
-const DiffPanel = lazy(() => import("../DiffPanel"));
-const DevicePanel = lazy(() =>
-  import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
-);
-const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
+const PreviewPanel = lazyPanel(async () => ({
+  default: (await import("../preview/PreviewPanel")).PreviewPanel,
+}));
+const DiffPanel = lazyPanel(() => import("../DiffPanel"));
+const DevicePanel = lazyPanel(async () => ({
+  default: (await import("../device/DevicePanel")).DevicePanel,
+}));
+const FilePreviewPanel = lazyPanel(() => import("../files/FilePreviewPanel"));
 const PullRequestDetailPanel = lazy(() => trackRequiredChunkLoad(loadPullRequestDetailPanel));
-const IssueDetailPanel = lazy(() => trackRequiredChunkLoad(loadIssueDetailPanel));
-const ThreadPullRequestsPanel = lazy(() => trackRequiredChunkLoad(loadThreadPullRequestsPanel));
 
 type RightPanelTerminalProps = Omit<
   PersistentThreadTerminalPanelProps,

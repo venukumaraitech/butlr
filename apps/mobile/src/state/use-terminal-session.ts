@@ -6,13 +6,9 @@ import {
   type KnownTerminalSession,
   type TerminalSessionState,
 } from "@butlr/client-runtime/state/terminal";
-import {
-  AuthTerminalReadScope,
-  AuthTerminalOperateScope,
-  ThreadId,
-  type EnvironmentId,
-  type TerminalAttachInput,
-} from "@butlr/contracts";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@butlr/contracts/auth";
+import { ThreadId, type EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { TerminalAttachInput } from "@butlr/contracts/terminal";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "./query";

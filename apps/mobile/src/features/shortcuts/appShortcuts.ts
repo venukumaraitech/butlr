@@ -1,7 +1,8 @@
 import type { Action } from "expo-quick-actions";
 import { type M, msg } from "gt-react-native";
 import type { NavigationState } from "@react-navigation/native";
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 
 import type { RecentThreadShortcut } from "../../persistence/imperative";
 

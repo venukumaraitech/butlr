@@ -1,9 +1,6 @@
-import {
-  ModelSelection,
-  OrchestrationV2ThreadProjection,
-  ProviderSessionId,
-  ThreadId,
-} from "@butlr/contracts";
+import { ProviderSessionId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { ModelSelection } from "@butlr/contracts/modelSelection";
+import { OrchestrationV2ThreadProjection } from "@butlr/contracts/orchestrationV2";
 import { modelSelectionsEqual } from "@butlr/shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

@@ -5,7 +5,7 @@ import {
   createThreadRowProviderInstanceResolver,
   type ThreadRowProviderInstance,
 } from "@butlr/client-runtime/state/thread-provider-instance";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 

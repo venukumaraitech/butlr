@@ -8,7 +8,8 @@ import {
   type ThreadGroupHeadingAction,
   type ThreadListGroupHeading,
 } from "@butlr/client-runtime/state/thread-list";
-import { AuthOrchestrationOperateScope, type ThreadGroup } from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import type { ThreadGroup } from "@butlr/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import { getMessages, type M, msg, part, plural } from "gt-react-native";
 

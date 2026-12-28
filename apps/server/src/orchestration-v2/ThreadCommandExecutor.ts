@@ -1,4 +1,4 @@
-import type { ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
 import * as KeyedLock from "@butlr/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

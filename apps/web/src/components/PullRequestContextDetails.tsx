@@ -1,4 +1,4 @@
-import type { PullRequestContextMetadata } from "@butlr/contracts";
+import type { PullRequestContextMetadata } from "@butlr/contracts/composerContext";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";

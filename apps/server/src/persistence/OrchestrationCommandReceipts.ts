@@ -1,4 +1,10 @@
-import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@butlr/contracts";
+import {
+  CommandId,
+  IsoDateTime,
+  NonNegativeInt,
+  ProjectId,
+  ThreadId,
+} from "@butlr/contracts/baseSchemas";
 import * as NodeSqliteClient from "@butlr/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";

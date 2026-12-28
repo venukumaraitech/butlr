@@ -1,18 +1,17 @@
 import { assert, describe, it } from "@effect/vitest";
 import {
   MessageId,
-  type ModelSelection,
   NodeId,
-  type ProviderApprovalDecision,
-  ProviderInstanceId,
   ProviderSessionId,
-  type ProviderTurnId,
   RunAttemptId,
   RunId,
-  type RuntimeMode,
-  type RuntimeRequestId,
   ThreadId,
-} from "@butlr/contracts";
+  type ProviderTurnId,
+  type RuntimeRequestId,
+} from "@butlr/contracts/baseSchemas";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ProviderApprovalDecision, RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { AcpScript, makeAcpContractDriver } from "@butlr/provider-acp/testing";
 import * as AdapterContract from "@butlr/provider-testing/adapterContract";
 import * as AdapterHarness from "@butlr/provider-testing/adapterHarness";

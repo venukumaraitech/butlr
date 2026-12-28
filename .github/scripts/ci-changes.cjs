@@ -47,8 +47,15 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
-  // Evals import the server's source to test its real model-facing text.
-  "@butlr/evals": ["butlr"],
+  // Evals import the server's source to test its real model-facing text, and each client's search
+  // order to test where results land.
+  "@butlr/evals": [
+    "butlr",
+    "@butlr/client-runtime",
+    "@butlr/mobile",
+    "@butlr/mobile-nitro",
+    "@butlr/web",
+  ],
   "@butlr/provider-pi": ["@butlr/client-runtime"],
   "@butlr/scripts": [
     "@butlr/desktop",
@@ -80,6 +87,48 @@ const DESKTOP_LAUNCH = [
 ];
 
 const OWN_TEST_JOB = new Set(["butlr", "@butlr/web", "@butlr/monorepo"]);
+// Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
+const VITE_TASK_TEST_PACKAGES = new Set([
+  "@butlr/client-runtime",
+  "@butlr/contracts",
+  "@butlr/desktop",
+  "@butlr/evals",
+  "@butlr/issue-tracker-jira",
+  "@butlr/issue-tracker-linear",
+  "@butlr/marketing",
+  "@butlr/mobile",
+  "@butlr/oxlint-plugin-butlr",
+  "@butlr/provider-acp",
+  "@butlr/provider-acp-registry",
+  "@butlr/provider-copilot",
+  "@butlr/provider-core",
+  "@butlr/provider-cursor",
+  "@butlr/provider-fx",
+  "@butlr/provider-kiro",
+  "@butlr/provider-muse",
+  "@butlr/provider-opencode",
+  "@butlr/provider-pi",
+  "@butlr/provider-testing",
+  "@butlr/secret-provider-core",
+  "@butlr/secret-provider-onepassword",
+  "@butlr/shared",
+  "@butlr/source-control-azure-devops",
+  "@butlr/source-control-bitbucket",
+  "@butlr/source-control-bitbucket-data-center",
+  "@butlr/source-control-core",
+  "@butlr/source-control-cursor-origin",
+  "@butlr/source-control-forgejo",
+  "@butlr/source-control-gitcafe",
+  "@butlr/source-control-github",
+  "@butlr/source-control-gitlab",
+  "@butlr/source-control-tanstack-source",
+  "@butlr/ssh",
+  "@butlr/tailscale",
+  "@butlr/task-cache",
+  "effect-acp",
+  "effect-codex-app-server",
+  "butlr-relay",
+]);
 
 function readWorkspace() {
   const patterns = [];
@@ -109,7 +158,7 @@ function readWorkspace() {
     packages.push({
       name: manifest.name,
       dir,
-      hasTest: Boolean(manifest.scripts?.test),
+      hasTest: Boolean(manifest.scripts?.test) || VITE_TASK_TEST_PACKAGES.has(manifest.name),
       deps: Object.keys(deps).filter(
         (dep) =>
           String(deps[dep]).startsWith("workspace:") &&

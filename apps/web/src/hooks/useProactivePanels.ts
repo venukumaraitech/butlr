@@ -1,4 +1,6 @@
-import type { RunId, ScopedThreadRef, ThreadLinkedPullRequest } from "@butlr/contracts";
+import type { RunId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ThreadLinkedPullRequest } from "@butlr/contracts/threadPullRequest";
 import { scopedThreadKey, scopeThreadRef } from "@butlr/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@butlr/client-runtime/side-thread";
 import { useEffect, useRef } from "react";

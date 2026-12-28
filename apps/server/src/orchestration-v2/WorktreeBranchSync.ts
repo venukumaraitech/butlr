@@ -1,4 +1,4 @@
-import { CommandId } from "@butlr/contracts";
+import { CommandId } from "@butlr/contracts/baseSchemas";
 import { randomUuidV4 } from "@butlr/provider-core/server/randomUuid";
 import * as KeyedLock from "@butlr/shared/KeyedLock";
 import * as DateTime from "effect/DateTime";

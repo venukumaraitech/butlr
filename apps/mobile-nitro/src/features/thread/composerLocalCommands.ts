@@ -23,21 +23,17 @@ import {
   sideChatHasStarted,
   sideChatTurnKey,
 } from "@butlr/client-runtime/unconfirmed-side-chat-fork";
-import {
-  AuthOrchestrationOperateScope,
-  type ChatAttachment,
-  CommandId,
-  MessageId,
-  type ModelSelection,
-  type OrchestrationMessageContext,
-  type RuntimeMode,
-  type ScopedThreadRef,
-  ThreadId,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import { CommandId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@butlr/contracts/composerContext";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { stripAttachmentOnlyBootstrapPrompt } from "@butlr/shared/composerContextReferences";
 import { orchestrationV2WorktreePending } from "@butlr/shared/orchestrationV2ThreadError";
 import { hasProviderUsageLimits } from "@butlr/shared/usageLimits";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useNavigation } from "nitro-ui-navigation";
 import { msg } from "gt-i18n";
 
@@ -76,7 +72,7 @@ export function useComposerLocalCommands(
     hasThread ? environmentThreadShells.threadShellAtom(threadRef) : NO_SHELL,
   );
   const worktreePending = useAtomValue(
-    hasThread ? environmentThreadDetails.threadAtom(threadRef) : NO_SHELL,
+    hasThread ? environmentThreadDetails.threadOutlineAtom(threadRef) : NO_SHELL,
     (thread) =>
       thread
         ? orchestrationV2WorktreePending(

@@ -4,7 +4,8 @@ import {
   type HeldWorktreeSetup,
   worktreeSetupSettledTurn,
 } from "@butlr/client-runtime/worktree-setup";
-import type { ThreadId, WorktreeSetupSnapshot } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@butlr/contracts/worktreeSetup";
 
 /** A subscription can close or replay an older value during the setup handoff. */
 export function resolveWorktreeSetupSnapshot(

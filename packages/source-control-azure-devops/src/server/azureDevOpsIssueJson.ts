@@ -16,7 +16,7 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@butlr/contracts";
+} from "@butlr/contracts/issue";
 import { decodeJsonResult } from "@butlr/shared/schemaJson";
 import type { TrackerIssueSummary } from "@butlr/source-control-core/server/IssueTracker";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 
 interface FilterProject {
   readonly id: ProjectId;

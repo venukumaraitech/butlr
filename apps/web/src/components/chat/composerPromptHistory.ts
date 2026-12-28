@@ -2,9 +2,9 @@ import "../../composer-markdown-math";
 import { resolveUserMessagePresentation } from "@butlr/client-runtime/user-message";
 import {
   EnvironmentContextRecord,
-  type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@butlr/contracts";
+  type OrchestrationMessageContext,
+} from "@butlr/contracts/composerContext";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
@@ -16,7 +16,7 @@ import {
 } from "@butlr/shared/composerContextLegacy";
 import { restoreTrailingTokenSpace } from "@butlr/shared/composerInlineTokens";
 import { trimMessageText } from "@butlr/shared/model";
-import { Schema } from "effect";
+import * as Schema from "effect/Schema";
 import { collectComposerPromptInlineTokens } from "@butlr/client-runtime/composer-editor/mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 

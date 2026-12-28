@@ -1,5 +1,5 @@
 import { isScratchProject } from "@butlr/client-runtime/state/projects";
-import { ProjectIconColor, type ProjectIconOverride } from "@butlr/contracts";
+import { ProjectIconColor, type ProjectIconOverride } from "@butlr/contracts/project";
 import { isProjectFaviconFallbackUrl } from "@butlr/shared/projectFavicon";
 import { projectMonogram } from "@butlr/shared/projectMonogram";
 import type { AppSymbolName } from "../components/ui/AppSymbol";

@@ -1,10 +1,9 @@
+import type { SecretReference } from "@butlr/contracts/secretReference";
+import { secretSettingsFields, type ServerSettings } from "@butlr/contracts/settings";
 import {
   isSecretReference,
   secretReferencesInSettings,
-  secretSettingsFields,
-  type SecretReference,
-  type ServerSettings,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settingsSecretValue";
 import type * as SecretResolver from "@butlr/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 

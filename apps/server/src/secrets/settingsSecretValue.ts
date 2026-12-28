@@ -2,9 +2,9 @@ import {
   isSecretReference,
   secretReferencesInSettings,
   SettingsSecretUnresolvedError,
-  type SettingsSecretValue,
   withSettingsSecrets,
-} from "@butlr/contracts";
+  type SettingsSecretValue,
+} from "@butlr/contracts/settingsSecretValue";
 import type * as SecretResolver from "@butlr/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";

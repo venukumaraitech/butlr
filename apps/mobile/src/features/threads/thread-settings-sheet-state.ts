@@ -1,6 +1,7 @@
 import { rankModelPickerSearch } from "@butlr/client-runtime/model-search";
 import type { ModelOption, ProviderGroup } from "../../lib/modelOptions";
-import type { ModelSelection, ProviderInstanceId } from "@butlr/contracts";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 
 export function modelFavoriteKey(provider: ProviderInstanceId, model: string): string {
   return `${provider}:${model}`;

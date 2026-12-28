@@ -1,10 +1,10 @@
+import type { ScheduledTaskId } from "@butlr/contracts/baseSchemas";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-  ScheduledTaskId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
 
 import { cancelledBeforeStart } from "./RestartBackgroundNote.ts";
 

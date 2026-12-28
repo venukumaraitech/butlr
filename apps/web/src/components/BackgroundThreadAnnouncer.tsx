@@ -1,8 +1,8 @@
 import { scopeThreadRef, scopedThreadKey } from "@butlr/client-runtime/environment";
 import { effectiveSnoozed } from "@butlr/client-runtime/state/thread-settled";
-import { isListedThreadLineage } from "@butlr/contracts";
+import { isListedThreadLineage } from "@butlr/contracts/orchestrationV2";
 import type { AnyRouter } from "@tanstack/react-router";
-import type { AtomRegistry } from "effect/reactivity";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import type { MessageResolver } from "../i18n/messages";
 import { useComposerDraftStore } from "../composerDraftStore";

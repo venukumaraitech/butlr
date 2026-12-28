@@ -4,7 +4,7 @@ import {
   splitsSurrogatePair,
 } from "@butlr/shared/assistantCitations";
 import { GITHUB_ALERT_MARKER } from "@butlr/shared/markdownGithubAlerts";
-import { scriptNumber } from "@butlr/shared/markdownClipboard";
+import { scriptNumber } from "@butlr/shared/scriptNumber";
 import { parseThreadLinkHref } from "@butlr/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,

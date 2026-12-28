@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@butlr/contracts";
+import { resolveEnvironmentMachineKind } from "@butlr/contracts/server";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

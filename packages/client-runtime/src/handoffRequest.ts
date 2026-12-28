@@ -1,6 +1,8 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { AuthMcpClientAccess, EnvironmentId, OrchestrationV2TurnItem } from "@butlr/contracts";
+import type { AuthMcpClientAccess } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@butlr/contracts/orchestrationV2";
 
 import type { LinkableMachine } from "./linkRequest.ts";
 

@@ -1,18 +1,20 @@
+import { PROVIDER_DISPLAY_NAMES } from "@butlr/contracts/model";
 import {
-  PROVIDER_DISPLAY_NAMES,
-  providerInstanceConfigEnabledFlag,
   ProviderInstanceId,
   type ProviderInstanceConfig,
   type ProviderInstanceConfigMap,
   type ProviderInstanceEnvironment,
   type ProviderDriverKind,
   type ResolvedProviderInstanceEnvironment,
-  type SecretReference,
+} from "@butlr/contracts/providerInstance";
+import type { SecretReference } from "@butlr/contracts/secretReference";
+import type { ServerProvider } from "@butlr/contracts/server";
+import { providerInstanceConfigEnabledFlag } from "@butlr/contracts/settings";
+import {
   secretReferencesInSettings,
-  type ServerProvider,
-  type SettingsSecretSlot,
   withSettingsSecrets,
-} from "@butlr/contracts";
+  type SettingsSecretSlot,
+} from "@butlr/contracts/settingsSecretValue";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

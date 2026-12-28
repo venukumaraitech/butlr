@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@butlr/contracts";
+import type { PreviewAnnotationPayload } from "@butlr/contracts/ipc";
 
 import { dataUrlToFile } from "./imageCompression";
 

@@ -1,8 +1,9 @@
-import { CommandId, EnvironmentHttpApi } from "@butlr/contracts";
+import { CommandId } from "@butlr/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@butlr/contracts/environmentHttp";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
 import { BUTLR_HOME } from "../e2e.config.ts";

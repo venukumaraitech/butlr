@@ -4,11 +4,8 @@
  *
  * @module managedLimits
  */
-import type {
-  ManagedPolicyClient,
-  ManagedPolicyDocument,
-  ServerAuthPolicy,
-} from "@butlr/contracts";
+import type { ServerAuthPolicy } from "@butlr/contracts/auth";
+import type { ManagedPolicyClient, ManagedPolicyDocument } from "@butlr/contracts/managedPolicy";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,

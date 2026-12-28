@@ -1,6 +1,6 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
 import { isAtomCommandInterrupted } from "@butlr/client-runtime/state/runtime";
-import { type EnvironmentId, type RunId, ThreadId } from "@butlr/contracts";
+import { type EnvironmentId, type RunId, ThreadId } from "@butlr/contracts/baseSchemas";
 import * as Haptics from "expo-haptics";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

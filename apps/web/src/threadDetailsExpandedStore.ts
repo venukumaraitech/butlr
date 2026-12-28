@@ -1,5 +1,5 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
-import type { ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { useSyncExternalStore } from "react";
 
 import { createMemoryStorage } from "./lib/storage";

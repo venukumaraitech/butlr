@@ -1,11 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type ClientSettings,
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  resolveEnvironmentMachineKind,
-} from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@butlr/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@butlr/contracts/server";
+import type { ClientSettings } from "@butlr/contracts/settings";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";

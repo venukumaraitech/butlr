@@ -1,5 +1,6 @@
 import { serviceTierSpeed } from "@butlr/client-runtime/model-traits";
-import type { ProviderDriverKind, ProviderOptionDescriptor } from "@butlr/contracts";
+import type { ProviderOptionDescriptor } from "@butlr/contracts/model";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import { getProviderOptionCurrentValue } from "@butlr/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";

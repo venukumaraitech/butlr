@@ -1,6 +1,7 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 import { runAtomCommand, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { PreviewViewportSetting } from "@butlr/contracts/preview";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

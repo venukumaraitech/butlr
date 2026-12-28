@@ -1,7 +1,7 @@
 import { resolveFilesystemReadAccess } from "@butlr/client-runtime/state/filesystem";
 import { projectPanelPath } from "@butlr/client-runtime/project-entry-path";
 import { environmentSession } from "../../state/session";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { AppBar } from "../../components/ui/AppBar";
 import { ScreenContent } from "../../components/ui/ScreenContent";
 import { useGT, useMessages } from "gt-react-native";

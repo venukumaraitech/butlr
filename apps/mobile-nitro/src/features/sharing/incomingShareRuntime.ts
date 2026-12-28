@@ -1,4 +1,7 @@
-import type { EnvironmentId, ScopedThreadRef } from "@butlr/contracts";
+import { fileAttachmentTooLargeMessage } from "@butlr/client-runtime/state/attachments";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@butlr/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";
@@ -54,11 +57,17 @@ async function applyShareToTarget(
     const merged = mergeSharedText(readComposerDraft(key).text, share.text);
     queueComposerDraft(target, merged, "append");
   }
-  const { warnings } = await addSharedAttachmentFiles({
+  const imported = await addSharedAttachmentFiles({
     key,
     environmentId: target.environmentId,
     fileURLs: share.fileURLs,
   });
+  const warnings = [
+    ...share.oversizedNames.map((name) =>
+      fileAttachmentTooLargeMessage(name, PROVIDER_SEND_TURN_MAX_FILE_BYTES, m),
+    ),
+    ...imported.warnings,
+  ];
   if (warnings.length > 0) {
     void showAlert(m(msg("Some shared content was skipped")), warnings.join("\n"));
   }

@@ -7,13 +7,9 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import {
-  AuthFilesystemReadScope,
-  AuthOrchestrationOperateScope,
-  PROJECT_TRACKED_FOLDERS_MAX,
-  type ProjectTrackedFolder,
-  type WorkspaceFolderState,
-} from "@butlr/contracts";
+import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@butlr/contracts/project";
+import type { WorkspaceFolderState } from "@butlr/contracts/workspaceFolders";
 import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";

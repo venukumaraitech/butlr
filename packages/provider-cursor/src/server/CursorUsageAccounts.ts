@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as ProviderHost from "@butlr/provider-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@butlr/provider-core/server/usage";
 import { writeFileStringAtomically } from "@butlr/shared/atomicWrite";

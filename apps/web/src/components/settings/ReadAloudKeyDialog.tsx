@@ -4,21 +4,15 @@ import {
 } from "@butlr/client-runtime/secret-request";
 import { hasFeatureFlag } from "@butlr/client-runtime/state/server";
 import { getCloudSpeechKeys, setCloudSpeechKey } from "@butlr/client-runtime/voice-input";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSettingsWriteScope,
-  CloudSpeechApiKey,
-  CLOUD_SPEECH_PROVIDER_NAMES,
-  READ_ALOUD_LABELS,
-  isSecretReference,
-  type CloudSpeechSynthesisProvider,
-  type SecretProviderId,
-  type SettingsSecretValue,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@butlr/contracts/readAloud";
+import type { SecretProviderId } from "@butlr/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@butlr/contracts/settingsSecretValue";
+import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@butlr/contracts/speech";
 import { T, useGT, useMessages, Var } from "gt-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useId, useState } from "react";
 import { runEnvironmentSpeech } from "../../speech/runEnvironmentSpeech";
 import type { EnvironmentPresentation } from "../../state/environments";

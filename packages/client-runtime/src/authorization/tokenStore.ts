@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { RelayManagedEndpoint } from "@butlr/contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { threadContextRecord } from "@butlr/shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };

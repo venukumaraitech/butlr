@@ -10,7 +10,7 @@ import {
   mediaUrlReference,
   mediaReferenceFileName,
 } from "@butlr/client-runtime/media-reference";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "./markdownLinks";
 import { resolveMobileMarkdownMediaSource } from "./markdownMediaSource";
 
@@ -90,6 +90,7 @@ export function resolveMarkdownMediaPreview(
           source: {
             ...common,
             uri,
+            webLink: true,
             actionsSource: {
               ...(reference ? { reference } : {}),
               uri,

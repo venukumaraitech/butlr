@@ -1,4 +1,5 @@
-import type { PullRequestListEntry, PullRequestSummary, ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { PullRequestListEntry, PullRequestSummary } from "@butlr/contracts/pullRequest";
 import { textDirection } from "~/textDirection";
 import {
   ArrowLeftIcon,

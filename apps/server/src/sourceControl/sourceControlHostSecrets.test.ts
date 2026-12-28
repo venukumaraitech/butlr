@@ -1,5 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId, SecretProviderId, UsageLimitSourceId } from "@butlr/contracts";
+import { DeviceHostId } from "@butlr/contracts/device";
+import { SecretProviderId } from "@butlr/contracts/secretReference";
+import { UsageLimitSourceId } from "@butlr/contracts/usageLimitSourceId";
 import * as SecretResolver from "@butlr/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 

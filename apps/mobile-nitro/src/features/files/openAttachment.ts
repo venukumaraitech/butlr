@@ -1,4 +1,5 @@
-import type { ChatAttachment, ScopedThreadRef } from "@butlr/contracts";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { imageMimeType } from "@butlr/shared/image";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 import type { View } from "nitro-ui-renderer/hybrids";

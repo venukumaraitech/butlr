@@ -2,25 +2,26 @@ import type { ProviderMentionSkill } from "@butlr/client-runtime/providerSkills"
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import type { SideThreadOpenIntent } from "@butlr/client-runtime/side-thread";
 import type { ThreadRunSummary } from "@butlr/client-runtime/state/models";
-import type {
-  ProviderApprovalDecision,
-  ResponseContextRecord,
-  RuntimeRequestId,
-  WorktreeSetupSnapshot,
-} from "@butlr/contracts";
 import {
+  type RuntimeRequestId,
   type EnvironmentId,
   type MessageId,
-  type OrchestrationV2TurnItem,
   type RunAttemptId,
-  type ScopedThreadRef,
   type RunId,
-  ThreadId,
   type TurnItemId,
-} from "@butlr/contracts";
-import type { AsyncResult, Atom } from "effect/reactivity";
+  ThreadId,
+} from "@butlr/contracts/baseSchemas";
+import type { AssistantCitation } from "@butlr/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@butlr/contracts/composerContext";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@butlr/contracts/orchestrationV2";
+import type { ProviderApprovalDecision } from "@butlr/contracts/providerPolicy";
+import type { WorktreeSetupSnapshot } from "@butlr/contracts/worktreeSetup";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as Atom from "effect/reactivity/Atom";
 import type { CommandOutputView } from "@butlr/client-runtime/state/command-output";
 import type { WorkflowOpening } from "@butlr/client-runtime/state/subagentRuntime";
+import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
 import type { CodexArtifactTemplate } from "@butlr/shared/codexArtifactTemplates";
@@ -53,6 +54,10 @@ export interface TimelineRowSharedState {
   onRespondToApproval:
     | ((requestId: RuntimeRequestId, decision: ProviderApprovalDecision) => Promise<unknown>)
     | undefined;
+  onCiteAssistantText:
+    | ((citation: AssistantCitation, sourceAnchor?: AssistantCitationSourceAnchor) => boolean)
+    | undefined;
+  onAskAssistantTextInSideChat: ((citation: AssistantCitation) => boolean) | undefined;
   citationRequest: AssistantCitationTarget | null;
   /** Absent hides "Reply", as in the guest view. */
   onReplyToResponse: ((response: ResponseContextRecord) => boolean) | undefined;

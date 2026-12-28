@@ -1,10 +1,10 @@
+import type { ServerSettings } from "@butlr/contracts/settings";
 import {
-  type ServerSettings,
   SourceControlProviderKind,
   SourceControlSignInError,
   type SourceControlSignInFailure,
   type SourceControlSignInPrompt,
-} from "@butlr/contracts";
+} from "@butlr/contracts/sourceControl";
 import * as SourceControlHost from "@butlr/source-control-core/server/SourceControlHost";
 import { readSourceControlHostSettings } from "@butlr/source-control-core/shared/definition";
 import * as Clock from "effect/Clock";
@@ -19,7 +19,9 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as FeatureFlags from "@butlr/shared/FeatureFlags";
 
 import * as GitHubClient from "../shared/definition.ts";

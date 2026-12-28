@@ -3,7 +3,7 @@ import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
   DesktopSshEnvironmentEnsureOptions,
-} from "@butlr/contracts";
+} from "@butlr/contracts/ipc";
 import { CLI_RELEASE_BASE_URL_ENV } from "@butlr/shared/cliRelease";
 import * as NetService from "@butlr/shared/Net";
 import * as SshAuth from "@butlr/ssh/auth";

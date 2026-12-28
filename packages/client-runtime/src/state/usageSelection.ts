@@ -1,11 +1,11 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
-  type EnvironmentId,
   type UsageAccessRequest,
   type UsageBucket,
   type UsageProviderKind,
   type UsageSummary,
-} from "@butlr/contracts";
+} from "@butlr/contracts/usage";
 import { withoutUsageProviders } from "./usage.ts";
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@butlr/shared/usageMerge";
 

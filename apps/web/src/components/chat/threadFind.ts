@@ -1,9 +1,6 @@
-import type {
-  OrchestrationV2SearchThreadInput,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-} from "@butlr/contracts";
+import type { RunId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2SearchThreadInput } from "@butlr/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 
 export type ThreadFindStart = NonNullable<OrchestrationV2SearchThreadInput["start"]>;
 export type ThreadFindPositionReader = (query: string) => ThreadFindStart | undefined;

@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@butlr/contracts";
+import type { PullRequestState } from "@butlr/contracts/pullRequest";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

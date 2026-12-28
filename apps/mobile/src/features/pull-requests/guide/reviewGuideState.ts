@@ -1,5 +1,5 @@
 import { reviewGuideState } from "@butlr/client-runtime/review-guide-tour";
-import type { PullRequestReviewGuideResult } from "@butlr/contracts";
+import type { PullRequestReviewGuideResult } from "@butlr/contracts/pullRequestReviewGuide";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";

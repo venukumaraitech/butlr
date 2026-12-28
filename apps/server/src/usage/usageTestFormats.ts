@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@butlr/contracts";
+import type { UsageProviderKind } from "@butlr/contracts/usage";
 import type { TranscriptUsageFormat } from "@butlr/provider-core/server/usage";
 import { piUsageFormat } from "@butlr/provider-pi/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";

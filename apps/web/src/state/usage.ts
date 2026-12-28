@@ -1,17 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  AuthProvidersManageScope,
-  AuthDiagnosticsReadScope,
-  type EnvironmentId,
-  type UsageProviderKind,
-  type UsageSummaryInput,
-} from "@butlr/contracts";
+import { AuthProvidersManageScope, AuthDiagnosticsReadScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { UsageProviderKind, UsageSummaryInput } from "@butlr/contracts/usage";
 import { refreshUsage, usageSummaryInput } from "@butlr/client-runtime/state/usage";
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
 } from "@butlr/client-runtime/state/usage-access";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, mSource, useLocale, useMessages } from "gt-react";
 import { useState } from "react";
 

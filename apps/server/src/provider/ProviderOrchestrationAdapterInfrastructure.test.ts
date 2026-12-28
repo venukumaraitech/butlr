@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@butlr/contracts";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import * as IdAllocator from "@butlr/provider-core/server/IdAllocator";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import * as Effect from "effect/Effect";

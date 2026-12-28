@@ -1,6 +1,7 @@
 import { canCreateProjectInEnvironment } from "@butlr/client-runtime/operations/projects";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@butlr/contracts";
+import { AuthSourceControlWriteScope } from "@butlr/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@butlr/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

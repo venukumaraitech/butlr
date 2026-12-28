@@ -1,5 +1,6 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
-import { ProjectId, type VcsStatusResult } from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { VcsStatusResult } from "@butlr/contracts/git";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

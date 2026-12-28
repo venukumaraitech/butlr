@@ -1,4 +1,5 @@
-import type { ComposerContextRecord, EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@butlr/contracts/composerContext";
 import { imageMimeType } from "@butlr/shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";

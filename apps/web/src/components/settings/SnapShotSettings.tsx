@@ -1,13 +1,15 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
+import type {
+  DesktopSnapShotShortcutAvailability,
+  DesktopSnapShotSetupAction,
+} from "@butlr/contracts/ipc";
 import {
   isModifierPairShortcut,
   type ClientSettingsPatch,
-  type DesktopSnapShotShortcutAvailability,
-  type DesktopSnapShotSetupAction,
   type SnapShotShortcut,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
 import { PlayIcon } from "lucide-react";
 import { settlePromise } from "@butlr/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";

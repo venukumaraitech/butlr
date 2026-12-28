@@ -1,20 +1,22 @@
 import { assert, it } from "@effect/vitest";
 import {
-  type ModelSelection,
   NodeId,
   RunId,
   RunAttemptId,
   MessageId,
   EventId,
-  IssueTrackerKind,
   TurnItemId,
-  type OrchestrationV2Run,
-  type OrchestrationV2AppThread,
   ProjectId,
-  ProviderInstanceId,
   ProviderThreadId,
   ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/baseSchemas";
+import { IssueTrackerKind } from "@butlr/contracts/issue";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type {
+  OrchestrationV2Run,
+  OrchestrationV2AppThread,
+} from "@butlr/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {

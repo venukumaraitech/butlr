@@ -1,9 +1,6 @@
-import {
-  buildRemoteOpenUrl,
-  type EditorId,
-  type EnvironmentId,
-  type ResolvedKeybindingsConfig,
-} from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { buildRemoteOpenUrl, type EditorId } from "@butlr/contracts/editor";
+import type { ResolvedKeybindingsConfig } from "@butlr/contracts/keybindings";
 import { useMessages, msg } from "gt-react";
 import { useEffect } from "react";
 

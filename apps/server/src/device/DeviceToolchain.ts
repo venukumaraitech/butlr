@@ -1,4 +1,4 @@
-import type { DeviceToolVersions } from "@butlr/contracts";
+import type { DeviceToolVersions } from "@butlr/contracts/device";
 // npm exposes entry files before extraction completes; their presence does not prove a usable tree.
 import * as Duration from "effect/Duration";
 import { directoryCandidateNames } from "@butlr/shared/directoryEntries";

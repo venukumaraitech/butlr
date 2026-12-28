@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import type { ScopedThreadRef } from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
 
 import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";

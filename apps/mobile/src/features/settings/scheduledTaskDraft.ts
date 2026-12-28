@@ -1,15 +1,15 @@
-import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@butlr/contracts";
-import type {
-  ModelSelection,
-  ProjectId,
-  RuntimeMode,
-  ScheduledTask,
-  ScheduledTaskThreadMode,
-  ScheduledTaskSendMode,
-  ScheduledTaskUpsertSchedule,
-  ScheduledTaskWebhookSignature,
-  ThreadId,
-} from "@butlr/contracts";
+import type { ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
+import {
+  isWebhookDedupeTemplate,
+  scheduledTaskThreadMode,
+  type ScheduledTask,
+  type ScheduledTaskThreadMode,
+  type ScheduledTaskSendMode,
+  type ScheduledTaskUpsertSchedule,
+  type ScheduledTaskWebhookSignature,
+} from "@butlr/contracts/scheduledTask";
 
 import {
   parseMaxDeliveryAge,

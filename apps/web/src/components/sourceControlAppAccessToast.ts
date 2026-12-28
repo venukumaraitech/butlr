@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { appSignInTargetForRemote } from "@butlr/client-runtime/source-control-clients";
 import { runAtomCommand } from "@butlr/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react";

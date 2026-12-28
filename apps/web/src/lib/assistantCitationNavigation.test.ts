@@ -3,11 +3,9 @@ import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   ASSISTANT_CITATION_MAX_ID_LENGTH,
   ASSISTANT_CITATION_MAX_TEXT_LENGTH,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
   type AssistantCitation,
-} from "@butlr/contracts";
+} from "@butlr/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   createMemoryHistory,
   createRootRoute,

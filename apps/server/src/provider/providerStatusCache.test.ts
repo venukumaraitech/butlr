@@ -1,9 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  defaultInstanceIdForDriver,
-  ProviderDriverKind,
-  type ServerProvider,
-} from "@butlr/contracts";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { createModelCapabilities } from "@butlr/shared/model";
 import { assert, it } from "@effect/vitest";
 
@@ -96,6 +93,7 @@ it.layer(NodeServices.layer)("providerStatusCache", (it) => {
         checkedAt: cachedCodex.checkedAt,
         slashCommands: cachedCodex.slashCommands,
         skills: cachedCodex.skills,
+        modelsIncomplete: true,
         message: cachedCodex.message,
       },
     );

@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";

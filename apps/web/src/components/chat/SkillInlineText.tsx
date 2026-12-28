@@ -3,7 +3,8 @@ import {
   providerSkillHasFile,
   type ProviderMentionSkill,
 } from "@butlr/client-runtime/providerSkills";
-import type { EnvironmentId, ScopedThreadRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { formatProviderSkillDisplayName } from "@butlr/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";

@@ -1,4 +1,8 @@
-import { suggestMcpServerName, type AgentMcpServer, type McpServerConfig } from "@butlr/contracts";
+import {
+  suggestMcpServerName,
+  type AgentMcpServer,
+  type McpServerConfig,
+} from "@butlr/contracts/agentTools";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isAgentMcpServerInT3 } from "./toolsSettings.ts";

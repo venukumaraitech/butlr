@@ -1,4 +1,8 @@
-import type { GitRunStackedActionInput, GitStackedAction, VcsStatusResult } from "@butlr/contracts";
+import type {
+  GitRunStackedActionInput,
+  GitStackedAction,
+  VcsStatusResult,
+} from "@butlr/contracts/git";
 import { type ChangeRequestTerminology, sourceControlClients } from "../sourceControlClients.ts";
 import { mSource, msg, select, part } from "gt-i18n";
 import type { M } from "gt-i18n";

@@ -1,12 +1,12 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListState,
   resolvePullRequestAuthorFilter,
-  type EnvironmentId,
   type PullRequestListEntry,
   type PullRequestListResult,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import { foldPullRequestCompletionSearch } from "@butlr/shared/pullRequestComposerTrigger";
 import * as Schema from "effect/Schema";
 

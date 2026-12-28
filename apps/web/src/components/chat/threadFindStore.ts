@@ -1,8 +1,6 @@
-import type {
-  OrchestrationThreadSearchMatch,
-  OrchestrationV2SearchThreadResult,
-  ScopedThreadRef,
-} from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@butlr/contracts/orchestrationV2";
+import type { OrchestrationThreadSearchMatch } from "@butlr/contracts/threadSearch";
 import { parseScopedThreadKey, scopedThreadKey } from "@butlr/client-runtime/environment";
 import {
   findMessagePhrase,

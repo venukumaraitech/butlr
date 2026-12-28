@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-import { WS_METHODS, type ServerSettings } from "@butlr/contracts";
+import { WS_METHODS } from "@butlr/contracts/rpc";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

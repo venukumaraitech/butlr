@@ -3,7 +3,7 @@ import type {
   DesktopBridge,
   DesktopUpdateActionResult,
   DesktopUpdateState,
-} from "@butlr/contracts";
+} from "@butlr/contracts/ipc";
 import { desktopUpdateChannelOf } from "@butlr/shared/cliRelease";
 import { mSource, msg } from "gt-react";
 

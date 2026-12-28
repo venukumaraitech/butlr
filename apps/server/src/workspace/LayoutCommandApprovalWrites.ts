@@ -1,4 +1,5 @@
-import type { ProjectId, TaskFolderError, WorktreeLayoutCommandKind } from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { TaskFolderError, WorktreeLayoutCommandKind } from "@butlr/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";

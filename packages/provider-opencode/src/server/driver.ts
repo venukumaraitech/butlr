@@ -1,9 +1,7 @@
 import { resolveProviderProbeTimeoutMs } from "@butlr/provider-core/server/snapshotProbe";
-import {
-  ProviderDriverKind,
-  settingsSecretLiteral,
-  type ServerProviderModel,
-} from "@butlr/contracts";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProviderModel } from "@butlr/contracts/server";
+import { settingsSecretLiteral } from "@butlr/contracts/settingsSecretValue";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";

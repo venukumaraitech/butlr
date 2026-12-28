@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@butlr/contracts";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 
 import type { ModelEsque } from "./providerIconUtils";
 

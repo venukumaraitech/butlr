@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@butlr/contracts";
+import type { PreviewAnnotationPayload } from "@butlr/contracts/ipc";
 import { expect, it, vi } from "vite-plus/test";
 
 import {

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@butlr/contracts";
+import type { PreviewViewportSetting } from "@butlr/contracts/preview";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

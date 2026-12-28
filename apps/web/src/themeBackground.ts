@@ -1,6 +1,6 @@
 import { resolveAssetUrl } from "@butlr/client-runtime/state/assets";
 import { executeAtomQuery } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

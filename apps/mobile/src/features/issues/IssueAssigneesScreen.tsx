@@ -10,7 +10,7 @@ import {
   noIssuePicks,
 } from "@butlr/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@butlr/client-runtime/pull-request-selection";
-import type { IssueAssigneeCandidate } from "@butlr/contracts";
+import type { IssueAssigneeCandidate } from "@butlr/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";
 

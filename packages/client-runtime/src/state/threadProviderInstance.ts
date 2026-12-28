@@ -1,8 +1,6 @@
-import {
-  resolveOfficialAcpRegistryIconUrl,
-  type EnvironmentId,
-  type ProviderDriverKind,
-} from "@butlr/contracts";
+import { resolveOfficialAcpRegistryIconUrl } from "@butlr/contracts/acpRegistry";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import {

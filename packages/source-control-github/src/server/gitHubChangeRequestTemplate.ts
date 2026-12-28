@@ -1,4 +1,4 @@
-import type { GitCommandError } from "@butlr/contracts";
+import type { GitCommandError } from "@butlr/contracts/git";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

@@ -19,10 +19,13 @@ import {
 import { isBranchPullRequestLinkedElsewhere } from "@butlr/client-runtime/thread-pull-requests";
 import { runAtomCommand } from "@butlr/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@butlr/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Stream from "effect/Stream";
 
 import { environmentCatalog } from "../connection/catalog";

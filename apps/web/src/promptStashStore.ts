@@ -1,4 +1,5 @@
-import { ComposerContextRecord, EnvironmentId, ForwardCompatibleArray } from "@butlr/contracts";
+import { EnvironmentId, ForwardCompatibleArray } from "@butlr/contracts/baseSchemas";
+import { ComposerContextRecord } from "@butlr/contracts/composerContext";
 import {
   collectComposerContextReferences,
   toKindScopedComposerContextId,

@@ -1,18 +1,29 @@
+import type { AuthEnvironmentScope } from "@butlr/contracts/auth";
 import {
   AuthSessionId,
-  type AuthEnvironmentScope,
   CheckpointId,
   CheckpointRef,
   CheckpointScopeId,
-  EnvironmentAuthenticatedAuth,
-  EnvironmentAuthenticatedPrincipal,
-  EnvironmentHttpApi,
   EnvironmentId,
   EventId,
   MessageId,
   NodeId,
+  ProviderThreadId,
+  RunId,
+  ThreadId,
+  TurnItemId,
+} from "@butlr/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@butlr/contracts/chatAttachment";
+import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION_TEXT,
+} from "@butlr/contracts/environment";
+import {
+  EnvironmentAuthenticatedAuth,
+  EnvironmentAuthenticatedPrincipal,
+  EnvironmentHttpApi,
+} from "@butlr/contracts/environmentHttp";
+import {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
   OrchestrationV2ProviderThread,
@@ -24,14 +35,8 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
   OrchestrationV2ThreadTranscript,
-  PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ProviderThreadId,
-  RunId,
-  ThreadId,
-  TurnItemId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { expect, it } from "@effect/vitest";
 import { boundedSnapshotProjection } from "@butlr/shared/orchestrationV2BoundedSnapshot";
 import { restoreHistoryPageBodies } from "@butlr/shared/orchestrationV2DedupedBodies";

@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import type { ProviderMaintenanceCapabilities } from "@butlr/provider-core/server/maintenanceResolver";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";

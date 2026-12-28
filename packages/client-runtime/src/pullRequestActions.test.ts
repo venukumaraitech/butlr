@@ -1,4 +1,4 @@
-import type { PullRequestAction } from "@butlr/contracts";
+import type { PullRequestAction } from "@butlr/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

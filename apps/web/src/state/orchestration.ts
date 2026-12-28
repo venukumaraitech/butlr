@@ -1,4 +1,4 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@butlr/contracts";
+import { ORCHESTRATION_V2_WS_METHODS } from "@butlr/contracts/orchestrationV2";
 import { createOrchestrationEnvironmentAtoms } from "@butlr/client-runtime/state/orchestration";
 import { createEnvironmentRpcCommand } from "@butlr/client-runtime/state/runtime";
 

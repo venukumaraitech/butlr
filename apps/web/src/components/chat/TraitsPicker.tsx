@@ -6,15 +6,11 @@ import {
   selectableProviderOptionChoices,
   isReasoningSelect,
 } from "@butlr/client-runtime/model-traits";
-import {
-  type ModelSelection,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-  type ProviderOptionDescriptor,
-  type ProviderOptionSelection,
-  type ScopedThreadRef,
-  type ServerProviderModel,
-} from "@butlr/contracts";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@butlr/contracts/model";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProviderModel } from "@butlr/contracts/server";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,

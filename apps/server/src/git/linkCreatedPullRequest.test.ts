@@ -1,14 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  CommandId,
-  ProjectId,
-  ProviderInstanceId,
-  SourceControlProviderKind,
-  ThreadId,
-  type GitRunStackedActionResult,
-  type RepositoryIdentity,
-} from "@butlr/contracts";
+import { CommandId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@butlr/contracts/environment";
+import type { GitRunStackedActionResult } from "@butlr/contracts/git";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

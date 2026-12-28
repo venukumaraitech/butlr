@@ -1,7 +1,9 @@
 import { resolveProviderProbeTimeoutMs } from "@butlr/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@butlr/contracts";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ProviderApprovalDecision } from "@butlr/contracts/providerPolicy";
 import type {
   Agent,
   Command,

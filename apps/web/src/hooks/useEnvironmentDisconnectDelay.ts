@@ -1,5 +1,5 @@
 import { deadlineAfter } from "@butlr/client-runtime/clock";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

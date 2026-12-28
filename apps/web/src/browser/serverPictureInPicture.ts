@@ -3,7 +3,7 @@ import {
   createPreviewStreamClient,
   type PreviewStreamClient,
 } from "@butlr/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
 import { previewPdfAssetUrl } from "@butlr/shared/preview";
 import { useSyncExternalStore } from "react";

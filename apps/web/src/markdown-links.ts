@@ -1,4 +1,4 @@
-import { isLocalEditorFileUrl } from "@butlr/contracts";
+import { isLocalEditorFileUrl } from "@butlr/contracts/editor";
 import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@butlr/shared/path";
 import {
   inlineCodeFilePathCandidate,

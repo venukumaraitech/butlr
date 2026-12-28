@@ -12,12 +12,9 @@ import {
 import { answeredAgo, answeredByAgo, answeredByYouAgo } from "@butlr/client-runtime/relative-time";
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
 import { resolveLinkedThreadOpen } from "@butlr/client-runtime/linked-thread";
-import {
-  EnvironmentId,
-  ThreadId,
-  type ScopedThreadRef,
-  type WorkflowRunDetail,
-} from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { WorkflowRunDetail } from "@butlr/contracts/workflow";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,

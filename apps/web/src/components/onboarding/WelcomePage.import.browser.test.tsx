@@ -1,19 +1,18 @@
 import { RegistryContext } from "@effect/atom-react";
+import type { AgentSessionProjectCandidate } from "@butlr/contracts/agentSessions";
 import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type AgentSessionProjectCandidate,
   type AuthEnvironmentScope,
   type AuthSessionState,
-  type EnvironmentCloudLinkStateResult,
-  type ServerProvider,
-} from "@butlr/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@butlr/contracts/auth";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@butlr/contracts/environmentHttp";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";

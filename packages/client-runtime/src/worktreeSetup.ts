@@ -1,4 +1,5 @@
-import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@butlr/contracts";
+import type { OrchestrationV2Run } from "@butlr/contracts/orchestrationV2";
+import type { WorktreeSetupSnapshot } from "@butlr/contracts/worktreeSetup";
 import * as DateTime from "effect/DateTime";
 
 type SetupRun = Pick<OrchestrationV2Run, "startedAt" | "status" | "userMessageId" | "requestedAt">;

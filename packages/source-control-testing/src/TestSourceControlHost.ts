@@ -1,12 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { GitCommandError } from "@butlr/contracts/git";
 import {
   DEFAULT_SERVER_SETTINGS,
-  GitCommandError,
   type ServerSettings,
   type ServerSettingsPatch,
-  VcsProcessExitError,
-  VcsProcessSpawnError,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@butlr/contracts/vcs";
 import { applyServerSettingsPatch } from "@butlr/shared/serverSettings";
 import * as SourceControlHost from "@butlr/source-control-core/server/SourceControlHost";
 import * as Context from "effect/Context";

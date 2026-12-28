@@ -1,16 +1,17 @@
 import { resolveModelShortName } from "@butlr/client-runtime/provider-clients";
-import { resolveProviderInstanceDisplayName } from "@butlr/client-runtime/state/provider-instance-display";
 import {
-  isManagedDriverAllowed,
-  isProviderDriverKind,
-  resolveReportedProviderEnabled,
-  type ModelCapabilities,
-  type ModelSelection,
-  type ProjectId,
-  type ProviderOptionSelection,
-  type RuntimeMode,
-  type ServerConfig,
-} from "@butlr/contracts";
+  createProviderInstanceBadgeResolver,
+  type ProviderInstanceBadge,
+  resolveProviderInstanceDisplayName,
+} from "@butlr/client-runtime/state/provider-instance-display";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@butlr/contracts/managedPolicy";
+import type { ModelCapabilities, ProviderOptionSelection } from "@butlr/contracts/model";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import { isProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
+import type { ServerConfig } from "@butlr/contracts/server";
+import { resolveReportedProviderEnabled } from "@butlr/contracts/settings";
 import { getProviderOptionDescriptors } from "@butlr/shared/model";
 
 export type ModelOption = {
@@ -19,9 +20,12 @@ export type ModelOption = {
   readonly shortName: string;
   readonly providerKey: string;
   readonly providerLabel: string;
+  readonly providerIconUrl: string | null;
+  readonly providerBadge: ProviderInstanceBadge | undefined;
   readonly driver: string;
   readonly isDefault: boolean;
   readonly isLegacy: boolean;
+  readonly notice?: string;
   readonly supportsAudioInput?: boolean;
   readonly capabilities: ModelCapabilities | null;
   readonly supportedRuntimeModes: ReadonlyArray<RuntimeMode> | undefined;
@@ -31,6 +35,8 @@ export type ModelOption = {
 export type ProviderGroup = {
   readonly providerKey: string;
   readonly providerLabel: string;
+  readonly providerIconUrl: string | null;
+  readonly providerBadge: ProviderInstanceBadge | undefined;
   readonly driver: string;
   readonly models: ReadonlyArray<ModelOption>;
 };
@@ -128,6 +134,7 @@ function computeModelOptions(
     provider.auth.status !== "unauthenticated" &&
     !(provider.driver === "antigravity" && provider.availability === "unavailable");
 
+  const providerBadgeFor = createProviderInstanceBadgeResolver(config);
   for (const provider of config?.providers ?? []) {
     if (!usable(provider)) continue;
     const providerLabel = resolveProviderInstanceDisplayName({
@@ -135,6 +142,7 @@ function computeModelOptions(
       driver: provider.driver,
       displayName: provider.displayName,
     });
+    const providerBadge = providerBadgeFor(provider.instanceId);
     const preferences = config?.settings?.providerModelPreferences?.[provider.instanceId];
     const hidden = new Set(preferences?.hiddenModels ?? []);
     const order = new Map((preferences?.modelOrder ?? []).map((slug, index) => [slug, index]));
@@ -160,9 +168,12 @@ function computeModelOptions(
           ) ?? model.name,
         providerKey: provider.instanceId,
         providerLabel,
+        providerIconUrl: provider.iconUrl ?? null,
+        providerBadge,
         driver: provider.driver,
         isDefault: model.isDefault === true,
         isLegacy: model.isLegacy === true,
+        ...(model.notice ? { notice: model.notice } : {}),
         supportsAudioInput: model.supportsAudioInput === true,
         capabilities: model.capabilities,
         supportedRuntimeModes: provider.supportedRuntimeModes,
@@ -182,6 +193,8 @@ export function groupByProvider(options: ReadonlyArray<ModelOption>): ReadonlyAr
       groups.set(option.providerKey, {
         providerKey: option.providerKey,
         providerLabel: option.providerLabel,
+        providerIconUrl: option.providerIconUrl,
+        providerBadge: option.providerBadge,
         driver: option.driver,
         models: [option],
       });

@@ -1,8 +1,6 @@
-import {
-  ProviderDriverKind,
-  type ModelCapabilities,
-  type ServerProviderModel,
-} from "@butlr/contracts";
+import type { ModelCapabilities } from "@butlr/contracts/model";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProviderModel } from "@butlr/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

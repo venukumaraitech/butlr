@@ -1,4 +1,9 @@
-import { ProjectId, TaskFolder, TaskFolderError, TaskFolderRepository } from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import {
+  TaskFolder,
+  TaskFolderError,
+  TaskFolderRepository,
+} from "@butlr/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

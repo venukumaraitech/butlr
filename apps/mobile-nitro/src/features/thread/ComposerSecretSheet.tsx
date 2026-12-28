@@ -15,15 +15,12 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import { hasFeatureFlag } from "@butlr/client-runtime/state/server";
-import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
-  type SecretProviderId,
-  type ServerSettings,
-  type ThreadId,
-} from "@butlr/contracts";
+import { AuthProvidersManageScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { SecretProviderId } from "@butlr/contracts/secretReference";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { type SecureTextFieldView, T3UIKit } from "app-t3uikit";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
 import { renderRoot, Text, TextInput, View, ViewController } from "nitro-ui-renderer";

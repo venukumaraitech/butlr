@@ -1,4 +1,4 @@
-import type { ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

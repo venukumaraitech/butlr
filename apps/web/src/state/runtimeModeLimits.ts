@@ -1,4 +1,6 @@
-import type { EnvironmentId, ProviderInstanceId, ProviderRuntimeModeLimit } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@butlr/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

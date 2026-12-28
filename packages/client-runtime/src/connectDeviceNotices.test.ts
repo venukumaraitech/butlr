@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@butlr/contracts";
+import type { AuthConnectDevice } from "@butlr/contracts/auth";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import type { DeviceServiceState } from "@butlr/contracts";
+import type { DeviceServiceState } from "@butlr/contracts/device";
 import { describe, expect, it } from "vite-plus/test";
 
 import { deviceHubReadiness, platformSetupStatus } from "./DeviceSetup";

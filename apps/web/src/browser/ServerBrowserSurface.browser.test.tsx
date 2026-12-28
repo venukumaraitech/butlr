@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
   PreviewStreamControl,
   PreviewStreamEvents,

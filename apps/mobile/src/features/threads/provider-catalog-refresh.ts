@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import type { AtomCommandResult } from "@butlr/client-runtime/state/runtime";
 import {

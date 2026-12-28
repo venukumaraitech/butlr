@@ -1,5 +1,5 @@
 import { speechLanguageLabel } from "@butlr/client-runtime/speech-model-search";
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@butlr/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@butlr/contracts/speech";
 import { T, useLocale, Var } from "gt-react";
 
 import { useFormattingLocale } from "../../i18n/I18nProvider";

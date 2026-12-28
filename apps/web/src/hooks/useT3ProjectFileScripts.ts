@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   BUTLR_PROJECT_FILE_NAME,
-  type EnvironmentId,
   type T3ProjectFile,
   type T3ProjectFileScript,
-} from "@butlr/contracts";
+} from "@butlr/contracts/t3ProjectFile";
 import { parseT3ProjectFile } from "@butlr/shared/t3ProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";

@@ -2,7 +2,8 @@ import {
   pullRequestRepositoryKey,
   type AssignableProject,
 } from "@butlr/client-runtime/pull-request-list-merge";
-import type { EnvironmentId, EnvironmentMachineKind, ProjectId } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@butlr/contracts/environment";
 
 export interface PickableEnvironment {
   readonly environmentId: EnvironmentId;

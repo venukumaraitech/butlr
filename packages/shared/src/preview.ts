@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@butlr/contracts";
+import type { BrowserSearchEngine } from "@butlr/contracts/settings";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost, isWildcardHost, normalizeHostname } from "./hostClassification.ts";

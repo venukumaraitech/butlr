@@ -1,5 +1,5 @@
 import { isActiveSubagentStatus } from "@butlr/client-runtime/state/subagentRuntime";
-import type { OrchestrationV2Subagent } from "@butlr/contracts";
+import type { OrchestrationV2Subagent } from "@butlr/contracts/orchestrationV2";
 import { formatDuration, formatLiveDuration } from "@butlr/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 

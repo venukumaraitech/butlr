@@ -1,10 +1,7 @@
 import { resolveProviderProbeTimeoutMs } from "@butlr/provider-core/server/snapshotProbe";
-import {
-  ProviderDriverKind,
-  type CustomModelSetting,
-  type ServerProvider,
-  type ServerProviderModel,
-} from "@butlr/contracts";
+import type { CustomModelSetting } from "@butlr/contracts/model";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@butlr/contracts/server";
 import type { PiSettings } from "../settings.ts";
 import { causeErrorTag } from "@butlr/shared/observability";
 import { resolveSpawnCommand } from "@butlr/shared/shell";

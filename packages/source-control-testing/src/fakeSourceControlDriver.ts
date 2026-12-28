@@ -1,8 +1,8 @@
-import {
-  SourceControlProviderKind,
-  type PullRequestReviewCapabilities,
-  type PullRequestReviewerCapabilities,
-} from "@butlr/contracts";
+import type {
+  PullRequestReviewCapabilities,
+  PullRequestReviewerCapabilities,
+} from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,

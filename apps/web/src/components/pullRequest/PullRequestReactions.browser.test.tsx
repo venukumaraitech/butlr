@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, type PullRequestReaction } from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestReaction } from "@butlr/contracts/pullRequest";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

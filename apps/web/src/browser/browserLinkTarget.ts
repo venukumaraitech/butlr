@@ -1,13 +1,11 @@
-import {
-  AuthPreviewOperateScope,
-  type BrowserLinkTarget,
-  type ScopedThreadRef,
-} from "@butlr/contracts";
+import { AuthPreviewOperateScope } from "@butlr/contracts/auth";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import type { BrowserLinkTarget } from "@butlr/contracts/settings";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./previewRuntime";
-import { isWebUrl } from "./webUrl";
+import { isWebUrl } from "@butlr/shared/url";
 
 export { isWebUrl };
 

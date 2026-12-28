@@ -1,4 +1,7 @@
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@butlr/contracts";
+import type {
+  PullRequestReviewGuideExcerpt,
+  PullRequestReviewGuideStop,
+} from "@butlr/contracts/pullRequestReviewGuide";
 import type { ReviewGuideGenerationResult } from "@butlr/provider-core/server/textGeneration";
 import { unquoteGitPatchPath } from "@butlr/shared/gitPatchPath";
 

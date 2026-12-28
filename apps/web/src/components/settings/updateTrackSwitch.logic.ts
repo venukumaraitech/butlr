@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@butlr/contracts";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@butlr/contracts/ipc";
 import { acceptsTrackSwitchRelease } from "@butlr/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 

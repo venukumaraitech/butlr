@@ -4,12 +4,9 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type ModelSelection,
-  type ThreadId,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
 
 import { scopedThreadKey } from "../lib/scopedEntities";
 import * as Dialog from "../components/ui/Dialog";

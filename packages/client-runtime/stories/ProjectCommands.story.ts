@@ -1,4 +1,5 @@
-import { AuthFilesystemWriteScope, EnvironmentId, ProjectId } from "@butlr/contracts";
+import { AuthFilesystemWriteScope } from "@butlr/contracts/auth";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 import { describe, it } from "@effect/vitest";
 
 import type { EnvironmentProject } from "../src/state/models.ts";

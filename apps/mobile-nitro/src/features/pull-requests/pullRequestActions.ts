@@ -4,7 +4,7 @@ import type {
   PullRequestAction,
   PullRequestDetail,
   PullRequestUpdateMethod,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import { msg, select } from "gt-i18n";
 import { useCallback, useMemo, useRef, useState } from "react";
 

@@ -1,14 +1,14 @@
+import type { GitCommandError, VcsSwitchRefInput, VcsSwitchRefResult } from "@butlr/contracts/git";
 import type {
-  GitCommandError,
   ServerSettings,
   ServerSettingsError,
   ServerSettingsPatch,
+} from "@butlr/contracts/settings";
+import type {
   VcsError,
   VcsListRemotesResult,
   VcsProcessExitFailureKind,
-  VcsSwitchRefInput,
-  VcsSwitchRefResult,
-} from "@butlr/contracts";
+} from "@butlr/contracts/vcs";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

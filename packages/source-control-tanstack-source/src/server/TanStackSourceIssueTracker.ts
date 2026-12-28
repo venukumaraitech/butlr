@@ -4,7 +4,7 @@ import {
   type IssueComment,
   type IssueEvent,
   type IssueState,
-} from "@butlr/contracts";
+} from "@butlr/contracts/issue";
 import {
   IssueTrackerError,
   type IssueScopeTarget,

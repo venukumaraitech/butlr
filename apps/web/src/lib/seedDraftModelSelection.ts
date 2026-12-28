@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@butlr/contracts";
+import type { ScopedProjectRef } from "@butlr/contracts/environment";
 import { resolveProjectSettings } from "@butlr/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@butlr/shared/usageLimits";
 

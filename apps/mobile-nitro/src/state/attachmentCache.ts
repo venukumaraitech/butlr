@@ -1,4 +1,4 @@
-import { PastedTextAttachmentSource } from "@butlr/contracts";
+import { PastedTextAttachmentSource } from "@butlr/contracts/chatAttachment";
 import type { PickedAttachment } from "app-t3uikit";
 import * as Schema from "effect/Schema";
 

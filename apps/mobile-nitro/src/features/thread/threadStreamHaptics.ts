@@ -1,7 +1,7 @@
 import { parseThreadKey, threadKey } from "@butlr/client-runtime/state/entities";
 import type { EnvironmentThread } from "@butlr/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import * as Atom from "effect/reactivity/Atom";
 
 import { preferencesAtom, preferencesLoadedAtom } from "../../state/preferences.ts";
 import { environmentThreadDetails } from "../../state/threads.ts";

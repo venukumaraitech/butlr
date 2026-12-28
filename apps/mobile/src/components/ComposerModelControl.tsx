@@ -1,4 +1,5 @@
-import type { ModelSelection, ProviderDriverKind } from "@butlr/contracts";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import { useGT, useMessages } from "gt-react-native";
 import {
   buildTraitsTriggerDisplay,

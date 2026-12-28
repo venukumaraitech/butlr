@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@butlr/contracts";
+import type { DesktopAppBranding } from "@butlr/contracts/ipc";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@butlr/contracts";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@butlr/contracts/chatAttachment";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

@@ -2,14 +2,8 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import {
-  IsoDateTime,
-  IssueTrackerKind,
-  PositiveInt,
-  TrimmedNonEmptyString,
-  type IssueComment,
-  type IssueState,
-} from "@butlr/contracts";
+import { IsoDateTime, PositiveInt, TrimmedNonEmptyString } from "@butlr/contracts/baseSchemas";
+import { IssueTrackerKind, type IssueComment, type IssueState } from "@butlr/contracts/issue";
 import {
   IssueTrackerError,
   type IssueScopeTarget,

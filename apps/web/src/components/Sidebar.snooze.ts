@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type { TimestampFormat } from "@butlr/contracts/settings";
 import { mSource, msg } from "gt-react";
 import {

@@ -1,5 +1,5 @@
 import { Discovery } from "@butlr/client-runtime/relay";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

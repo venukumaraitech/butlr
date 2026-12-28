@@ -5,13 +5,14 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, ScopedThreadRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { promptLinkAppPath } from "@butlr/shared/promptLinks";
 import { readPairingAppLink, resolveRemotePairingTarget } from "@butlr/shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import { AtomRegistry } from "effect/reactivity";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Stream from "effect/Stream";
 import { useMessages, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

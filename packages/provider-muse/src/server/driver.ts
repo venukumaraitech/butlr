@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ServerProvider } from "@butlr/contracts";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { MuseSettings } from "../settings.ts";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import * as Effect from "effect/Effect";

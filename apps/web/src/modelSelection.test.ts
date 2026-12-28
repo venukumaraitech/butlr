@@ -1,9 +1,6 @@
-import {
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@butlr/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 import { createModelSelection } from "@butlr/shared/model";

@@ -6,8 +6,11 @@ import {
   reconcileThreadPullRequestSnapshots,
 } from "@butlr/client-runtime/state/pull-requests";
 import { threadPullRequestKeyOf } from "@butlr/client-runtime/thread-pull-requests";
-import type { EnvironmentId, PullRequestSummary, ThreadPullRequestLink } from "@butlr/contracts";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestSummary } from "@butlr/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@butlr/contracts/threadPullRequest";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useCallback } from "react";
 
 import { appAtomRegistry } from "./registry.ts";

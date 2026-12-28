@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { type PullRequestReviewGuideStop } from "@butlr/contracts";
+import type { PullRequestReviewGuideStop } from "@butlr/contracts/pullRequestReviewGuide";
 import type { ReviewGuideGenerationResult } from "@butlr/provider-core/server/textGeneration";
 
 import { normalizeReviewGuide, parseReviewGuideChange } from "./pullRequestReviewGuideNormalize.ts";

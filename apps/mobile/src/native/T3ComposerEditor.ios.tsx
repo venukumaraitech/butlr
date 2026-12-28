@@ -1,5 +1,5 @@
 import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@butlr/client-runtime/text-paste";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@butlr/contracts";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@butlr/contracts/chatAttachment";
 import { collectComposerInlineTokens } from "@butlr/shared/composerInlineTokens";
 import { markdownMathRanges } from "@butlr/shared/markdownMath";
 import { fileDisplayName } from "@butlr/shared/path";

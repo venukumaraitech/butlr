@@ -1,5 +1,5 @@
 import { orderDiffFilesForReview } from "@butlr/client-runtime/diff-file-order";
-import type { PullRequestDiffResult } from "@butlr/contracts";
+import type { PullRequestDiffResult } from "@butlr/contracts/pullRequest";
 
 import { msg } from "gt-i18n";
 

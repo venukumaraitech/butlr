@@ -1,15 +1,11 @@
 import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 
-import type {
-  KeybindingCommand,
-  ProjectId,
-  ProjectScript,
-  EnvironmentId,
-  ServerSettings,
-} from "@butlr/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@butlr/contracts";
-import type { UnifiedSettings } from "@butlr/contracts/settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@butlr/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { KeybindingCommand } from "@butlr/contracts/keybindings";
+import type { ProjectScript } from "@butlr/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@butlr/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
@@ -19,7 +15,7 @@ import {
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
 import { resolveProjectScripts } from "@butlr/shared/projectScripts";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {

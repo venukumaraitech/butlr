@@ -1,4 +1,4 @@
-import type { TurnItemId } from "@butlr/contracts";
+import type { TurnItemId } from "@butlr/contracts/baseSchemas";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,

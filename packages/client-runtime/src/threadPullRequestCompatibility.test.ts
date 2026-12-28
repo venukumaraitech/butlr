@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentCapabilities } from "@butlr/contracts";
-import { ThreadId } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@butlr/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import { planThreadPullRequestMutation } from "./threadPullRequestCompatibility.ts";
 

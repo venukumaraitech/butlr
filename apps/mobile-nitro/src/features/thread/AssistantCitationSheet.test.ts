@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ASSISTANT_CITATION_MAX_TEXT_LENGTH } from "@butlr/contracts";
+import { ASSISTANT_CITATION_MAX_TEXT_LENGTH } from "@butlr/contracts/assistantCitations";
 
 import {
   assistantCitationDraftWithinLimit,

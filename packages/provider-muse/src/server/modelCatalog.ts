@@ -1,6 +1,7 @@
 import { resolveProviderProbeTimeoutMs } from "@butlr/provider-core/server/snapshotProbe";
 import type { SendUserTurnOptions } from "@muse-code/sdk";
-import { ModelCapabilities, ServerProviderModel } from "@butlr/contracts";
+import { ModelCapabilities } from "@butlr/contracts/model";
+import { ServerProviderModel } from "@butlr/contracts/server";
 import { MuseSettings } from "../settings.ts";
 import { createModelCapabilities, getProviderOptionDescriptors } from "@butlr/shared/model";
 import * as HostProcess from "@butlr/shared/HostProcess";

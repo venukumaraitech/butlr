@@ -1,4 +1,4 @@
-import type { ChatAttachment } from "@butlr/contracts";
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
 import { useGT, useMessages } from "gt-react";
 import { formatAttachmentSize } from "@butlr/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";

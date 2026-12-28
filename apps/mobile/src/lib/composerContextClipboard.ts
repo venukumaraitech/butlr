@@ -1,15 +1,17 @@
 import { requireNativeModule } from "expo";
 import { getMessages, msg } from "gt-react-native";
 import { translatableError } from "@butlr/client-runtime/errors";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
-  type ComposerContextClipboardFragment,
-  type ComposerContextRecord,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
+} from "@butlr/contracts/chatAttachment";
+import {
+  type ComposerContextRecord,
   COMPOSER_CONTEXT_MAX_RECORDS,
-  type EnvironmentId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/composerContext";
+import type { ComposerContextClipboardFragment } from "@butlr/contracts/composerContextClipboard";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,

@@ -1,5 +1,5 @@
 import type { PreparedConnection } from "@butlr/client-runtime/connection";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { isLoopbackHost } from "@butlr/shared/preview";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

@@ -1,7 +1,8 @@
-import type { ThreadPullRequestLink } from "@butlr/contracts";
-import { ProjectId } from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@butlr/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
-import { savedPullRequestStack, pullRequestStackView } from "./pullRequestStackSnapshot";
+import { savedPullRequestStack } from "@butlr/client-runtime/pull-request-stack";
+import { pullRequestStackView } from "./pullRequestStackSnapshot";
 
 const reference = {
   projectId: ProjectId.make("project"),

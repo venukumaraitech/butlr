@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@butlr/contracts";
+import type { ProviderOptionDescriptor } from "@butlr/contracts/model";
 import { DEFAULT_VARIANT_CHOICE_ID } from "@butlr/shared/model";
 import { ZapIcon } from "lucide-react";
 

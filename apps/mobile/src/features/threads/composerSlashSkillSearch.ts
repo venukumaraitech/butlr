@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@butlr/contracts";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import { providerSkillSearchText } from "@butlr/client-runtime/providerSkills";
 import { scoreQueryMatch } from "@butlr/shared/searchRanking";
 

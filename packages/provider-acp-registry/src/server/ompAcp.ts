@@ -1,4 +1,5 @@
-import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@butlr/contracts";
+import { TrimmedNonEmptyString } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2UserInputQuestion } from "@butlr/contracts/orchestrationV2";
 import type { AcpAdapterFlavor } from "@butlr/provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 

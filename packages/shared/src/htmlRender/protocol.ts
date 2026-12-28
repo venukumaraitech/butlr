@@ -10,7 +10,10 @@ export const THEME_FRAGMENT_KEY = "butlr-theme";
 
 export const CONTAIN_SCROLL_FRAGMENT_KEY = "butlr-contain-scroll";
 
+export const INERT_LINKS_FRAGMENT_KEY = "butlr-inert-links";
+
 export const FILE_PREVIEW_SCROLL_METHOD = "butlr/notifications/file-preview-scroll";
 export const FILE_PREVIEW_RESTORE_SCROLL_METHOD = "butlr/file-preview/restore-scroll";
 export const FILE_PREVIEW_SCROLL_RESTORED_METHOD =
   "butlr/notifications/file-preview-scroll-restored";
+export const SELECTION_METHOD = "butlr/notifications/selection";

@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@butlr/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@butlr/contracts/environment";
 import * as Schema from "effect/Schema";
 
 export class InvalidScopedProjectKeyError extends Schema.TaggedError<InvalidScopedProjectKeyError>()(

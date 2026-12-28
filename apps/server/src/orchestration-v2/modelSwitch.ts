@@ -1,9 +1,9 @@
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
 import {
   isCompactionCommandMessage,
-  type ModelSelection,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
 import { modelSelectionsEqual } from "@butlr/shared/model";
 import { runRanAfter } from "@butlr/shared/orchestrationV2ThreadError";
 

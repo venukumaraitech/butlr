@@ -1,5 +1,7 @@
 import { describe, it } from "@effect/vitest";
-import { ProviderInstanceId, type RuntimeMode, ThreadId } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { AcpScript, makeAcpContractDriver } from "@butlr/provider-acp/testing";
 import { FxSettings } from "@butlr/provider-fx/settings";
 import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@butlr/provider-fx/testing";

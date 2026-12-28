@@ -1,4 +1,4 @@
-import type { DevicePlatformAvailability } from "@butlr/contracts";
+import type { DevicePlatformAvailability } from "@butlr/contracts/device";
 import { useGT } from "gt-react";
 import { Check, Minus } from "lucide-react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

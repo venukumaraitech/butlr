@@ -1,10 +1,6 @@
 /// <reference lib="dom" />
-import type {
-  IssueListInput,
-  IssueListResult,
-  IssueTrackerKind,
-  ProjectId,
-} from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@butlr/contracts/issue";
 import { expect } from "e2e";
 
 import { test, WEB } from "./butlr.ts";

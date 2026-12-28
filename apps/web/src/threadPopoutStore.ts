@@ -1,5 +1,6 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
-import type { AssistantCitation, ScopedThreadRef } from "@butlr/contracts";
+import type { AssistantCitation } from "@butlr/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { isMacPlatform } from "@butlr/shared/keybindings";
 import { create } from "zustand";
 

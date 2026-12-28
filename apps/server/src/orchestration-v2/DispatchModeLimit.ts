@@ -1,10 +1,10 @@
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@butlr/contracts/orchestrationV2";
 import {
   isRuntimeModeAbove,
-  type OrchestrationV2DomainEvent,
   type ProviderInteractionMode,
   type RuntimeMode,
-  type ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 

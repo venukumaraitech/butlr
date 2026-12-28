@@ -1,5 +1,6 @@
 import { orderPinnedEnvironmentsFirst } from "@butlr/client-runtime/state/presentation";
-import type { EnvironmentId, EnvironmentMachineKind } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@butlr/contracts/environment";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

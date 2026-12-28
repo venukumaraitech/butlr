@@ -1,7 +1,7 @@
 import { offersLinkedEnvironments } from "@butlr/client-runtime/link-request";
 import { createThreadHandoffEnvironmentAtoms } from "@butlr/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../components/chat/threadOverlayRetention";
 import { connectionAtomRuntime } from "../connection/runtime";

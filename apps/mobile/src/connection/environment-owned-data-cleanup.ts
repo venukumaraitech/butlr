@@ -1,7 +1,7 @@
 import { safeErrorLogAttributes } from "@butlr/client-runtime/errors";
 import { Persistence } from "@butlr/client-runtime/platform";
 import { clearIssueCommentDraftsEnvironment } from "@butlr/client-runtime/state/issues";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

@@ -1,5 +1,5 @@
 import { issueEventSentence } from "@butlr/client-runtime/issue-presentation";
-import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@butlr/contracts";
+import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@butlr/contracts/issue";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

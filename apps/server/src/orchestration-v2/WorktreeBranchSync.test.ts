@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ThreadId, type OrchestrationV2ServerCommand } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2ServerCommand } from "@butlr/contracts/orchestrationV2";
 import * as Quiescence from "@butlr/shared/Quiescence";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

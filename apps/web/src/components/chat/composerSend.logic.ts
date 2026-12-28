@@ -1,4 +1,5 @@
-import type { EnvironmentId, ThreadContextRecord } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ThreadContextRecord } from "@butlr/contracts/composerContext";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 import { collectInlineContextIds } from "@butlr/client-runtime/composer-editor/inline-context-references";

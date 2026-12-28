@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   SourceControlAppAccess,
   SourceControlAppAccessInput,
-} from "@butlr/contracts";
+} from "@butlr/contracts/sourceControl";
 import { appSignInTargetForRemote } from "@butlr/client-runtime/source-control-clients";
 import type { AtomCommandResult } from "@butlr/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react-native";

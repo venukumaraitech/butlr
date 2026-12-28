@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@butlr/contracts";
+import type { PreviewAnnotationSubmission } from "@butlr/contracts/ipc";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

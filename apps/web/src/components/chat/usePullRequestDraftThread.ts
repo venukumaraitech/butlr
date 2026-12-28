@@ -1,7 +1,7 @@
 import { useMessages, msg } from "gt-react";
 
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import type { UnifiedSettings } from "@butlr/contracts";
+import type { UnifiedSettings } from "@butlr/contracts/settings";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { scopeProjectRef } from "@butlr/client-runtime/environment";
 import { resolveProjectSettings } from "@butlr/shared/projectSettings";

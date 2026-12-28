@@ -13,7 +13,7 @@ import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
 } from "@butlr/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@butlr/contracts";
+import type { PersistedSavedEnvironmentRecord } from "@butlr/contracts/ipc";
 import { fromLenientJson } from "@butlr/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

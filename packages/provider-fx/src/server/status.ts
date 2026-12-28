@@ -1,8 +1,8 @@
-import {
-  type ServerProviderAuth,
-  type ServerProviderModel,
-  type ServerProviderSubProvider,
-} from "@butlr/contracts";
+import type {
+  ServerProviderAuth,
+  ServerProviderModel,
+  ServerProviderSubProvider,
+} from "@butlr/contracts/server";
 import type { FxSettings } from "../settings.ts";
 import { createModelCapabilities } from "@butlr/shared/model";
 import { resolveSpawnCommand } from "@butlr/shared/shell";

@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@butlr/contracts";
+import type { PullRequestDetail } from "@butlr/contracts/pullRequest";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "@butlr/client-runtime/pull-request-agent-tasks";

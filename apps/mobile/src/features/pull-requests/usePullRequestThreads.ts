@@ -1,7 +1,7 @@
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { visibleLinkedThreads } from "@butlr/client-runtime/state/threads";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
 import { settlePromise, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
@@ -12,13 +12,12 @@ import {
   useRoute,
 } from "@react-navigation/native";
 import { threadPullRequestLinkMode } from "@butlr/client-runtime/thread-pull-request-compatibility";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-  ThreadId,
-  type PullRequestDetail,
-  type PullRequestLinkedThreadsResult,
-} from "@butlr/contracts";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@butlr/contracts/auth";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import type {
+  PullRequestDetail,
+  PullRequestLinkedThreadsResult,
+} from "@butlr/contracts/pullRequest";
 import { formatComposerContextReference } from "@butlr/shared/composerContextReferences";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";

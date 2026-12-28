@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@butlr/shared/assistantCitations";
 import {
   formatComposerContextReference,

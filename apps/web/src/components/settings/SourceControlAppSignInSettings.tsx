@@ -1,5 +1,6 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import type { EnvironmentId, SourceControlSignInPrompt } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SourceControlSignInPrompt } from "@butlr/contracts/sourceControl";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,

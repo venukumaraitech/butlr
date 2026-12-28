@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-import { DEFAULT_TERMINAL_ID, ThreadId } from "@butlr/contracts";
+import { ThreadId } from "@butlr/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@butlr/contracts/terminal";
 import { expect } from "e2e";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

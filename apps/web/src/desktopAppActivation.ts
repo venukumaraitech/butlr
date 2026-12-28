@@ -1,13 +1,13 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-  EnvironmentId,
+} from "@butlr/contracts/desktopAppActivation";
+import type {
   ExecutionEnvironmentPlatformOs,
-  ProjectId,
   ScopedProjectRef,
-  ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

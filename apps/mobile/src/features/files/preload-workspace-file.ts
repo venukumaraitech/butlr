@@ -1,7 +1,7 @@
-import { AuthFilesystemReadScope } from "@butlr/contracts";
+import { AuthFilesystemReadScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { readEnvironmentScope } from "../../state/session";
 import { executeAtomQuery } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId } from "@butlr/contracts";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,

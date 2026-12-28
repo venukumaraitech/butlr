@@ -1,4 +1,5 @@
-import type { OrchestrationV2UserInputQuestion, ProviderUserInputAnswers } from "@butlr/contracts";
+import type { OrchestrationV2UserInputQuestion } from "@butlr/contracts/orchestrationV2";
+import type { ProviderUserInputAnswers } from "@butlr/contracts/providerPolicy";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import { unknownRecord } from "./clientPolicy.ts";

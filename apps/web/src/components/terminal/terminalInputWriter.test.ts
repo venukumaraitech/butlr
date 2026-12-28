@@ -1,4 +1,4 @@
-import { TerminalWriteInput } from "@butlr/contracts";
+import { TerminalWriteInput } from "@butlr/contracts/terminal";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 

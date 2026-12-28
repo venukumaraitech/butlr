@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@butlr/contracts";
+import type { UsageProviderKind } from "@butlr/contracts/usage";
 import type { DailyTotals } from "@butlr/shared/usageMerge";
 import { describe, expect, it } from "vite-plus/test";
 

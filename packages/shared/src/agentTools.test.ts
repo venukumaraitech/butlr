@@ -1,12 +1,11 @@
+import type { McpServerConfig } from "@butlr/contracts/agentTools";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  AuthSettingsWriteScope,
   DEFAULT_SERVER_SETTINGS,
-  ProjectId,
   requiredScopesForServerSettingsPatch,
   ServerSettings,
-  type McpServerConfig,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyThreadToolOverrides } from "./agentTools.ts";

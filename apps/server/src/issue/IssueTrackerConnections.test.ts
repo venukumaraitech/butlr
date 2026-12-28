@@ -8,7 +8,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
-import { IssueTrackerKind, type ProjectId } from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import { IssueTrackerKind } from "@butlr/contracts/issue";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,

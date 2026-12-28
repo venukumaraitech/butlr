@@ -1,7 +1,7 @@
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { findProjectByPath, inferProjectTitleFromPath } from "@butlr/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@butlr/contracts";
+import type { DesktopAppActivationRequest } from "@butlr/contracts/desktopAppActivation";
 import { useMessages, msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../desktopAppActivation";

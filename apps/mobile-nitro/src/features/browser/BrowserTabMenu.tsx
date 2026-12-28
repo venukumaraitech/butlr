@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@butlr/client-runtime/state/runtime";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   DEFAULT_PREVIEW_ZOOM_FACTOR,
-  type EnvironmentId,
   FILL_PREVIEW_VIEWPORT,
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
   type PreviewSessionSnapshot,
   type PreviewViewportSetting,
-} from "@butlr/contracts";
+} from "@butlr/contracts/preview";
 import { PREVIEW_VIEWPORT_PRESETS } from "@butlr/shared/previewViewport";
 import { msg } from "gt-i18n";
 

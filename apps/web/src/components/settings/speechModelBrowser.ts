@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@butlr/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@butlr/contracts/speech";
 import { speechModelMatchesSearch } from "@butlr/client-runtime/speech-model-search";
 import { recommendSpeechModels } from "@butlr/shared/speech";
 

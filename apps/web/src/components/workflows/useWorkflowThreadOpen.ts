@@ -2,7 +2,7 @@ import {
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
 } from "@butlr/client-runtime/linked-thread";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

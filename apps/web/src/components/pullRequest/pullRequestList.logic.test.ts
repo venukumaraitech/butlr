@@ -1,4 +1,6 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestAction, PullRequestListEntry } from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
@@ -6,12 +8,7 @@ import {
 } from "@butlr/client-runtime/pull-request-list-merge";
 import { toSortableTimestamp } from "@butlr/client-runtime/state/thread-sort";
 import { pullRequestMergeReadinessTier } from "@butlr/client-runtime/thread-pull-requests";
-import type {
-  EnvironmentId,
-  ProjectId,
-  PullRequestAction,
-  PullRequestListEntry,
-} from "@butlr/contracts";
+import { matchesPullRequestQuery } from "@butlr/shared/pullRequestComposerTrigger";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -20,7 +17,6 @@ import {
   filterPullRequestsByInvolvement,
   findProjectForRepository,
   matchesPullRequestFilters,
-  matchesPullRequestQuery,
   samePullRequestListCursors,
   pullRequestEntryKey,
   groupPullRequestsByInvolvement,

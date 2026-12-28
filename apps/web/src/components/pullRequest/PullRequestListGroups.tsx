@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestAction } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestAction } from "@butlr/contracts/pullRequest";
 import { type EnvironmentPullRequestEntry } from "@butlr/client-runtime/pull-request-list-merge";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";

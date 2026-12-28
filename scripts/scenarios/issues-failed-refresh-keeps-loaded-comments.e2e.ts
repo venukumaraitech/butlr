@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { IssueComment, IssueDetail, IssueRef } from "@butlr/contracts";
+import type { IssueComment, IssueDetail, IssueRef } from "@butlr/contracts/issue";
 import { expect } from "e2e";
 
 import { test, WEB } from "./butlr.ts";

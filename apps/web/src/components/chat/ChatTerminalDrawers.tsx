@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@butlr/contracts";
+import type { ResolvedKeybindingsConfig } from "@butlr/contracts/keybindings";
 import {
   parseScopedThreadKey,
   scopedThreadKey,

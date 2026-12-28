@@ -2,9 +2,9 @@ import * as Dialog from "../../components/ui/Dialog";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import { resolveAssetUrl } from "@butlr/client-runtime/state/assets";
 import { settlePromise, squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Haptics from "expo-haptics";
 import { useMessages, msg, useGT } from "gt-react-native";
 

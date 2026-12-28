@@ -1,10 +1,6 @@
-import {
-  AuthFilesystemReadScope,
-  EnvironmentId,
-  ThreadId,
-  type AuthSessionState,
-} from "@butlr/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@butlr/contracts/auth";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

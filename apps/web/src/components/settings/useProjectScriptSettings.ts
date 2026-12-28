@@ -1,5 +1,9 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@butlr/contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@butlr/contracts/keybindings";
+import type { ProjectScript } from "@butlr/contracts/project";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
@@ -7,17 +11,10 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@butlr/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  type ProjectScript,
-  type ResolvedKeybindingsConfig,
-  type ServerSettings,
-} from "@butlr/contracts";
 import { resolveProjectScripts } from "@butlr/shared/projectScripts";
 import { clearProjectSettingsOverrides } from "@butlr/shared/projectSettings";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, useMessages, msg } from "gt-react";
 import { useRef, useState } from "react";
 

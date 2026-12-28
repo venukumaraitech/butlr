@@ -17,15 +17,11 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-  type OrchestrationV2ProjectedTurnItem,
-  type ProjectId,
-} from "@butlr/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@butlr/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Result from "effect/Result";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";

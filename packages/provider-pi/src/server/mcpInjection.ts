@@ -1,4 +1,4 @@
-import { trimUnescapedCliArgEdges } from "@butlr/contracts";
+import { trimUnescapedCliArgEdges } from "@butlr/contracts/baseSchemas";
 import { tokenizeCliArgs } from "@butlr/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

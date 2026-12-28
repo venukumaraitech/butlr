@@ -5,7 +5,8 @@ import type {
   SelectedLineRange,
 } from "@pierre/diffs";
 import { FileDiff } from "@pierre/diffs/react";
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewPosition } from "@butlr/contracts";
+import type { PullRequestReviewPosition } from "@butlr/contracts/pullRequest";
+import type { PullRequestReviewGuideExcerpt } from "@butlr/contracts/pullRequestReviewGuide";
 import { ArrowUpRightIcon } from "lucide-react";
 import { type M, useMessages, T, useGT, Var, plural, part } from "gt-react";
 import { useState } from "react";

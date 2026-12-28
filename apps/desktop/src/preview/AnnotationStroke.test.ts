@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint } from "@butlr/contracts";
+import type { PreviewAnnotationPoint } from "@butlr/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

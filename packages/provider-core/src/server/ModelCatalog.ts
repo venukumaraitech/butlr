@@ -1,4 +1,6 @@
-import type { ModelCapabilities, ProviderDriverKind, ServerProviderModel } from "@butlr/contracts";
+import type { ModelCapabilities } from "@butlr/contracts/model";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProviderModel } from "@butlr/contracts/server";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

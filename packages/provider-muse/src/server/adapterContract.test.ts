@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@butlr/contracts";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import * as AdapterContract from "@butlr/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

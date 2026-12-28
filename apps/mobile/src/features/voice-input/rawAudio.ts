@@ -3,7 +3,7 @@ import {
   fileAttachmentTooLargeMessage,
 } from "@butlr/client-runtime/state/attachments";
 import { VoiceTranscriptionError } from "@butlr/client-runtime/voice-input";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@butlr/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@butlr/contracts/chatAttachment";
 import { encodeSpeechWav, m4aRecordingName, type SelectableAudioModel } from "@butlr/shared/speech";
 import { translatableMessage } from "@butlr/client-runtime/errors";
 import { getMessages, msg } from "gt-react-native";
@@ -58,6 +58,7 @@ export async function attachVoiceRecording(input: {
     }
     const rejected = appendComposerDraftAttachments(input.draftKey, [attachment], {
       maxAttachments: PROVIDER_SEND_TURN_MAX_ATTACHMENTS - existingCount,
+      addition: operation.addition,
     });
     if (rejected) {
       throw new VoiceTranscriptionError({

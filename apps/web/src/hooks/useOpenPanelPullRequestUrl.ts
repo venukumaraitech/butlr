@@ -1,7 +1,9 @@
 import { pullRequestReferenceHostTarget } from "@butlr/client-runtime/change-request-links";
 import { scopeProjectRef } from "@butlr/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@butlr/contracts";
-import { AsyncResult, type AtomRegistry } from "effect/reactivity";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {
   readPullRequestDetailSnapshot,

@@ -14,8 +14,8 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import type { EnvironmentConnectionPhase } from "@butlr/client-runtime/connection";
-import type { EnvironmentId, ProjectId } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 

@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import type { SshDeviceHostConfig } from "@butlr/contracts/device";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@butlr/contracts";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

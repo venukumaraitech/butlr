@@ -3,15 +3,14 @@ import {
   DEFAULT_PR_LIST_CONTROLS,
   filterPullRequestList,
 } from "@butlr/client-runtime/pull-request-list";
-import {
-  EnvironmentId,
-  ProjectId,
-  type PullRequestActivity,
-  type PullRequestComment,
-  type PullRequestListEntry,
-  type PullRequestListResult,
-  SourceControlProviderKind,
-} from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type {
+  PullRequestActivity,
+  PullRequestComment,
+  PullRequestListEntry,
+  PullRequestListResult,
+} from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { mSource } from "gt-i18n";
 
 import {

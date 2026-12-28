@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@butlr/contracts";
+import type { ScopedProjectRef } from "@butlr/contracts/environment";
 import { useMessages, msg } from "gt-react";
 
 import { useComposerDraftStore } from "../composerDraftStore";

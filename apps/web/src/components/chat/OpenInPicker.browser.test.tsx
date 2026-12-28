@@ -1,6 +1,8 @@
-import { AuthOrchestrationOperateScope, EnvironmentId, type EditorId } from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { EditorId } from "@butlr/contracts/editor";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@butlr/shared/keybindings";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
 

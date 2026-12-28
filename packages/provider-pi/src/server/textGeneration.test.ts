@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@butlr/contracts";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { createModelSelection } from "@butlr/shared/model";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

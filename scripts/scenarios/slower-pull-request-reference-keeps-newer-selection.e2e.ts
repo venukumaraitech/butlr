@@ -1,14 +1,17 @@
 /// <reference lib="dom" />
-import {
-  type PullRequestDetail,
-  type PullRequestActivity,
-  type PullRequestPreview,
-  ProjectSnapshot,
-  SourceControlProviderKind,
-} from "@butlr/contracts";
+import { ProjectSnapshot } from "@butlr/contracts/project";
+import type {
+  PullRequestDetail,
+  PullRequestActivity,
+  PullRequestPreview,
+} from "@butlr/contracts/pullRequest";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
-import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import { BUTLR_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";

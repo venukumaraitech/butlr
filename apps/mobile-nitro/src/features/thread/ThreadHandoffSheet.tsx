@@ -5,9 +5,9 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@butlr/contracts";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

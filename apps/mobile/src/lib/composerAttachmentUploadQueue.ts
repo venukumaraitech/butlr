@@ -1,4 +1,5 @@
-import { EnvironmentId, type ServerConfig } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { clampFileAttachmentUploadBytes } from "@butlr/client-runtime/state/attachments";
 import type { AttachmentUploadStatus } from "@butlr/client-runtime/state/attachment-uploads";
 import { mSource, msg } from "gt-react-native";

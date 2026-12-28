@@ -1,10 +1,7 @@
 import { withHttpsScheme } from "@butlr/client-runtime/pull-request-references";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
-import {
-  SOURCE_CONTROL_MEDIA_ASSET,
-  type AssetResource,
-  type EnvironmentId,
-} from "@butlr/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@butlr/contracts/assets";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 import type { AssetUrlState } from "../../state/assets.ts";
 

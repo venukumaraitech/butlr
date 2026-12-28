@@ -1,10 +1,7 @@
-import {
-  ProviderOptionDescriptor,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderModel,
-  type ServerSettings,
-} from "@butlr/contracts";
+import { ProviderOptionDescriptor } from "@butlr/contracts/model";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@butlr/contracts/server";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { createModelCapabilities } from "@butlr/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

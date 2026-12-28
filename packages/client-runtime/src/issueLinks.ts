@@ -1,10 +1,10 @@
+import type { RepositoryIdentity } from "@butlr/contracts/environment";
 import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueRef,
   type IssueTrackerConnectionList,
-  type RepositoryIdentity,
-} from "@butlr/contracts";
+} from "@butlr/contracts/issue";
 import {
   LINEAR_HOST,
   LINEAR_KIND,

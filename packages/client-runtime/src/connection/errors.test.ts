@@ -1,4 +1,4 @@
-import { EnvironmentAuthInvalidError } from "@butlr/contracts";
+import { EnvironmentAuthInvalidError } from "@butlr/contracts/environmentHttp";
 import { RelayEnvironmentConnectNotAuthorizedError } from "@butlr/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 

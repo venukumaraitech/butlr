@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import { EnvironmentId, ThreadId, type ComposerContextId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ComposerContextId } from "@butlr/contracts/composerContext";
 import { formatComposerContextReference } from "@butlr/shared/composerContextReferences";
 import { parseNewThreadLink } from "@butlr/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";

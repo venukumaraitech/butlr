@@ -1,4 +1,4 @@
-import type { ProviderApprovalDecision } from "@butlr/contracts";
+import type { ProviderApprovalDecision } from "@butlr/contracts/providerPolicy";
 import * as Schema from "effect/Schema";
 
 const NonEmptyString = Schema.String.check(Schema.isMinLength(1));

@@ -4,8 +4,8 @@ import { sourceControlClients } from "@butlr/client-runtime/source-control-clien
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import type { PullRequestComment } from "@butlr/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { PullRequestComment } from "@butlr/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
 import { useRef, useState } from "react";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";

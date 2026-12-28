@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import {
   defineSourceControl,
   isChangeRequestInProjectRepository,

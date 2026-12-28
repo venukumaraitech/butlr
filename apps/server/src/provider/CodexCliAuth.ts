@@ -1,8 +1,5 @@
-import {
-  ProviderSetupError,
-  type ProviderAuthMethod,
-  type ProviderInstanceId,
-} from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@butlr/contracts/providerSetup";
 import * as ProviderAuthFlow from "@butlr/provider-core/server/providerAuthFlow";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

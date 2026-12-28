@@ -1,9 +1,9 @@
+import { SecretProviderId } from "@butlr/contracts/secretReference";
 import {
-  SecretProviderId,
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settings";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,

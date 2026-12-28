@@ -1,5 +1,7 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import { AuthOrchestrationOperateScope, type EditorId, type EnvironmentId } from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { EditorId } from "@butlr/contracts/editor";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 

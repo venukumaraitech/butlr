@@ -3,14 +3,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./registry": {
-      "types": "./src/registry.ts",
-      "import": "./src/registry.ts"
-    }
+    "./registry": "./src/registry.ts"
   },
   "dependencies": {
     "@butlr/source-control-azure-devops": "workspace:*",
     "@butlr/source-control-bitbucket": "workspace:*",
+    "@butlr/source-control-bitbucket-data-center": "workspace:*",
     "@butlr/source-control-core": "workspace:*",
     "@butlr/source-control-cursor-origin": "workspace:*",
     "@butlr/source-control-forgejo": "workspace:*",

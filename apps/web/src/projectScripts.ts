@@ -1,11 +1,11 @@
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
 import {
   MAX_SCRIPT_ID_LENGTH,
   SCRIPT_RUN_COMMAND_PATTERN,
   type KeybindingCommand,
-  type ProjectId,
-  type ProjectScript,
-  type ServerSettings,
-} from "@butlr/contracts";
+} from "@butlr/contracts/keybindings";
+import type { ProjectScript } from "@butlr/contracts/project";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { resolveProjectScripts } from "@butlr/shared/projectScripts";
 import * as Schema from "effect/Schema";
 const isScriptRunCommand = Schema.is(SCRIPT_RUN_COMMAND_PATTERN);

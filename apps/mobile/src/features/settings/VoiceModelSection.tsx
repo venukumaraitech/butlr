@@ -9,14 +9,11 @@ import {
   selectEnvironmentSpeechModel,
   unloadEnvironmentSpeechModel,
 } from "@butlr/client-runtime/voice-input";
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type EnvironmentSpeechModel,
-  type SpeechBenchmarkTier,
-} from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@butlr/contracts/speech";
 import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@butlr/shared/speech";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type ReactNode, useEffect, useState } from "react";
 import { Platform, Text as NativeText, View } from "react-native";
 import { useFormattingLocale } from "../../i18n/formattingLocale";

@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ProviderReplayTranscript } from "@butlr/contracts";
+import type { ProviderReplayTranscript } from "@butlr/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 
 import { buildRuntimeInstructions } from "@butlr/provider-core/server/runtimeInstructions";
 

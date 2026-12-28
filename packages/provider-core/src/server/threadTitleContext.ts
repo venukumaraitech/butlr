@@ -1,9 +1,9 @@
+import type { ChatAttachment } from "@butlr/contracts/chatAttachment";
 import {
-  type ChatAttachment,
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
 import { assistantCitationsToPlainText } from "@butlr/shared/assistantCitations";
 import { isAttachmentOnlyBootstrapPrompt } from "@butlr/shared/composerContextReferences";
 import { voiceMessageDuration } from "@butlr/shared/speech";

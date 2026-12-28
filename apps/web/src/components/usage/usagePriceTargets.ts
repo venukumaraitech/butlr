@@ -1,4 +1,5 @@
-import type { EnvironmentId, ServerSettingsPatch, UsageModelPriceOverride } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerSettingsPatch, UsageModelPriceOverride } from "@butlr/contracts/settings";
 import { getMessages, msg } from "gt-react";
 
 export interface UsagePriceTarget {

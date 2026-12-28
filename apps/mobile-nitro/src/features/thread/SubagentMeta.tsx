@@ -9,18 +9,17 @@ import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
 import { resolveSubagentMetadata } from "@butlr/client-runtime/state/subagent-display";
 import { isActiveSubagentStatus } from "@butlr/client-runtime/state/subagentRuntime";
 import { formatSubagentEffort } from "@butlr/client-runtime/state/thread-execution";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@butlr/contracts/orchestrationProject";
 import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-  ProjectId,
-  ProviderInstanceId,
-  ServerConfig,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { deriveSubagentElapsedMs } from "@butlr/shared/orchestrationTiming";
 import { formatDuration, formatLiveDuration } from "@butlr/shared/orchestrationTimingCopy";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ComponentProps, useMemo } from "react";
 import { Text, View } from "nitro-ui-renderer";
@@ -117,9 +116,12 @@ export function MetaSeparator() {
 type ElapsedTiming = Parameters<typeof deriveSubagentElapsedMs>[0];
 
 /** Elapsed time after a separator. Only active rows subscribe to the live clock. */
-export function MetaElapsed(props: { readonly timing: ElapsedTiming }) {
+export function MetaElapsed(props: {
+  readonly environmentId: EnvironmentId;
+  readonly timing: ElapsedTiming;
+}) {
   if (isActiveSubagentStatus(props.timing.status)) {
-    return <LiveMetaElapsed timing={props.timing} />;
+    return <LiveMetaElapsed environmentId={props.environmentId} timing={props.timing} />;
   }
   return <SettledMetaElapsed timing={props.timing} />;
 }
@@ -135,10 +137,16 @@ function SettledMetaElapsed(props: { readonly timing: ElapsedTiming }) {
   );
 }
 
-function LiveMetaElapsed(props: { readonly timing: ElapsedTiming }) {
+function LiveMetaElapsed(props: {
+  readonly environmentId: EnvironmentId;
+  readonly timing: ElapsedTiming;
+}) {
   const m = useMessages();
   const locale = useFormattingLocale();
-  const nowMs = useElapsedClock(props.timing.startedAt ? Date.parse(props.timing.startedAt) : null);
+  const nowMs = useElapsedClock(
+    props.environmentId,
+    props.timing.startedAt ? Date.parse(props.timing.startedAt) : null,
+  );
   const elapsedMs = deriveSubagentElapsedMs(props.timing, nowMs);
   return elapsedMs === null ? null : (
     <>

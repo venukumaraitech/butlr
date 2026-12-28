@@ -1,4 +1,4 @@
-import type { EnvironmentContextRecord } from "@butlr/contracts";
+import type { EnvironmentContextRecord } from "@butlr/contracts/composerContext";
 
 import { useGT } from "gt-react";
 

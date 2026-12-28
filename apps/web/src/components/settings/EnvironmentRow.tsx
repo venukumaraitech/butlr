@@ -4,7 +4,8 @@ import {
   connectionRouteLabelText,
   connectionRoutes,
 } from "@butlr/client-runtime/connection";
-import type { DesktopSshEnvironmentTarget, EnvironmentMachineKind } from "@butlr/contracts";
+import type { EnvironmentMachineKind } from "@butlr/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@butlr/contracts/ipc";
 import * as Option from "effect/Option";
 import { mSource, msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";

@@ -1,7 +1,7 @@
 import {
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
-} from "@butlr/contracts";
+} from "@butlr/contracts/guestShare";
 import { splitsSurrogatePair } from "@butlr/shared/assistantCitations";
 import { imageMimeType } from "@butlr/shared/image";
 import { markdownDestinationHostPath } from "@butlr/shared/markdownLinks";

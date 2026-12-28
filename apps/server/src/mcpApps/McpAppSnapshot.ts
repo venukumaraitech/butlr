@@ -1,4 +1,4 @@
-import type { ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   injectMcpAppCsp,
   MCP_APP_MAX_HTML_BYTES,

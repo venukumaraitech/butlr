@@ -1,15 +1,14 @@
+import { ClientActivityReportInput } from "@butlr/contracts/background";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import { WS_METHODS } from "@butlr/contracts/rpc";
 import {
-  ClientActivityReportInput,
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
   ServerConfig,
   ServerConfigStreamEvent,
-  WS_METHODS,
   compactProviderModelCapabilities,
-  encodeSparseServerSettings,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@butlr/contracts";
+} from "@butlr/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@butlr/contracts/settings";
 import { splitSocketFrame } from "@butlr/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";

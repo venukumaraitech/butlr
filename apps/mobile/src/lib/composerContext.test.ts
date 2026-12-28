@@ -1,11 +1,9 @@
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   ComposerContextId,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
   type OrchestrationMessageContext,
-  type ServerProviderSkill,
-} from "@butlr/contracts";
+} from "@butlr/contracts/composerContext";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import { collectComposerInlineTokens } from "@butlr/shared/composerInlineTokens";
 import { markdownMathRanges } from "@butlr/shared/markdownMath";
 import { serializeAssistantCitation } from "@butlr/shared/assistantCitations";

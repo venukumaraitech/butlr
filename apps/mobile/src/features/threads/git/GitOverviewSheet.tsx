@@ -7,7 +7,7 @@ import {
   requiresDefaultBranchConfirmation,
 } from "@butlr/client-runtime/state/vcs";
 import type { ThreadRepositorySection } from "@butlr/client-runtime/state/thread-repositories";
-import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { resolveCheckoutBranch } from "@butlr/client-runtime/checkout-branch";
 import { changeRequestTermKind } from "../../../lib/changeRequestTerm";

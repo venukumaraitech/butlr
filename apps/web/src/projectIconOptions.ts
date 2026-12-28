@@ -1,5 +1,5 @@
 import { searchIconNames } from "@butlr/client-runtime/icon-search";
-import { ProjectMonogramText } from "@butlr/contracts";
+import { ProjectMonogramText } from "@butlr/contracts/project";
 import { countProjectMonogramGraphemes } from "@butlr/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";

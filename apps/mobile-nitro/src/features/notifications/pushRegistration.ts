@@ -1,14 +1,14 @@
 import { ManagedRelay } from "@butlr/client-runtime/relay";
 import { createRuntimeCommand, runAtomCommand } from "@butlr/client-runtime/state/runtime";
 import { resolveThreadAlertKinds } from "@butlr/client-runtime/state/thread-alert-kinds";
-import type { EnvironmentId } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
   RelayAgentActivitySnapshotResponse,
   RelayDeviceRegistrationRequest,
   RelayLiveActivityRegistrationRequest,
 } from "@butlr/contracts/relay";
 import * as Effect from "effect/Effect";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 

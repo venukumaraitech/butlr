@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@butlr/contracts";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import { SKILL_MENTION_PATTERN } from "./composerInlineTokens.ts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;

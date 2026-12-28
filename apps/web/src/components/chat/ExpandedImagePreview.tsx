@@ -1,13 +1,10 @@
-import type { SnapShotSource } from "@butlr/contracts";
+import type { AssetCreateUrlResult, AssetResource } from "@butlr/contracts/assets";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { SnapShotSource } from "@butlr/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import type {
-  AssetCreateUrlResult,
-  AssetResource,
-  EnvironmentId,
-  ScopedThreadRef,
-} from "@butlr/contracts";
 import { imageMimeType } from "@butlr/shared/image";
 import { videoMimeType } from "@butlr/shared/video";
 import { getMessages, msg } from "gt-react";

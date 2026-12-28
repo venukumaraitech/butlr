@@ -14,8 +14,8 @@ import { REASONING_EFFORT_OPTION_IDS } from "@butlr/client-runtime/state/thread-
 import {
   orchestrationV2SubagentDisplayStatus,
   type OrchestrationV2Subagent,
-  type ServerProvider,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { resolveSelectableModel } from "@butlr/shared/model";
 import { mSource, msg } from "gt-react-native";
 

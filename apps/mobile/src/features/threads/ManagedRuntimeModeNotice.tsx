@@ -1,9 +1,6 @@
 import { managedRuntimeModeDenial } from "@butlr/client-runtime/contract-labels";
-import {
-  clampManagedRuntimeMode,
-  type ManagedPolicySummary,
-  type RuntimeMode,
-} from "@butlr/contracts";
+import { clampManagedRuntimeMode, type ManagedPolicySummary } from "@butlr/contracts/managedPolicy";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 

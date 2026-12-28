@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { themeColorContrastRatio } from "@butlr/shared/mobileTheme";
 import { describe, expect, it } from "vite-plus/test";
 import {

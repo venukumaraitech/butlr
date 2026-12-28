@@ -1,13 +1,9 @@
-import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  isProviderDriverKind,
-  ProviderDriverKind,
-} from "@butlr/contracts";
+import { isProviderDriverKind, ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@butlr/contracts/settings";
 import { acpRegistryClient } from "@butlr/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@butlr/provider-core/client";
 import { modelShortName } from "@butlr/provider-core/modelShortName";
+import { copilotClient } from "@butlr/provider-copilot/client";
 import { cursorClient } from "@butlr/provider-cursor/client";
 import { fxClient } from "@butlr/provider-fx/client";
 import { kiroClient } from "@butlr/provider-kiro/client";
@@ -65,6 +61,7 @@ export const providerClients = makeProviderClientRegistry([
   cursorClient,
   fxClient,
   openCodeClient,
+  copilotClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",

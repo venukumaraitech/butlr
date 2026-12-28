@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { type EnvironmentConnectionPhase } from "@butlr/client-runtime/connection";
 
 export interface SavedRemoteConnection {

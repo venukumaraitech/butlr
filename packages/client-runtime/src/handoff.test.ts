@@ -1,9 +1,7 @@
-import {
-  ProviderInstanceId,
-  RunId,
-  type OrchestrationV2ThreadProjection,
-  type ServerProvider,
-} from "@butlr/contracts";
+import { RunId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@butlr/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveModelSwitchChange,

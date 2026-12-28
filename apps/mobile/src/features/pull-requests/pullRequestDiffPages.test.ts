@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { PullRequestDiffResult } from "@butlr/contracts";
+import type { PullRequestDiffResult } from "@butlr/contracts/pullRequest";
 import type { ReviewParsedDiff } from "../review/reviewModel";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import {

@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { messageMatcher } from "@butlr/shared/paletteSearch";
 import { countThreadSearchOccurrences } from "@butlr/shared/threadSearch";
 import { describe, expect, it, vi } from "vite-plus/test";

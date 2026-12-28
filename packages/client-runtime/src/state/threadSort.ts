@@ -1,4 +1,4 @@
-import type { ProjectId } from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
 import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@butlr/contracts/settings";
 import {
   generateSpreadPinOrderKeys,

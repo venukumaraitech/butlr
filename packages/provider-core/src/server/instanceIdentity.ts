@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@butlr/contracts";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 
 import type { ProviderInstance } from "@butlr/provider-core/server/driver";
 import type { ServerProviderDraft } from "@butlr/provider-core/server/snapshotProbe";

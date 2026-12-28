@@ -1,4 +1,5 @@
-import { AuthOrchestrationOperateScope, type EnvironmentId, type ThreadId } from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

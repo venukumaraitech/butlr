@@ -1,10 +1,6 @@
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type McpStartupFailure,
-  type ProviderThreadId,
-  type ThreadId,
-} from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { McpStartupFailure } from "@butlr/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { writeAgentMcpServerOff } from "@butlr/client-runtime/state/server";
 import { isAgentMcpServerOff, isT3McpServer } from "@butlr/shared/agentTools";

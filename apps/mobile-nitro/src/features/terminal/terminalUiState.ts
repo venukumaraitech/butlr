@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 
 export interface TerminalGridSize {
   readonly cols: number;

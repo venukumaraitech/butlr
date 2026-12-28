@@ -1,8 +1,8 @@
 import { buildProjectGroups } from "@butlr/client-runtime/state/project-grouping";
 import { createProjectEnvironmentAtoms } from "@butlr/client-runtime/state/projects";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { m as mNow } from "../i18n/messages.ts";

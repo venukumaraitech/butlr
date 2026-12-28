@@ -3,7 +3,8 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
 } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestFilesViewedResult, PullRequestRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestFilesViewedResult, PullRequestRef } from "@butlr/contracts/pullRequest";
 
 import { getMessages, msg } from "gt-react";
 

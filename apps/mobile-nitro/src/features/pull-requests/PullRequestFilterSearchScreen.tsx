@@ -4,9 +4,11 @@ import {
   pullRequestLabelColors,
   toggledPullRequestLabels,
 } from "@butlr/client-runtime/pull-request-list";
-import { EnvironmentId, ProjectId, type PullRequestFilterOptionsInput } from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestFilterOptionsInput } from "@butlr/contracts/pullRequest";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { Platform } from "nitro-ui-core";

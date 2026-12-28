@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
   BrowserNavigationTarget,
-  EnvironmentId,
   PreviewUrlResolution,
-} from "@butlr/contracts";
+} from "@butlr/contracts/previewAutomation";
 import { isLoopbackHost, normalizePreviewUrl } from "@butlr/shared/preview";
 import {
   isLocalLoopbackHost,

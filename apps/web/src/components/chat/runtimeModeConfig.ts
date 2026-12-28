@@ -2,7 +2,9 @@ import {
   managedRuntimeModeDenial,
   providerRuntimeModeLimitMessage,
 } from "@butlr/client-runtime/contract-labels";
-import type { ManagedPolicySummary, ProviderRuntimeModeLimit, RuntimeMode } from "@butlr/contracts";
+import type { ManagedPolicySummary } from "@butlr/contracts/managedPolicy";
+import type { RuntimeMode } from "@butlr/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@butlr/contracts/server";
 import { mSource, msg, type Msg } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import {

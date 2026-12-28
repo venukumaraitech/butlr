@@ -1,4 +1,4 @@
-import type { ThreadId, TurnItemId } from "@butlr/contracts";
+import type { ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@butlr/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";

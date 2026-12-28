@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@butlr/contracts";
+import type { AuthConnectDevice } from "@butlr/contracts/auth";
 
 /**
  * Butlr Connect device keys first seen on a host after `seenThrough`, a host-clock watermark each

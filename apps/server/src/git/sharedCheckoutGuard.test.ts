@@ -1,15 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  EventId,
-  MessageId,
-  ProjectId,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-  VcsUnsupportedOperationError,
-  type ProjectTrackedFolder,
-} from "@butlr/contracts";
+import { EventId, MessageId, ProjectId, RunId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ProjectTrackedFolder } from "@butlr/contracts/project";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { VcsUnsupportedOperationError } from "@butlr/contracts/vcs";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -11,7 +11,7 @@ import {
   type IssueCapabilities,
   type IssueEvent,
   type IssueViewerPermissions,
-} from "@butlr/contracts";
+} from "@butlr/contracts/issue";
 import {
   IssueTrackerError,
   type IssueInvolvementFilter,

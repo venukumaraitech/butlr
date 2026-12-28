@@ -2,7 +2,8 @@ import { parsePullRequestAnchor } from "@butlr/shared/pullRequestAnchor";
 import { resolveChangeRequestLinkTarget } from "@butlr/client-runtime/change-request-links";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@butlr/contracts";
+import { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { IssueRef } from "@butlr/contracts/issue";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

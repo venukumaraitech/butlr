@@ -1,5 +1,6 @@
 import { formatDiffCount } from "@butlr/client-runtime/diff-count";
-import type { EnvironmentId, PullRequestRef } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { PullRequestRef } from "@butlr/contracts/pullRequest";
 import { T } from "gt-react";
 import { useState } from "react";
 

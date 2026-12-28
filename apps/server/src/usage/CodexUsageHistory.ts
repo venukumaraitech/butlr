@@ -1,4 +1,4 @@
-import { ModelSelection } from "@butlr/contracts";
+import { ModelSelection } from "@butlr/contracts/modelSelection";
 import type { UsageSpeed } from "@butlr/provider-core/server/usage";
 import * as NodeSqliteClient from "@butlr/shared/nodeSqliteClient";
 import * as Context from "effect/Context";

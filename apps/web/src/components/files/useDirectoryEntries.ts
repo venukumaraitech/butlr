@@ -1,5 +1,6 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import type { EnvironmentId, ProjectEntry } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ProjectEntry } from "@butlr/contracts/project";
 import { useAtomMount, useAtomSubscribe } from "@effect/atom-react";
 import { executeAtomQuery } from "@butlr/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";

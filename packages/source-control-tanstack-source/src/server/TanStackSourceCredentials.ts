@@ -1,8 +1,8 @@
+import type { ServerSettings } from "@butlr/contracts/settings";
 import {
   requireSettingsSecretLiteral,
-  type ServerSettings,
   type SettingsSecretUnresolvedError,
-} from "@butlr/contracts";
+} from "@butlr/contracts/settingsSecretValue";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { normalizeHost } from "@butlr/source-control-core/server/pullRequestUtils";
 import * as SourceControlHost from "@butlr/source-control-core/server/SourceControlHost";

@@ -1,4 +1,4 @@
-import type { FilesystemEntryMetadata } from "@butlr/contracts";
+import type { FilesystemEntryMetadata } from "@butlr/contracts/filesystem";
 import { filePreviewDelimiter } from "@butlr/shared/delimitedPreview";
 import { joinPath, resolveMarkdownLinkPath, resolvePathLinkTarget } from "@butlr/shared/fileLinks";
 import {

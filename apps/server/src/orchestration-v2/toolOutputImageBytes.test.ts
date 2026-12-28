@@ -1,4 +1,5 @@
-import { NodeId, ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@butlr/contracts";
+import { NodeId, ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@butlr/contracts/orchestrationV2";
 import { toolOutputImages } from "@butlr/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";

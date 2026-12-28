@@ -1,5 +1,6 @@
 import type { ThreadActivitySnapshot } from "@butlr/client-runtime/state/thread-activity-announcement";
-import type { RunId, OrchestrationV2RunStatus } from "@butlr/contracts";
+import type { RunId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@butlr/contracts/orchestrationV2";
 
 export interface ThreadActivityInput {
   readonly approvalRequestId: string | null;

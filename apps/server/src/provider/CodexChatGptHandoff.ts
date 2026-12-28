@@ -1,5 +1,8 @@
-import type { ChatGptHandoffInput, ChatGptHandoffState } from "@butlr/contracts";
-import { ProviderSetupError } from "@butlr/contracts";
+import {
+  type ChatGptHandoffInput,
+  type ChatGptHandoffState,
+  ProviderSetupError,
+} from "@butlr/contracts/providerSetup";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

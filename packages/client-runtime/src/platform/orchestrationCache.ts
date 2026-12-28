@@ -1,10 +1,9 @@
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
-  EnvironmentId,
   OrchestrationV2ShellSnapshotJson,
   OrchestrationV2ThreadDetailSnapshot,
   OrchestrationV2ThreadProjectionJson,
-  ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

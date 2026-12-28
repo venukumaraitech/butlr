@@ -1,10 +1,10 @@
 import { BearerConnectionTarget } from "@butlr/client-runtime/connection";
 import { VoiceInputController } from "@butlr/client-runtime/voice-input";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
-  EnvironmentId,
   type EnvironmentSpeechStatus,
-} from "@butlr/contracts";
+} from "@butlr/contracts/speech";
 import { decodeSpeechPcmRequest } from "@butlr/shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 

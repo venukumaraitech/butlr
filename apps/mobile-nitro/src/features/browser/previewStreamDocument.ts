@@ -1,5 +1,5 @@
 import type { DeviceHubAccess } from "@butlr/client-runtime/device/hub-access";
-import type { PreviewStreamHostSetup } from "@butlr/contracts";
+import type { PreviewStreamHostSetup } from "@butlr/contracts/preview";
 import type {
   PreviewStreamControl,
   PreviewStreamDownload,

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting, PreviewViewportSize } from "@butlr/contracts";
+import type { PreviewViewportSetting, PreviewViewportSize } from "@butlr/contracts/preview";
 import {
   useEffect,
   useLayoutEffect,

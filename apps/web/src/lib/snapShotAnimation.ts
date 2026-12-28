@@ -1,5 +1,6 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
-import type { ScopedThreadRef, SnapShotSource } from "@butlr/contracts";
+import type { SnapShotSource } from "@butlr/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

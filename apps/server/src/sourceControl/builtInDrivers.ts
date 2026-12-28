@@ -1,4 +1,4 @@
-import type { SourceControlProviderKind } from "@butlr/contracts";
+import type { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
@@ -53,6 +53,8 @@ const DRIVERS: Readonly<Record<string, DriverImport>> = {
   "tanstack-source": () => import("@butlr/source-control-tanstack-source/server/driver"),
   forgejo: () => import("@butlr/source-control-forgejo/server/driver"),
   bitbucket: () => import("@butlr/source-control-bitbucket/server/driver"),
+  "bitbucket-data-center": () =>
+    import("@butlr/source-control-bitbucket-data-center/server/driver"),
   "azure-devops": () => import("@butlr/source-control-azure-devops/server/driver"),
 };
 

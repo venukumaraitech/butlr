@@ -1,5 +1,5 @@
 import { deriveProjectGroupLabel } from "@butlr/client-runtime/state/project-grouping";
-import type { ProjectIconOverride } from "@butlr/contracts";
+import type { ProjectIconOverride } from "@butlr/contracts/project";
 
 import type {
   SidebarProjectGroupMember,

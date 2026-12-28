@@ -1,5 +1,5 @@
 import { scopeProjectRef, scopeThreadRef } from "@butlr/client-runtime/environment";
-import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { Profiler, type DragEvent as ReactDragEvent } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

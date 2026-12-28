@@ -2,15 +2,13 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesDenial,
 } from "@butlr/client-runtime/contract-labels";
-import type { ServerUpdateState } from "@butlr/client-runtime/state/server";
-import {
-  type DesktopUpdateChannel,
-  type EnvironmentId,
-  PROVIDER_DISPLAY_NAMES,
-  type ProviderDriverKind,
-  type ServerConfig,
-  type ServerSelfUpdateCapability,
-} from "@butlr/contracts";
+import { refusedUpdateReason, type ServerUpdateState } from "@butlr/client-runtime/state/server";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@butlr/contracts/environment";
+import type { DesktopUpdateChannel } from "@butlr/contracts/ipc";
+import { PROVIDER_DISPLAY_NAMES } from "@butlr/contracts/model";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@butlr/shared/cliRelease";
 import { compareSemverVersions } from "@butlr/shared/semver";
 import { formatConjunctionList } from "@butlr/client-runtime/list-format";
@@ -25,7 +23,7 @@ import {
 import {
   countUpdatedProviders,
   type ProviderUpdateRunOutcome,
-} from "../ProviderUpdateLaunchNotification.logic";
+} from "@butlr/client-runtime/provider-update-all";
 import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
 
 export interface UpdateEverythingMachine {
@@ -35,6 +33,7 @@ export interface UpdateEverythingMachine {
     readonly environment: ServerConfig["environment"];
     readonly settings: Pick<ServerConfig["settings"], "continueThreadsAfterServerUpdate">;
     readonly managedPolicy?: ServerConfig["managedPolicy"];
+    readonly refusedUpdates?: NonNullable<ServerConfig["refusedUpdates"]>;
   } | null;
   readonly connected: boolean;
   /** Why the connection is down, when it says, in the active language. */
@@ -108,9 +107,12 @@ export function collectServerUpdateTargets(
 ): {
   readonly targets: ServerUpdateTarget[];
   readonly skipped: SkippedMachine[];
+  /** A server refused this release itself, so nothing else tells the user it is behind. */
+  readonly hasRefusal: boolean;
 } {
   const targets: ServerUpdateTarget[] = [];
   const skipped: SkippedMachine[] = [];
+  let hasRefusal = false;
   for (const machine of machines) {
     const config = machine.serverConfig;
     if (machine.hostedByThisApp) continue;
@@ -156,6 +158,12 @@ export function collectServerUpdateTargets(
       skip(resolve(msg`on the ${{ channel: serverChannel }} channel`));
       continue;
     }
+    const refusal = refusedUpdateReason(config, targetVersion);
+    if (refusal !== null) {
+      skip(refusal);
+      hasRefusal = true;
+      continue;
+    }
     const target: ServerUpdateTarget = {
       environmentId: machine.environmentId,
       serverLabel: machine.label,
@@ -166,7 +174,7 @@ export function collectServerUpdateTargets(
     };
     targets.push(target);
   }
-  return { targets, skipped };
+  return { targets, skipped, hasRefusal };
 }
 
 function unavailableReason(
@@ -413,6 +421,11 @@ export function collectChannelSwitchTargets(
           msg`run \`${{ command: `butlr update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade` }}\` there`,
         ),
       );
+      continue;
+    }
+    const refusal = refusedUpdateReason(config, release.version);
+    if (refusal !== null) {
+      skip(refusal);
       continue;
     }
     targets.push(target(move.selfUpdate, release.version));

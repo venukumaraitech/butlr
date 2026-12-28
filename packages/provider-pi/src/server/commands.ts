@@ -1,4 +1,4 @@
-import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@butlr/contracts";
+import type { ServerProviderSkill, ServerProviderSlashCommand } from "@butlr/contracts/server";
 import * as Predicate from "effect/Predicate";
 
 // Pi RPC get_commands omits TUI builtins. Advertise /compact so Butlr can map it to RPC compact.

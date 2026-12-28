@@ -4,15 +4,17 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@butlr/client-runtime/state/runtime";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestDiffFileContentsInput,
   PullRequestDiffFileContentsResult,
   PullRequestRef,
+} from "@butlr/contracts/pullRequest";
+import type {
   ReviewDiffFileContentsInput,
   ReviewDiffFileContentsResult,
   ReviewDiffPreviewSourceKind,
-} from "@butlr/contracts";
+} from "@butlr/contracts/review";
 
 import { GIT_IGNORED_WHITESPACE, resolveFileDiffPath } from "./diffRendering";
 

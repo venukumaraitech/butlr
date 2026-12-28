@@ -18,18 +18,19 @@ import {
   squashAtomCommandFailure,
 } from "@butlr/client-runtime/state/runtime";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
+import type { EnvironmentId, ProjectId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
-  ProjectId,
   PullRequestListEntry,
   PullRequestListInput,
   PullRequestRef,
   PullRequestSummary,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { msg } from "gt-i18n";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
@@ -231,7 +232,9 @@ export function findCachedPullRequestSummary(
   if (snapshot !== null) {
     for (const thread of snapshot.threads) {
       if (thread.projectId !== target.projectId || thread.pullRequests === undefined) continue;
-      const link = thread.pullRequests.find(matches);
+      const link = thread.pullRequests.find(
+        (candidate) => candidate.source !== "stack-dismissed" && matches(candidate),
+      );
       if (link?.snapshot != null) {
         const snap = link.snapshot;
         return {

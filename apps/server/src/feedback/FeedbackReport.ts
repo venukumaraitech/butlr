@@ -1,4 +1,4 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@butlr/contracts";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@butlr/contracts/agentFeedback";
 import { resolveT3McpToolId } from "@butlr/shared/t3McpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -175,6 +175,8 @@ const BUTLR_CLI_COMMANDS: ReadonlyArray<string> = [
   "butlr thread send",
   "butlr thread show",
   "butlr thread configure",
+  "butlr thread settle",
+  "butlr thread unsettle",
   "butlr usage",
   "butlr usage limits",
   "butlr usage tokens",
@@ -218,6 +220,7 @@ const BUTLR_CLI_COMMANDS: ReadonlyArray<string> = [
   "butlr policy check",
   "butlr policy templates",
   "butlr policy settings",
+  "butlr policy sign",
   "butlr triage",
   "butlr connect",
   "butlr connect link",

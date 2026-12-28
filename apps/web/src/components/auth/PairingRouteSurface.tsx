@@ -1,5 +1,5 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@butlr/contracts";
+import type { AuthSessionState } from "@butlr/contracts/auth";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";

@@ -1,4 +1,4 @@
-import type { OrchestrationV2WorkflowAgent } from "@butlr/contracts";
+import type { OrchestrationV2WorkflowAgent } from "@butlr/contracts/orchestrationV2";
 
 import { field, text } from "./unknownField.ts";
 

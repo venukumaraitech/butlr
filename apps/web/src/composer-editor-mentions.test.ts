@@ -1,5 +1,6 @@
 import { pastedSecretReference } from "@butlr/client-runtime/secret-request";
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@butlr/contracts";
+import type { AssistantCitation } from "@butlr/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@butlr/shared/assistantCitations";
 import { composerMathRanges } from "@butlr/shared/composerInlineTokens";
 import { describe, expect, it } from "vite-plus/test";

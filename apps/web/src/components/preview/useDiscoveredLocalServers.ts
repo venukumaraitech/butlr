@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@butlr/contracts/preview";
 import { isLoopbackHost } from "@butlr/shared/preview";
 
-import type { EnvironmentId } from "@butlr/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

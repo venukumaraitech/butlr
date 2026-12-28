@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@butlr/contracts";
+import type { ServerProcessSignal } from "@butlr/contracts/server";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../ui/button";

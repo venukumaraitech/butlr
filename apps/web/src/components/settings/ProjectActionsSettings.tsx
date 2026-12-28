@@ -2,8 +2,9 @@ import { thrownErrorMessage } from "@butlr/client-runtime/errors";
 
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { scopedSettingsTargetMember } from "./scopedSettings";
-import { AuthSettingsWriteScope } from "@butlr/contracts";
-import { EnvironmentId, type T3ProjectFileScript } from "@butlr/contracts";
+import { AuthSettingsWriteScope } from "@butlr/contracts/auth";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { T3ProjectFileScript } from "@butlr/contracts/t3ProjectFile";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

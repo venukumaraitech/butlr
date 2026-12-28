@@ -1,5 +1,5 @@
 import { Button } from "../../components/ui/Button";
-import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@butlr/contracts";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@butlr/contracts/projectClone";
 import { projectCloneProgressSummary } from "@butlr/client-runtime/contract-labels";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import { View } from "react-native";

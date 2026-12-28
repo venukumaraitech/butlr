@@ -7,15 +7,12 @@ import {
   type KnownTerminalSession,
   type TerminalSessionState,
 } from "@butlr/client-runtime/state/terminal";
-import {
-  AuthTerminalOperateScope,
-  AuthTerminalReadScope,
-  type EnvironmentId,
-  type TerminalAttachInput,
-  ThreadId,
-} from "@butlr/contracts";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@butlr/contracts/auth";
+import { type EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import type { TerminalAttachInput } from "@butlr/contracts/terminal";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useMemo } from "react";
 

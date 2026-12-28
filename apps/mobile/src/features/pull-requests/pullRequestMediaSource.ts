@@ -1,5 +1,6 @@
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@butlr/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@butlr/contracts/assets";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import type { AssetUrlState } from "../../state/asset-url-state";
 

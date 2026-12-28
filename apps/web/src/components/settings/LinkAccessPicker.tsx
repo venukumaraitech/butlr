@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@butlr/contracts";
+import { AuthMcpClientAccess } from "@butlr/contracts/auth";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@butlr/contracts";
+import type { OrchestrationV2TurnItem } from "@butlr/contracts/orchestrationV2";
 import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@butlr/shared/mcpApp";
 import { viewedImagePreviewPath } from "@butlr/shared/mediaPreview";
 import {

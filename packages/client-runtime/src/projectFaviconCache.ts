@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { mediaMimeType } from "@butlr/shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,

@@ -1,4 +1,4 @@
-import { MessageId, ProjectId, ThreadId } from "@butlr/contracts";
+import { MessageId, ProjectId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { isMacPlatform } from "@butlr/shared/keybindings";
 import { normalizeSearchText } from "@butlr/shared/searchRanking";
 import { type CxOptions, cx } from "class-variance-authority";

@@ -1,10 +1,8 @@
+import { ProviderSessionId, RuntimeRequestId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   ProviderApprovalDecision,
-  ProviderSessionId,
   ProviderUserInputAnswers,
-  RuntimeRequestId,
-  ThreadId,
-} from "@butlr/contracts";
+} from "@butlr/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

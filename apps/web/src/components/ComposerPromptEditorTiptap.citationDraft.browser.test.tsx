@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,

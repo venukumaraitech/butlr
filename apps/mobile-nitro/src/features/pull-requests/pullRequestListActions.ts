@@ -2,8 +2,8 @@ import { resolveChangeRequestLinkTarget } from "@butlr/client-runtime/change-req
 import { parsePullRequestReference } from "@butlr/client-runtime/pull-request-link-input";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { executeAtomQuery, runAtomCommand } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId } from "@butlr/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, select } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 

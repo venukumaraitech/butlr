@@ -1,9 +1,10 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@butlr/contracts";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@butlr/contracts/git";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   applyGitStatusStreamEvent,
+  branchNameFromTitle,
   formatGeneratedBranchName,
   isBareGitConfig,
   isTemporaryWorktreeBranch,
@@ -39,6 +40,12 @@ describe("normalizeGitRemoteUrl", () => {
     }
     expect(normalizeGitRemoteUrl("ssh://git@code.example.test/owner/repo.git.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:owner/repo.git.git"),
+    );
+    const hash = normalizeGitRemoteUrl("ssh://git@code.example.test/team/spec#2026.git");
+    expect(hash).toBe("code.example.test/team/spec%232026");
+    expect(normalizeGitRemoteUrl("git@code.example.test:/team/spec#2026.git")).toBe(hash);
+    expect(normalizeGitRemoteUrl("git@code.example.test:/team/spec%232026.git")).toBe(
+      "code.example.test/team/spec%25232026",
     );
   });
 
@@ -97,6 +104,12 @@ describe("normalizeGitRemoteUrl", () => {
     expect(normalizeGitRemoteUrl("https://git.example.com/repo.git")).toBe(
       "https://git.example.com/repo",
     );
+    expect(normalizeGitRemoteUrl("https://git.example.com/repo.git.git")).toBe(
+      "https://git.example.com/repo.git",
+    );
+    expect(normalizeGitRemoteUrl("git+ssh://git@git.example.com/srv/app/.git")).toBe(
+      "git+ssh://git.example.com/srv/app",
+    );
     expect(normalizeGitRemoteUrl("https://git.example.com/repo@v2.git")).toBe(
       "https://git.example.com/repo@v2",
     );
@@ -144,6 +157,13 @@ describe("isBareGitConfig", () => {
     }
     expect(isBareGitConfig("[core]\nbare = 2\nbare = 0\n")).toBe(false);
     expect(isBareGitConfig("[core]\nbare = false\nbare = -2\n")).toBe(true);
+    expect(isBareGitConfig('[core]\nbare = " 1"\n')).toBe(true);
+    expect(isBareGitConfig('[core]\nbare = "1 "\n')).toBe(false);
+  });
+
+  it("keeps reading past U+2028 and U+2029 inside comments", () => {
+    expect(isBareGitConfig("[core] # note\u2028more\nbare = true\n")).toBe(true);
+    expect(isBareGitConfig("[core]\nbare # note\u2029more\n")).toBe(true);
   });
 });
 
@@ -187,6 +207,33 @@ describe("parseOriginUrlFromGitConfig", () => {
     );
   });
 
+  it("decodes the escapes Git writes into config values", () => {
+    const config = '[remote "origin"]\n\turl = "/srv/a\\tb\\nc\\bd\\\\e\\"f.git"';
+    expect(parseOriginUrlFromGitConfig(config)).toBe('/srv/a\tb\nc\bd\\e"f.git');
+  });
+
+  it("handles whitespace around quotes as Git does", () => {
+    for (const [value, expected] of [
+      ['" /srv/a b "', " /srv/a b "],
+      ['"" /srv/y', "/srv/y"],
+      ['/srv/z ""', "/srv/z "],
+      ["/srv/a\tb", "/srv/a b"],
+      ['/srv/a   "" b', "/srv/a    b"],
+      ['"\\t/srv/t" # note', "\t/srv/t"],
+      ["/srv/q   # note", "/srv/q"],
+    ]) {
+      const config = `[remote "origin"]\n\turl = ${value}`;
+      expect(parseOriginUrlFromGitConfig(config), value).toBe(expected);
+    }
+  });
+
+  it("reads no origin from a whitespace-only first URL", () => {
+    for (const value of ['" "', '"\\t"']) {
+      const config = `[remote "origin"]\n\turl = ${value}\n\turl = https://github.com/example/second.git`;
+      expect(parseOriginUrlFromGitConfig(config), value).toBeNull();
+    }
+  });
+
   it("reads a remote header that follows a UTF-8 BOM", () => {
     const config = '\uFEFF[remote "origin"]\n\turl = https://github.com/acme/repo.git';
     expect(parseOriginUrlFromGitConfig(config)).toBe("https://github.com/acme/repo.git");
@@ -211,6 +258,7 @@ describe("refSearchMatches", () => {
     expect(refSearchMatches("fix/cafe\u0301", "CAF\u00c9")).toBe(true);
     expect(refSearchMatches("fix/caf\u00e9", "cafe\u0301")).toBe(true);
     expect(refSearchMatches("fix/caf\u00e9\u0327", "caf\u00e9")).toBe(true);
+    expect(refSearchMatches("feat/caf\u00e9-bar", "cafe-bar")).toBe(true);
   });
 });
 
@@ -277,12 +325,12 @@ describe("sanitizeFeatureBranchName", () => {
   });
 
   // regression: #15615 generated branch namespaces are preserved
-  it.each([["refine toolbar", "feature/refine-toolbar"]])(
-    "keeps the fallback for unprefixed input %s",
-    (input, expected) => {
-      expect(sanitizeFeatureBranchName(input)).toBe(expected);
-    },
-  );
+  it.each([
+    ["refine toolbar", "feature/refine-toolbar"],
+    ["Don't lose the user’s draft", "feature/dont-lose-the-users-draft"],
+  ])("keeps the fallback for unprefixed input %s", (input, expected) => {
+    expect(sanitizeFeatureBranchName(input)).toBe(expected);
+  });
 });
 
 describe("resolveAutoFeatureBranchName", () => {
@@ -305,15 +353,30 @@ describe("resolveAutoFeatureBranchName", () => {
   });
 });
 
+describe("branchNameFromTitle", () => {
+  it.each([
+    [
+      "Fix the login redirect when the session has expired",
+      "fix-the-login-redirect-when-the-session",
+    ],
+    ["Größe in src/ui.ts", "grosse-in-src-ui-ts"],
+    // Letters that a name would lose, or none at all.
+    ["修复 login", null],
+    ["#1234", null],
+  ])("names %j", (title, expected) => {
+    expect(branchNameFromTitle(title)).toBe(expected);
+  });
+});
+
 describe("formatGeneratedBranchName", () => {
-  it.each([[" Team / Jules.lock/", "Team/Jules-lock/add-search"]])(
-    "normalizes invalid static prefix %s",
-    (prefix, expected) => {
-      expect(
-        formatGeneratedBranchName("Add Search", { mode: "static", prefix, instructions: "" }),
-      ).toBe(expected);
-    },
-  );
+  it.each([
+    [" Team / Jules.lock/", "Team/Jules-lock/add-search"],
+    ["Équipe/ışık", "Equipe/isik/add-search"],
+  ])("normalizes invalid static prefix %s", (prefix, expected) => {
+    expect(
+      formatGeneratedBranchName("Add Search", { mode: "static", prefix, instructions: "" }),
+    ).toBe(expected);
+  });
   it("uses the model's semantic prefix without the stored static prefix", () => {
     expect(
       formatGeneratedBranchName("feat/Add Search", {

@@ -1,4 +1,6 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@butlr/contracts";
+import type { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ProjectScript } from "@butlr/contracts/project";
+import type { ServerSettings } from "@butlr/contracts/settings";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,

@@ -1,10 +1,11 @@
 import type { EnvironmentPresentation, PreparedConnection } from "@butlr/client-runtime/connection";
 import { PrimaryConnectionTarget } from "@butlr/client-runtime/connection";
-import type { ServerConfig } from "@butlr/contracts";
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerConfig } from "@butlr/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
-import { Atom, AtomRegistry } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {
   createRemoteEnvironmentProjectionAtoms,

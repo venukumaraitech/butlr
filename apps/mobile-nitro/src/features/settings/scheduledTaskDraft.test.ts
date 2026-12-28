@@ -1,12 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import {
-  ProjectId,
-  EnvironmentId,
-  ProviderInstanceId,
-  type ScheduledTask,
-  ScheduledTaskId,
-  ThreadId,
-} from "@butlr/contracts";
+import { ProjectId, EnvironmentId, ScheduledTaskId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ScheduledTask } from "@butlr/contracts/scheduledTask";
 import { cannotInheritWebhookSettings } from "@butlr/client-runtime/scheduled-task-webhook";
 
 import {

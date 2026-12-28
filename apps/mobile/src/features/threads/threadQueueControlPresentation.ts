@@ -1,4 +1,4 @@
-import type { EnvironmentId, RunId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, RunId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { msg } from "gt-react-native";
 import { assistantCitationsToPlainText } from "@butlr/shared/assistantCitations";
 import {

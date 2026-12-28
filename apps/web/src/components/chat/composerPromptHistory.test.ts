@@ -1,4 +1,4 @@
-import { ScheduledTaskId } from "@butlr/contracts";
+import { ScheduledTaskId } from "@butlr/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

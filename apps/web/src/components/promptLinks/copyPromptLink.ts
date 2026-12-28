@@ -6,11 +6,9 @@ import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
 } from "@butlr/shared/composerContextReferences";
-import {
-  type ModelSelection,
-  repositoryGroupingKeyOf,
-  type ServerProvider,
-} from "@butlr/contracts";
+import { repositoryGroupingKeyOf } from "@butlr/contracts/environment";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { ServerProvider } from "@butlr/contracts/server";
 import { trimMessageText } from "@butlr/shared/model";
 import {
   buildNewThreadLink,

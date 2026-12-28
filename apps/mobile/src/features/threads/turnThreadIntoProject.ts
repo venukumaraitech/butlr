@@ -5,7 +5,7 @@ import {
 } from "@butlr/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@butlr/client-runtime/errors";
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@butlr/contracts";
+import { AuthOrchestrationOperateScope } from "@butlr/contracts/auth";
 import * as Haptics from "expo-haptics";
 import { getMessages, msg } from "gt-react-native";
 

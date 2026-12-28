@@ -1,4 +1,4 @@
-import type { WorkflowRunsSnapshot } from "@butlr/contracts";
+import type { WorkflowRunsSnapshot } from "@butlr/contracts/workflow";
 import { describe, expect, it } from "vite-plus/test";
 
 import { workflowInboxNext, workflowInboxRows } from "./workflowInbox.logic";

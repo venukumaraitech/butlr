@@ -1,5 +1,5 @@
 import type { EnvironmentThreadShell } from "@butlr/client-runtime/state/shell";
-import type { ThreadPullRequestLink } from "@butlr/contracts";
+import type { ThreadPullRequestLink } from "@butlr/contracts/threadPullRequest";
 import { sourceControlClients } from "@butlr/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import {

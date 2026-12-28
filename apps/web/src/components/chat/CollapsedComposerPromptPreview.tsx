@@ -1,6 +1,6 @@
 import "../../composer-markdown-math";
 import { isProviderSkillUserInvocable } from "@butlr/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@butlr/contracts";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import { assistantCitationLabel } from "@butlr/shared/assistantCitations";
 import { formatProviderSkillDisplayName } from "@butlr/shared/inlineSkills";
 import { voiceMessageDuration } from "@butlr/shared/speech";

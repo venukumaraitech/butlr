@@ -9,7 +9,7 @@ import {
   type SidebarRowLine,
   type StoredSidebarRowLayout,
 } from "@butlr/shared/sidebarRowLayout";
-import type { ServerSettings } from "@butlr/contracts";
+import type { ServerSettings } from "@butlr/contracts/settings";
 import { msg } from "gt-i18n";
 
 export type {

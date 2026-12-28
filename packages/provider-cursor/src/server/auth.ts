@@ -1,9 +1,6 @@
 import type { SdkCredentialStore, SdkLoginOptions, SdkLoginResult } from "@cursor/sdk";
-import {
-  ProviderSetupError,
-  type ProviderAuthState,
-  type ProviderInstanceId,
-} from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthState } from "@butlr/contracts/providerSetup";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";

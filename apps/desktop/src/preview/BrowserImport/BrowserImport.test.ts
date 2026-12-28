@@ -2,7 +2,10 @@ import * as NodeSqlite from "node:sqlite";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { BrowserImportSource, DesktopPreviewImportCookiesInputSchema } from "@butlr/contracts";
+import {
+  BrowserImportSource,
+  DesktopPreviewImportCookiesInputSchema,
+} from "@butlr/contracts/browserImport";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import type { Session } from "electron";
 import * as Effect from "effect/Effect";

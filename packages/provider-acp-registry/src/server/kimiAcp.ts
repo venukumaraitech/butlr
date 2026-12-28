@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderFailure } from "@butlr/contracts";
+import type { OrchestrationV2ProviderFailure } from "@butlr/contracts/orchestrationV2";
 import { makeProviderFailure } from "@butlr/provider-core/server/failure";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { directoryCandidateNames } from "@butlr/shared/directoryEntries";

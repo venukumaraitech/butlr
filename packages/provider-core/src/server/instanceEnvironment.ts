@@ -1,4 +1,4 @@
-import type { ProviderInstanceEnvironment } from "@butlr/contracts";
+import type { ProviderInstanceEnvironment } from "@butlr/contracts/providerInstance";
 import { stripAppImageRuntimeEnv } from "@butlr/shared/appImageRuntimeEnv";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import { vendorCliInstallDirectories } from "@butlr/shared/vendorCliInstall";

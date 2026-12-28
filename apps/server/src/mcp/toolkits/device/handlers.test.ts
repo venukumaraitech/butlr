@@ -1,4 +1,4 @@
-import type { DeviceHostSummary } from "@butlr/contracts";
+import type { DeviceHostSummary } from "@butlr/contracts/device";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "@effect/vitest";
 

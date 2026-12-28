@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId, TurnItemId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,

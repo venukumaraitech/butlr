@@ -11,12 +11,12 @@ import {
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,
-  type EnvironmentId,
-  type ScheduledTaskId,
-  type ScheduledTaskListResult,
   sessionGrantsScope,
-} from "@butlr/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@butlr/contracts/auth";
+import type { EnvironmentId, ScheduledTaskId } from "@butlr/contracts/baseSchemas";
+import type { ScheduledTaskListResult } from "@butlr/contracts/scheduledTask";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { appAtomRegistry } from "./registry.ts";

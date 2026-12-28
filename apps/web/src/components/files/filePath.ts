@@ -1,5 +1,5 @@
 import { projectEntryPath, projectPanelPath } from "@butlr/client-runtime/project-entry-path";
-import type { ProjectEntry } from "@butlr/contracts";
+import type { ProjectEntry } from "@butlr/contracts/project";
 import { isWindowsAbsolutePath, isHostPath } from "@butlr/shared/path";
 
 export interface FileBreadcrumb {

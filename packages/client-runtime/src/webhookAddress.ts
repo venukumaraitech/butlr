@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookEndpoint } from "@butlr/contracts";
+import type { ScheduledTaskWebhookEndpoint } from "@butlr/contracts/scheduledTask";
 import { isLocalLoopbackHost } from "@butlr/shared/hostClassification";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

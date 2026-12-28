@@ -10,7 +10,7 @@ import type {
   DesktopCaptureConfigApplied,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigRequest,
-} from "@butlr/contracts";
+} from "@butlr/contracts/ipc";
 import {
   captureConfigKeys,
   editCaptureConfig,

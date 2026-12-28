@@ -1,6 +1,6 @@
 import { withDeviceHubQuery } from "@butlr/client-runtime/state/deviceHubAccess";
 import type { DeviceHubAccess } from "@butlr/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@butlr/contracts";
+import type { DevicePlatform } from "@butlr/contracts/device";
 
 export interface DeviceAxElement {
   readonly id: string;

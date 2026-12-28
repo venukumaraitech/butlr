@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@butlr/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@butlr/contracts";
+import type { ThreadTitleRegenerationOutcome } from "@butlr/contracts/threadTitle";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

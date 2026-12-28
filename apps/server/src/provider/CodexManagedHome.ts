@@ -1,4 +1,5 @@
-import type { CodexSettings, ProviderInstanceId } from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { CodexSettings } from "@butlr/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import { resolveCodexHomeLayout } from "./Drivers/CodexHomeLayout.ts";

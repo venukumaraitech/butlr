@@ -1,6 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@butlr/client-runtime/connection";
 import type { EnvironmentProject } from "@butlr/client-runtime/state/models";
-import { EnvironmentId } from "@butlr/contracts";
+import { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

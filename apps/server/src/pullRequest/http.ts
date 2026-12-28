@@ -1,4 +1,5 @@
-import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@butlr/contracts";
+import { AuthOrchestrationReadScope } from "@butlr/contracts/auth";
+import { EnvironmentHttpApi } from "@butlr/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

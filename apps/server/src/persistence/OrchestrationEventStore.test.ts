@@ -1,12 +1,6 @@
-import {
-  EventId,
-  NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ThreadId,
-  TurnItemId,
-  type OrchestrationV2DomainEvent,
-} from "@butlr/contracts";
+import { EventId, NodeId, ThreadId, TurnItemId } from "@butlr/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@butlr/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

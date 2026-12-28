@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  ServerConfig,
-  ServerInstallation,
-  ServerSelfUpdateCapability,
-} from "@butlr/contracts";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@butlr/contracts/environment";
+import type { ServerConfig } from "@butlr/contracts/server";
 import type { ServerUpdateState } from "@butlr/client-runtime/state/server";
 import { compareSemverVersions, parseSemver } from "@butlr/shared/semver";
 import * as Schema from "effect/Schema";

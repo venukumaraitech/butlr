@@ -1,4 +1,4 @@
-import { SecretProviderKind } from "@butlr/contracts";
+import { SecretProviderKind } from "@butlr/contracts/settings";
 import { defineSecretProvider } from "@butlr/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 

@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@butlr/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@butlr/contracts/ipc";
 
 const FALLBACK_TRIAGE_COMMAND = "npx butlr triage";
 const DOWNLOAD_URL = "https://butlr.example.com/download";

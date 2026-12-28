@@ -1,8 +1,5 @@
-import {
-  AuthTerminalOperateScope,
-  AuthTerminalReadScope,
-  type ScopedThreadRef,
-} from "@butlr/contracts";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@butlr/contracts/auth";
+import type { ScopedThreadRef } from "@butlr/contracts/environment";
 import { scopeProjectRef } from "@butlr/client-runtime/environment";
 import { isAtomCommandInterrupted } from "@butlr/client-runtime/state/runtime";
 import { projectScriptCwd, projectScriptRuntimeEnv } from "@butlr/shared/projectScripts";

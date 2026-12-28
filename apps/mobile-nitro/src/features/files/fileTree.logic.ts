@@ -1,4 +1,4 @@
-import type { ProjectEntry, ProjectListEntriesResult } from "@butlr/contracts";
+import type { ProjectEntry, ProjectListEntriesResult } from "@butlr/contracts/project";
 
 export interface FileTreeNode {
   readonly path: string;

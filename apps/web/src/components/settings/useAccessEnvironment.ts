@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@butlr/contracts";
+import { resolveAccessEnvironmentId } from "@butlr/client-runtime/environment-access";
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
-import { resolveAccessEnvironmentId } from "./ConnectionsSettings.logic";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
 
 /**

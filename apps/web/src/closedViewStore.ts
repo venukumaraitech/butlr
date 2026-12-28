@@ -1,10 +1,8 @@
 import { scopedThreadKey } from "@butlr/client-runtime/environment";
-import {
-  ChatFileAttachment,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-} from "@butlr/contracts";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@butlr/contracts/browserProfile";
+import { ChatFileAttachment } from "@butlr/contracts/chatAttachment";
+import { ScopedThreadRef } from "@butlr/contracts/environment";
+import { PreviewSessionSnapshot } from "@butlr/contracts/preview";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

@@ -1,12 +1,7 @@
 import { presentThreadShell } from "@butlr/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ThreadId,
-  ProjectId,
-  ModelSelection,
-  RuntimeMode,
-  ProviderInteractionMode,
-} from "@butlr/contracts";
+import type { EnvironmentId, ThreadId, ProjectId } from "@butlr/contracts/baseSchemas";
+import type { ModelSelection } from "@butlr/contracts/modelSelection";
+import type { RuntimeMode, ProviderInteractionMode } from "@butlr/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg } from "gt-react-native";
 

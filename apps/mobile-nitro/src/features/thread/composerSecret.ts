@@ -5,7 +5,7 @@ import {
   uniquePastedSecretName,
 } from "@butlr/client-runtime/secret-request";
 import { runAtomCommand } from "@butlr/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 
 import { m as mNow } from "../../i18n/messages.ts";

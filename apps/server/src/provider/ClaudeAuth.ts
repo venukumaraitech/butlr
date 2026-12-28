@@ -1,8 +1,5 @@
-import {
-  type ProviderAuthMethod,
-  type ProviderInstanceId,
-  ProviderSetupError,
-} from "@butlr/contracts";
+import type { ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import { type ProviderAuthMethod, ProviderSetupError } from "@butlr/contracts/providerSetup";
 import type { ProviderAuthController } from "@butlr/provider-core/server/auth";
 import { collectUint8StreamText } from "@butlr/provider-core/server/collectStreamText";
 import * as ProviderAuthFlow from "@butlr/provider-core/server/providerAuthFlow";

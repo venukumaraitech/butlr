@@ -1,4 +1,4 @@
-import type { ServerConfigStreamEvent } from "@butlr/contracts";
+import type { ServerConfigStreamEvent } from "@butlr/contracts/server";
 
 const KEYBINDINGS_TOAST_COOLDOWN_MS = 2_000;
 

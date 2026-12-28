@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@butlr/contracts";
+import type { ContextMenuItem } from "@butlr/contracts/ipc";
 import { type M, getMessages, msg } from "gt-react";
 
 type ExternalLinkContextMenuAction =

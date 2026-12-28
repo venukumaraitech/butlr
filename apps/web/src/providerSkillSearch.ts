@@ -1,5 +1,5 @@
 import { formatProviderSkillDisplayName } from "@butlr/shared/inlineSkills";
-import type { ServerProviderSkill } from "@butlr/contracts";
+import type { ServerProviderSkill } from "@butlr/contracts/server";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,

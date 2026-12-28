@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@butlr/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PullRequestRef,
   PullRequestStack,
   PullRequestMergeMethod,
-} from "@butlr/contracts";
+} from "@butlr/contracts/pullRequest";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
 import { ClockIcon, RefreshCwIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { useMessages, msg, T, useGT, Var, plural, part, select } from "gt-react";

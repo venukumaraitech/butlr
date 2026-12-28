@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ThreadId } from "@butlr/contracts";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import { causeErrorTag } from "@butlr/shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";

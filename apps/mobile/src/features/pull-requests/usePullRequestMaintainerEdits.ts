@@ -5,8 +5,8 @@ import {
   type MaintainerEditsChoice,
 } from "@butlr/client-runtime/pull-request-editing";
 import { squashAtomCommandFailure } from "@butlr/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@butlr/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { PullRequestDetail } from "@butlr/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT } from "gt-react-native";
 import { useRef, useState } from "react";
 import * as Dialog from "../../components/ui/Dialog";

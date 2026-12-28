@@ -1,4 +1,5 @@
-import type { AssetResource, ThreadId } from "@butlr/contracts";
+import type { AssetResource } from "@butlr/contracts/assets";
+import type { ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,

@@ -1,5 +1,5 @@
 import { resolveCheckoutBranch } from "@butlr/client-runtime/checkout-branch";
-import type { EnvironmentId, ThreadId } from "@butlr/contracts";
+import type { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
 import {
   buildMenuItems,
   type GitActionMenuItem,

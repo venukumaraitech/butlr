@@ -19,8 +19,8 @@ import type {
   IssueLinkedPullRequest,
   IssueState,
   IssueTemplate,
-  PullRequestState,
-} from "@butlr/contracts";
+} from "@butlr/contracts/issue";
+import type { PullRequestState } from "@butlr/contracts/pullRequest";
 import { decodeJsonResult } from "@butlr/shared/schemaJson";
 import type { TrackerIssueSummary } from "@butlr/source-control-core/server/IssueTracker";
 

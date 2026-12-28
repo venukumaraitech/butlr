@@ -1,4 +1,7 @@
-import { SourceControlProviderKind } from "@butlr/contracts";
+import {
+  SourceControlProviderKind,
+  SourceControlProviderError,
+} from "@butlr/contracts/sourceControl";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -7,7 +10,6 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
-import { SourceControlProviderError } from "@butlr/contracts";
 import * as HostProcess from "@butlr/shared/HostProcess";
 import * as SourceControlHost from "@butlr/source-control-core/server/SourceControlHost";
 import * as ForgejoCli from "./ForgejoCli.ts";

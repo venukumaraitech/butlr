@@ -1,5 +1,5 @@
 import type { ProjectGroupingSettings } from "@butlr/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@butlr/contracts";
+import type { SidebarProjectGroupingMode } from "@butlr/contracts/settings";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

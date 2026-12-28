@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ProviderInstanceId, type ServerProvider } from "@butlr/contracts";
+import { ProviderDriverKind, type ProviderInstanceId } from "@butlr/contracts/providerInstance";
+import type { ServerProvider } from "@butlr/contracts/server";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

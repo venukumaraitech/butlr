@@ -1,4 +1,5 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@butlr/contracts";
+import { CommandId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { ProviderInstanceId } from "@butlr/contracts/providerInstance";
 import { writeFakeCli } from "@butlr/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";

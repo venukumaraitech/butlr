@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@butlr/client-runtime/environment";
-import { EnvironmentId, ProviderDriverKind, ThreadId } from "@butlr/contracts";
+import { EnvironmentId, ThreadId } from "@butlr/contracts/baseSchemas";
+import { ProviderDriverKind } from "@butlr/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

@@ -1,4 +1,6 @@
-import { ProjectId, SourceControlProviderKind, type RepositoryIdentity } from "@butlr/contracts";
+import { ProjectId } from "@butlr/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@butlr/contracts/environment";
+import { SourceControlProviderKind } from "@butlr/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestSyncKey } from "./pullRequestSyncKey.ts";
